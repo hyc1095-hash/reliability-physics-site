@@ -20,17 +20,17 @@
 <p class="eyebrow">互動教材 · 不需要先修過半導體元件物理</p>
 <h1>介電層時效崩潰（TDDB）<br>從滲流直覺到壽命外推</h1>
 <p class="lede">同一顆閘極氧化層，即使電壓從沒超過規格上限，用久了還是可能突然短路——這就是 TDDB（Time-Dependent Dielectric Breakdown，介電層時效崩潰）。
-它跟 HCI 那種「參數慢慢漂移」完全不同：崩潰前幾乎沒有預兆，一崩潰就是硬短路。
-這份教材把它拆成七個階段：先靠一個比喻建立直覺，再看真正在跑的滲流模擬，然後是統計與外推、業界規格，最後給你一個可以隨便調的壽命模型玩到懂為止。
-<b>每一頁都短，一次只講一件事，卡住了隨時可以往回翻。</b></p>
+跟 HCI 的「參數慢慢漂移」完全不同：崩潰前幾乎沒有預兆，一崩潰就是硬短路。
+教材拆成七階段：先靠比喻建立直覺，再看真正在跑的滲流模擬，然後是統計與外推、業界規格，最後給你一個可以隨便調的壽命模型玩到懂為止。
+<b>每頁都短，一次只講一件事，卡住了隨時可以往回翻。</b></p>
 
 <div class="card"><h3 style="margin-top:0">30 秒版本</h3>
-<p>把氧化層想成一片薄薄的絕緣磚牆，電子每次穿隧通過，都有一個很小的機率在牆裡留下一個「壞掉的磚塊」（缺陷）。
-壞磚塊會隨機出現、越積越多，大部分時候彼此不相連，牆仍然擋得住電流。</p>
-<p style="margin-bottom:0"><b>但只要有一串壞磚塊剛好從閘極一路連到矽基板，電流就找到了一條現成的捷徑，瞬間貫穿——這就是崩潰的瞬間。</b>
-這個「隨機累積、直到連成一條路」的過程叫<b>滲流（percolation）</b>，整個 TDDB 教材幾乎都在講這件事的後果：
-既然哪一顆先連通是隨機的，那麼同一批、同樣製程、同樣應力條件的元件，壞掉的時間點就會散開成一個統計分布，
-而不是所有元件在同一秒一起壞掉。</p></div>
+<p>把氧化層想成薄薄的絕緣磚牆，電子每次穿隧通過，都有很小的機率在牆裡留下一個「壞掉的磚塊」（缺陷）。
+壞磚塊隨機出現、越積越多，大部分時候彼此不相連，牆仍擋得住電流。</p>
+<p style="margin-bottom:0"><b>但只要有一串壞磚塊剛好從閘極一路連到矽基板，電流就找到現成的捷徑，瞬間貫穿——這就是崩潰的瞬間。</b>
+這個「隨機累積、直到連成一條路」的過程叫<b>滲流（percolation）</b>，整個教材幾乎都在講這件事的後果：
+既然哪一顆先連通是隨機的，同一批、同樣製程、同樣應力條件的元件，壞掉的時間點就會散開成統計分布，
+而不是所有元件同一秒一起壞掉。</p></div>
 
 <div class="two" style="margin-top:16px">
 <div class="card" style="margin:0"><div class="lv" style="color:var(--h);font-size:13px;font-weight:750;letter-spacing:.06em">HCI</div>
@@ -39,8 +39,8 @@
 每顆元件的退化曲線幾乎重疊，<b>統計離散度不是重點，物理機制才是</b>。</p></div>
 <div class="card" style="margin:0"><div class="lv" style="color:var(--e);font-size:13px;font-weight:750;letter-spacing:.06em">TDDB</div>
 <h3 style="margin:2px 0 6px">一次性崩潰</h3>
-<p class="note" style="margin:0">元件在崩潰前幾乎沒有徵兆，然後突然短路，沒有中間地帶。
-同一批元件壞掉的時間差很多，<b>統計分布本身就是重點</b>——你要保證的是「十年後、百萬顆裡只有一顆壞」，而不是「平均多久會壞」。</p></div>
+<p class="note" style="margin:0">元件崩潰前幾乎沒有徵兆，然後突然短路，沒有中間地帶。
+同一批元件壞掉的時間差很多，<b>統計分布本身就是重點</b>——要保證的是「十年後、百萬顆裡只有一顆壞」，而不是「平均多久會壞」。</p></div>
 </div>
 
 <div class="map">
@@ -104,16 +104,16 @@
 <p class="eyebrow">Interactive coursework · no prior semiconductor device physics required</p>
 <h1>Time-Dependent Dielectric Breakdown (TDDB)<br>from percolation intuition to lifetime extrapolation</h1>
 <p class="lede">Even a gate oxide that has never once been driven above its rated voltage can still suddenly short out after enough time in service — that's TDDB (Time-Dependent Dielectric Breakdown).
-It's fundamentally different from HCI's slow parameter drift: there's almost no warning before breakdown, and once it happens, it's a hard short.
-This course breaks it into seven stages: start with an analogy to build intuition, watch a real percolation simulation run in front of you, then move through statistics and extrapolation, industry specs, and finish with a fully tunable lifetime model to play with until it clicks.
+Fundamentally different from HCI's slow parameter drift: there's almost no warning before breakdown, and once it happens, it's a hard short.
+Seven stages: start with an analogy to build intuition, watch a real percolation simulation run live, then statistics and extrapolation, industry specs, and finish with a fully tunable lifetime model to play with until it clicks.
 <b>Every page is short and covers exactly one idea — you can always flip back.</b></p>
 
 <div class="card"><h3 style="margin-top:0">The 30-second version</h3>
-<p>Think of the oxide as a thin brick wall of insulation. Every time an electron tunnels through, there's a small chance it leaves behind one "broken brick" (a defect) somewhere in the wall.
+<p>Think of the oxide as a thin brick wall of insulation. Every time an electron tunnels through, there's a small chance it leaves behind one "broken brick" (a defect) in the wall.
 Broken bricks appear randomly and pile up over time; most of the time they're scattered and disconnected, so the wall still blocks current.</p>
-<p style="margin-bottom:0"><b>But the instant a chain of broken bricks happens to connect all the way from the gate to the silicon substrate, current finds a ready-made shortcut straight through — that instant is breakdown.</b>
-This "random accumulation until a path connects" process is called <b>percolation</b>, and nearly this entire course is about the consequences of that one fact:
-since which device connects first is random, an entire batch of identical devices under identical stress will fail at scattered times that form a statistical distribution —
+<p style="margin-bottom:0"><b>But the instant a chain of broken bricks happens to connect all the way from the gate to the silicon substrate, current finds a ready-made shortcut straight through — that's breakdown.</b>
+This "random accumulation until a path connects" process is called <b>percolation</b>, and nearly this entire course is about its consequences:
+since which device connects first is random, an entire batch of identical devices under identical stress will fail at scattered times forming a statistical distribution —
 not all at the same instant.</p></div>
 
 <div class="two" style="margin-top:16px">
@@ -123,8 +123,8 @@ not all at the same instant.</p></div>
 Every device's degradation curve nearly overlaps the others — <b>statistical spread isn't the point here; the physical mechanism is</b>.</p></div>
 <div class="card" style="margin:0"><div class="lv" style="color:var(--e);font-size:13px;font-weight:750;letter-spacing:.06em">TDDB</div>
 <h3 style="margin:2px 0 6px">One-shot breakdown</h3>
-<p class="note" style="margin:0">A device shows almost no warning signs, then suddenly shorts — there's no in-between state.
-Failure times within the same batch scatter widely, so <b>the statistical distribution itself is the whole point</b> — what you have to guarantee is "only one in a million fails after ten years," not "the average time to fail."</p></div>
+<p class="note" style="margin:0">A device shows almost no warning signs, then suddenly shorts — no in-between state.
+Failure times within the same batch scatter widely, so <b>the statistical distribution itself is the whole point</b> — what you guarantee is "only one in a million fails after ten years," not "the average time to fail."</p></div>
 </div>
 
 <div class="map">

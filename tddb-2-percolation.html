@@ -24,35 +24,35 @@ button:hover{border-color:var(--e);color:var(--e)}
 <div lang="zh-Hant">
 <p class="eyebrow">階段 2 / 7</p>
 <h1>滲流模型：看缺陷連成一條路</h1>
-<p class="lede">這一頁不是動畫示意圖 —— 是<b>真的在你瀏覽器裡跑的蒙地卡羅模擬</b>。
-我們只放進三個假設，然後 Weibull 分布、β ≈ t<sub>ox</sub>/a₀、面積縮放律，會自己長出來，不是套公式套出來的。</p>
+<p class="lede">這頁不是動畫示意圖——是<b>真的在你瀏覽器裡跑的蒙地卡羅模擬</b>。
+只放進三個假設，Weibull 分布、β ≈ t<sub>ox</sub>/a₀、面積縮放律就會自己長出來，不是套公式套出來的。</p>
 </div>
 <div lang="en">
 <p class="eyebrow">Stage 2 / 7</p>
 <h1>Percolation model: watch defects connect into a path</h1>
 <p class="lede">This page isn't an animated illustration — it's <b>a real Monte Carlo simulation running in your browser</b>.
-We feed in only three assumptions, and the Weibull distribution, β ≈ t<sub>ox</sub>/a₀, and the area-scaling law all emerge on their own — nothing is plugged in from a formula.</p>
+Feed in only three assumptions and the Weibull distribution, β ≈ t<sub>ox</sub>/a₀, and the area-scaling law all emerge on their own — nothing plugged in from a formula.</p>
 </div>
 
 <div lang="zh-Hant">
 <div class="card"><h3 style="margin-top:0">整個模型只有三個假設</h3>
 <ol style="margin:0;padding-left:20px;line-height:2">
-<li>把氧化層切成邊長 <b>a₀ ≈ 1 nm</b> 的小格子 —— 這是一個缺陷「佔掉」的體積，跟階段 1 的那些小方格是同一個東西。
-    所以厚度 t<sub>ox</sub> 的氧化層有 <b>N = t<sub>ox</sub>/a₀ 層</b>。</li>
-<li>電流通過時，每個格子<b>以相同機率、獨立地</b>變成缺陷。缺陷密度隨時間線性增加。</li>
+<li>把氧化層切成邊長 <b>a₀ ≈ 1 nm</b> 的小格子——這是一個缺陷「佔掉」的體積，跟階段 1 的小方格是同一個東西。
+    厚度 t<sub>ox</sub> 的氧化層有 <b>N = t<sub>ox</sub>/a₀ 層</b>。</li>
+<li>電流通過時，每個格子<b>以相同機率、獨立地</b>變成缺陷，缺陷密度隨時間線性增加。</li>
 <li>當缺陷<b>連成一條從上電極貫穿到下電極的通路</b>，崩潰發生。</li>
 </ol>
-<p class="note" style="margin:10px 0 0">沒有 Weibull、沒有 β、沒有面積律。這些全部是<b>結果</b>，不是輸入 —— 這正是這個模型有說服力的地方。</p></div>
+<p class="note" style="margin:10px 0 0">沒有 Weibull、沒有 β、沒有面積律——這些全部是<b>結果</b>，不是輸入，這正是這個模型有說服力的地方。</p></div>
 </div>
 <div lang="en">
 <div class="card"><h3 style="margin-top:0">The whole model is just three assumptions</h3>
 <ol style="margin:0;padding-left:20px;line-height:2">
 <li>Slice the oxide into small cells of side length <b>a₀ ≈ 1 nm</b> — the volume one defect "occupies," the same little squares from Stage 1.
-    So an oxide of thickness t<sub>ox</sub> has <b>N = t<sub>ox</sub>/a₀ layers</b>.</li>
-<li>As current flows, each cell turns into a defect <b>independently, with equal probability</b>. Defect density increases linearly with time.</li>
+    An oxide of thickness t<sub>ox</sub> has <b>N = t<sub>ox</sub>/a₀ layers</b>.</li>
+<li>As current flows, each cell turns into a defect <b>independently, with equal probability</b>; defect density increases linearly with time.</li>
 <li>Breakdown happens the instant defects <b>connect into a path from the top electrode all the way to the bottom electrode</b>.</li>
 </ol>
-<p class="note" style="margin:10px 0 0">No Weibull, no β, no area law were put in. All of those are <b>outputs</b>, not inputs — that's exactly what makes this model convincing.</p></div>
+<p class="note" style="margin:10px 0 0">No Weibull, no β, no area law were put in — all of those are <b>outputs</b>, not inputs, which is exactly what makes this model convincing.</p></div>
 </div>
 
 <div lang="zh-Hant">
@@ -93,20 +93,20 @@ Hit start and watch the Weibull plot on the right fill in point by point.</p>
 </div>
 
 <div lang="zh-Hant">
-<div class="key"><b>發生了什麼？</b>我們從來沒有告訴程式「壽命服從 Weibull 分布」。
-但 300 個隨機樣本畫在 ln t – ln(−ln(1−F)) 座標上，<b>就是一條直線</b> —— 這正是 Weibull 分布的定義。
-而且那條線的斜率，就等於格子的層數。</div>
+<div class="key"><b>發生了什麼？</b>我們從來沒告訴程式「壽命服從 Weibull 分布」。
+但 300 個隨機樣本畫在 ln t – ln(−ln(1−F)) 座標上，<b>就是一條直線</b>——這正是 Weibull 分布的定義，
+而那條線的斜率，就等於格子的層數。</div>
 
 <h2>實驗二：讓網頁自己量出 β 與 t<sub>ox</sub> 的關係</h2>
-<p>如果 β 真的等於層數，那我們把層數從 2 掃到 6，量到的 β 應該要跟著跑。按一下，讓它自己量。</p>
+<p>如果 β 真的等於層數，把層數從 2 掃到 6，量到的 β 應該要跟著跑。按一下讓它自己量。</p>
 </div>
 <div lang="en">
 <div class="key"><b>What just happened?</b> We never told the program "lifetime follows a Weibull distribution."
-But plot 300 random samples on ln t – ln(−ln(1−F)) axes and <b>it's a straight line</b> — that's exactly the definition of a Weibull distribution.
-And the slope of that line equals the number of lattice layers.</div>
+But plot 300 random samples on ln t – ln(−ln(1−F)) axes and <b>it's a straight line</b> — exactly the definition of a Weibull distribution,
+and the slope of that line equals the number of lattice layers.</div>
 
 <h2>Experiment 2: let the page measure the β–t<sub>ox</sub> relationship itself</h2>
-<p>If β really does equal the layer count, then sweeping the layer count from 2 to 6 should move the measured β right along with it. Click it and let it measure.</p>
+<p>If β really equals the layer count, sweeping it from 2 to 6 should move the measured β right along with it. Click it and let it measure.</p>
 </div>
 
 <div class="card">
@@ -125,8 +125,8 @@ And the slope of that line equals the number of lattice layers.</div>
 </tbody></table>
 <p class="note" lang="zh-Hant" style="margin:10px 0 0">模擬值會略高於 N（我們用面對面相鄰導通、路徑不能斜走）。
 不同文獻的滲流細節（3D 立方格點、允許斜向、缺陷尺寸分布）會讓係數略有出入，
-但<b>「β 隨 t<sub>ox</sub> 線性上升」這個結論是穩固的</b>。
-係數到底是多少，以及它為什麼在不同論文裡差了好幾倍，是<a href="tddb-3-trapsize.html">階段 3</a>的主題。</p>
+但<b>「β 隨 t<sub>ox</sub> 線性上升」這結論是穩固的</b>。
+係數到底是多少、為什麼在不同論文裡差了好幾倍，是<a href="tddb-3-trapsize.html">階段 3</a>的主題。</p>
 <p class="note" lang="en" style="margin:10px 0 0">The simulated value runs slightly above N (we only allow face-adjacent connections, no diagonal steps).
 Percolation details differ across the literature (3D cubic lattices, diagonal connections allowed, a distribution of defect sizes), which shifts the exact coefficient a bit,
 but <b>the conclusion "β rises linearly with t<sub>ox</sub>" is solid</b>.
@@ -136,22 +136,22 @@ What that coefficient actually is, and why it differs several-fold between paper
 <div lang="zh-Hant">
 <div class="key"><b>這就是為什麼薄氧化層這麼難管。</b>
 t<sub>ox</sub> 從 6 nm 縮到 2 nm，β 從約 6 掉到約 2。
-β 小代表分布很散 —— <b>早夭的那一小撮元件，會比中位數早非常多壞掉</b>。
-而你要保證的不是中位數，是百萬分之一。下一頁我們就來算這個懲罰有多重。</div>
+β 小代表分布很散——<b>早夭的那一小撮元件，會比中位數早非常多壞掉</b>。
+而你要保證的不是中位數，是百萬分之一。下一頁就來算這個懲罰有多重。</div>
 
 <h2>實驗三：面積為什麼會吃掉壽命</h2>
 <p>一顆產品晶片的閘極總面積，可能是測試電容的一萬倍。
-面積大 = 骰子擲得多 = 只要<b>任何一處</b>先貫穿就整顆死。這叫<b>最弱環節（weakest link）</b>。</p>
+面積大＝骰子擲得多＝只要<b>任何一處</b>先貫穿就整顆死，這叫<b>最弱環節（weakest link）</b>。</p>
 </div>
 <div lang="en">
 <div class="key"><b>This is exactly why thin oxides are so hard to manage.</b>
 As t<sub>ox</sub> shrinks from 6 nm to 2 nm, β drops from about 6 to about 2.
 A small β means a wide spread — <b>the small handful of early failures die far sooner than the median</b>.
-And what you have to guarantee isn't the median — it's one in a million. The next page works out exactly how heavy that penalty is.</div>
+And what you have to guarantee isn't the median — it's one in a million. The next page works out how heavy that penalty is.</div>
 
 <h2>Experiment 3: why area eats into lifetime</h2>
 <p>A product chip's total gate area can be ten thousand times that of a test capacitor.
-Bigger area = more dice rolled = the instant <b>any single spot</b> percolates through, the whole device is dead. This is called the <b>weakest-link</b> principle.</p>
+Bigger area = more dice rolled = the instant <b>any single spot</b> percolates through, the whole device is dead — the <b>weakest-link</b> principle.</p>
 </div>
 
 <div class="card">
@@ -170,27 +170,27 @@ Bigger area = more dice rolled = the instant <b>any single spot</b> percolates t
 把面積放大 A₂/A₁ 倍，等於同時擲 A₂/A₁ 組骰子；
 在 Weibull 分布下，最小值的分布仍是 Weibull，只是特徵壽命被壓成
 t<sub>63</sub>(A₂) = t<sub>63</sub>(A₁)·(A₁/A₂)<sup>1/β</sup>。
-<b>β 越小，這一刀砍得越深</b> —— 又是薄氧化層吃虧。</div>
+<b>β 越小，這一刀砍得越深</b>——又是薄氧化層吃虧。</div>
 
 <h2>順便回答一個常見疑問</h2>
 <table><thead><tr><th class="nw">問題</th><th>答案</th></tr></thead><tbody>
 <tr><td class="nw">a₀ 為什麼是 1 nm？</td>
 <td>它是「一個缺陷在電性上等效佔掉多大空間」的尺度，不是原子半徑。
-<b>1.0 nm 是本教材為了讓數字好算而選的值，不是文獻共識</b> —— 實際上不同論文由 β–t<sub>ox</sub> 斜率反推出的
+<b>1.0 nm 是本教材為了讓數字好算而選的值，不是文獻共識</b>——不同論文由 β–t<sub>ox</sub> 斜率反推出的
 a₀ 從 <b>0.4 nm 到 3 nm</b> 都有，因為每篇用的滲流幾何不同，a₀ 的定義也就不同。
-<a href="tddb-3-trapsize.html">階段 3</a> 專門處理這件事，並解釋為什麼這個分歧能讓 ppm 壽命差十個數量級。</td></tr>
+<a href="tddb-3-trapsize.html">階段 3</a> 專門處理這件事，解釋為什麼這個分歧能讓 ppm 壽命差十個數量級。</td></tr>
 <tr><td class="nw">SBD 與 HBD 差在哪？</td>
-<td>第一條路徑形成時，通常只是<b>軟崩潰（SBD）</b> —— 漏電跳一階但電路還能動。
-之後焦耳熱把路徑燒寬，才變成<b>硬崩潰（HBD）</b>。薄氧化層的 SBD 到 HBD 之間可以差很久，
-所以「什麼叫失效」在薄氧製程是要定義的。</td></tr>
+<td>第一條路徑形成時，通常只是<b>軟崩潰（SBD）</b>——漏電跳一階但電路還能動。
+之後焦耳熱把路徑燒寬，才變成<b>硬崩潰（HBD）</b>。薄氧化層的 SBD 到 HBD 之間可差很久，
+所以「什麼叫失效」在薄氧製程要明確定義。</td></tr>
 <tr><td class="nw">為什麼不用「磨損」來想？</td>
 <td>磨損模型會預測所有元件在差不多的時間壞掉（β 很大，例如 20）。
 實測 β 只有 1～6（先進薄氧製程甚至低於 1），代表<b>主宰的是隨機性，不是累積損耗量</b>。</td></tr>
 </tbody></table>
-<div class="quiz"><h3>檢查你懂了嗎</h3><details><summary>模擬裡我們從來沒有輸入「Weibull 分布」，為什麼結果會是 Weibull？</summary><div class="a">因為 Weibull 分布正是「最弱環節 + 冪次型危險率」的數學後果。氧化層被切成大量獨立的小區塊，只要<b>任一</b>區塊先貫穿就整顆失效 —— 這是取最小值。而單一區塊在時間 t 前貫穿的機率 ≈ p(t)<sup>N</sup> ∝ t<sup>N</sup>（要 N 層都變成缺陷）。把「冪次型的個別機率」丟進「取最小值」，得到的就是 Weibull，且形狀參數 β = N。</div></details><details><summary>t<sub>ox</sub> 從 5 nm 縮到 2.5 nm，β 大約會怎麼變？這對規格意味著什麼？</summary><div class="a">β 會從約 5 掉到約 2.5（減半）。分布變散兩倍以上，1 ppm 壽命與 t<sub>63</sub> 的比值從 ~6% 掉到 ~0.1% 量級。意味著：<b>同樣的中位數壽命，薄氧化層能提供的 ppm 級保證少了兩個數量級以上。</b></div></details><details><summary>如果實測到某製程的 β 明顯低於 t<sub>ox</sub>/a₀（例如 t<sub>ox</sub>=4 nm 但 β=1.2），最可能是什麼原因？</summary><div class="a">有兩種可能，而且都不是「滲流模型錯了」。<b>第一種：陷阱生成冪次 m 小於 1。</b>
-本頁的模擬假設缺陷密度隨時間線性增加（等於 m = 1），但實測的 m 常是 0.3 左右，
-而完整的關係式是 β = m·t<sub>ox</sub>/a₀ —— 0.3 × 4 = 1.2，剛好就是量到的值（詳見
-<a href="tddb-3-trapsize.html">階段 3</a>）。<b>第二種：混進了外質失效（extrinsic failure）</b> —— 微粒、針孔、電漿損傷、antenna 效應造成的局部薄點。這些缺陷讓一小撮元件遠早於本質壽命就壞掉，在 Weibull 圖上表現為左下角翹起的「早夭尾巴」，整體擬合斜率被拉低。處理方式是<b>雙分布擬合</b>（extrinsic + intrinsic 分開），而不是硬套一條直線。</div></details><details><summary>為什麼滲流模型可以同時解釋 Weibull 分布、β–t<sub>ox</sub> 關係、以及面積縮放律？</summary><div class="a">因為這三件事都來自同一個假設：<b>缺陷隨機獨立生成 + 只要有一條貫穿路徑就失效</b>。分布形狀來自「取最小值」；β 來自「一條路徑要 N 個缺陷」；面積律來自「面積大＝獨立區塊多」。一個假設推出三個可獨立驗證的結論 —— 這就是好模型的樣子。</div></details></div>
+<div class="quiz"><h3>檢查你懂了嗎</h3><details><summary>模擬裡我們從來沒有輸入「Weibull 分布」，為什麼結果會是 Weibull？</summary><div class="a">因為 Weibull 分布正是「最弱環節 + 冪次型危險率」的數學後果。氧化層被切成大量獨立的小區塊，只要<b>任一</b>區塊先貫穿就整顆失效——這是取最小值。單一區塊在時間 t 前貫穿的機率 ≈ p(t)<sup>N</sup> ∝ t<sup>N</sup>（要 N 層都變成缺陷）。把「冪次型的個別機率」丟進「取最小值」，得到的就是 Weibull，形狀參數 β = N。</div></details><details><summary>t<sub>ox</sub> 從 5 nm 縮到 2.5 nm，β 大約會怎麼變？這對規格意味著什麼？</summary><div class="a">β 會從約 5 掉到約 2.5（減半）。分布變散兩倍以上，1 ppm 壽命與 t<sub>63</sub> 的比值從 ~6% 掉到 ~0.1% 量級。意味著：<b>同樣的中位數壽命，薄氧化層能提供的 ppm 級保證少了兩個數量級以上。</b></div></details><details><summary>如果實測到某製程的 β 明顯低於 t<sub>ox</sub>/a₀（例如 t<sub>ox</sub>=4 nm 但 β=1.2），最可能是什麼原因？</summary><div class="a">有兩種可能，都不是「滲流模型錯了」。<b>第一種：陷阱生成冪次 m 小於 1。</b>
+本頁模擬假設缺陷密度隨時間線性增加（m = 1），但實測的 m 常在 0.3 左右，
+完整關係式是 β = m·t<sub>ox</sub>/a₀——0.3 × 4 = 1.2，剛好就是量到的值（詳見
+<a href="tddb-3-trapsize.html">階段 3</a>）。<b>第二種：混進了外質失效（extrinsic failure）</b>——微粒、針孔、電漿損傷、antenna 效應造成的局部薄點。這些缺陷讓一小撮元件遠早於本質壽命就壞掉，在 Weibull 圖上表現為左下角翹起的「早夭尾巴」，拉低整體擬合斜率。處理方式是<b>雙分布擬合</b>（extrinsic + intrinsic 分開），而非硬套一條直線。</div></details><details><summary>為什麼滲流模型可以同時解釋 Weibull 分布、β–t<sub>ox</sub> 關係、以及面積縮放律？</summary><div class="a">因為這三件事都來自同一個假設：<b>缺陷隨機獨立生成 + 任一貫穿路徑就失效</b>。分布形狀來自「取最小值」；β 來自「一條路徑要 N 個缺陷」；面積律來自「面積大＝獨立區塊多」。一個假設推出三個可獨立驗證的結論——這就是好模型的樣子。</div></details></div>
 <div class="pager"><a class="prev" href="tddb-1-intuition.html"><div class="d">← 上一課 · 階段 1</div><div class="t">直覺</div></a><a class="next" href="tddb-3-trapsize.html"><div class="d">下一課 · 階段 3 →</div><div class="t">陷阱尺寸與 Weibull 斜率</div></a></div>
 <div class="foot"><b>模型範圍</b>：滲流以簡化的立方格點模型模擬，Weibull 斜率由模擬本身湧現；加速模型（E-model / 1-E model / 冪次律）採文獻常見形式與參數量級。<b>本教材用於呈現物理因果與統計行為，不是校準過的製程模型，也不能取代實測與 TCAD。</b><br><b>隱私</b>：純靜態頁面，全部運算在你的瀏覽器本機執行 —— 無後端、無 cookie、無追蹤。教育用途，使用者自負驗證責任。</div>
 </div>
@@ -206,9 +206,9 @@ t<sub>63</sub>(A₂) = t<sub>63</sub>(A₁)·(A₁/A₂)<sup>1/β</sup>.
 <table><thead><tr><th class="nw">Question</th><th>Answer</th></tr></thead><tbody>
 <tr><td class="nw">Why is a₀ exactly 1 nm?</td>
 <td>It's the scale of "how much space one defect effectively occupies electrically," not an atomic radius.
-<b>1.0 nm is a value this coursework picked to keep the arithmetic clean — it is not a literature consensus.</b>
+<b>1.0 nm is a value this coursework picked to keep the arithmetic clean — not a literature consensus.</b>
 Papers back-calculating a₀ from measured β–t<sub>ox</sub> slopes land anywhere from <b>0.4 nm to 3 nm</b>,
-because each uses a different percolation geometry and therefore a different definition of a₀.
+since each uses a different percolation geometry and therefore a different definition of a₀.
 <a href="tddb-3-trapsize.html">Stage 3</a> is devoted to this, and to why that disagreement can move the ppm lifetime by ten orders of magnitude.</td></tr>
 <tr><td class="nw">What's the difference between SBD and HBD?</td>
 <td>When the first path forms, it's usually just a <b>soft breakdown (SBD)</b> — leakage jumps a step but the circuit still works.
@@ -216,12 +216,12 @@ Joule heating later widens the path into a <b>hard breakdown (HBD)</b>. The gap 
 so "what counts as failure" has to be explicitly defined for thin-oxide processes.</td></tr>
 <tr><td class="nw">Why not just think of it as "wear-out"?</td>
 <td>A wear-out model predicts all devices fail around the same time (a large β, say 20).
-Measured β is only 1–6 — and below 1 for advanced thin-oxide processes — which means <b>randomness dominates, not accumulated wear</b>.</td></tr>
+Measured β is only 1–6 — below 1 for advanced thin-oxide processes — meaning <b>randomness dominates, not accumulated wear</b>.</td></tr>
 </tbody></table>
-<div class="quiz"><h3>Check your understanding</h3><details><summary>We never fed "Weibull distribution" into the simulation — why does the result come out Weibull anyway?</summary><div class="a">Because a Weibull distribution is exactly the mathematical consequence of "weakest link + power-law hazard rate." The oxide is sliced into many independent small blocks, and the instant <b>any one</b> block percolates through, the whole device fails — that's taking a minimum. A single block's probability of percolating before time t is ≈ p(t)<sup>N</sup> ∝ t<sup>N</sup> (all N layers need to become defects). Feed that "power-law individual probability" into "take the minimum," and out comes a Weibull distribution with shape parameter β = N.</div></details><details><summary>As t<sub>ox</sub> shrinks from 5 nm to 2.5 nm, roughly how does β change — and what does that mean for specs?</summary><div class="a">β drops from about 5 to about 2.5 (roughly halved). The distribution widens by more than 2×, and the ratio of 1-ppm lifetime to t<sub>63</sub> drops from the ~6% range to the ~0.1% range. In other words: <b>for the same median lifetime, a thin oxide can offer more than two orders of magnitude less ppm-level guarantee.</b></div></details><details><summary>If a measured process shows β noticeably lower than t<sub>ox</sub>/a₀ (say t<sub>ox</sub>=4 nm but β=1.2), what's the most likely cause?</summary><div class="a">There are two possibilities, and neither is "the percolation model is wrong." <b>First: the trap-generation exponent m is below 1.</b>
-This page's simulation assumes defect density grows linearly with time (i.e. m = 1), but measured m is often around 0.3,
+<div class="quiz"><h3>Check your understanding</h3><details><summary>We never fed "Weibull distribution" into the simulation — why does the result come out Weibull anyway?</summary><div class="a">Because a Weibull distribution is exactly the mathematical consequence of "weakest link + power-law hazard rate." The oxide is sliced into many independent small blocks, and the instant <b>any one</b> percolates through, the whole device fails — that's taking a minimum. A single block's probability of percolating before time t is ≈ p(t)<sup>N</sup> ∝ t<sup>N</sup> (all N layers need to become defects). Feed that "power-law individual probability" into "take the minimum," and out comes a Weibull distribution with shape parameter β = N.</div></details><details><summary>As t<sub>ox</sub> shrinks from 5 nm to 2.5 nm, roughly how does β change — and what does that mean for specs?</summary><div class="a">β drops from about 5 to about 2.5 (roughly halved). The distribution widens more than 2×, and the ratio of 1-ppm lifetime to t<sub>63</sub> drops from ~6% to ~0.1%. In other words: <b>for the same median lifetime, a thin oxide offers more than two orders of magnitude less ppm-level guarantee.</b></div></details><details><summary>If a measured process shows β noticeably lower than t<sub>ox</sub>/a₀ (say t<sub>ox</sub>=4 nm but β=1.2), what's the most likely cause?</summary><div class="a">Two possibilities, neither of which is "the percolation model is wrong." <b>First: the trap-generation exponent m is below 1.</b>
+This page's simulation assumes defect density grows linearly with time (m = 1), but measured m is often around 0.3,
 and the full relation is β = m·t<sub>ox</sub>/a₀ — 0.3 × 4 = 1.2, exactly the measured value (see
-<a href="tddb-3-trapsize.html">Stage 3</a>). <b>Second:</b> <b>extrinsic failures</b> have mixed in: particles, pinholes, plasma damage, or antenna-effect local thin spots. These defects make a small subset of devices fail far earlier than the intrinsic lifetime, showing up on a Weibull plot as an upturned "early-death tail" at the lower left, which drags the overall fitted slope down. The fix is <b>a two-population fit</b> (separating extrinsic from intrinsic), not forcing a single straight line through everything.</div></details><details><summary>Why can the percolation model explain the Weibull distribution, the β–t<sub>ox</sub> relationship, and the area-scaling law all at once?</summary><div class="a">Because all three come from the same assumption: <b>defects form randomly and independently, and a single percolating path is enough to fail the device</b>. Distribution shape comes from "taking a minimum"; β comes from "a path needs N defects"; the area law comes from "more area = more independent blocks." One assumption yields three independently verifiable conclusions — that's what a good model looks like.</div></details></div>
+<a href="tddb-3-trapsize.html">Stage 3</a>). <b>Second:</b> <b>extrinsic failures</b> have mixed in — particles, pinholes, plasma damage, or antenna-effect local thin spots. These make a small subset of devices fail far earlier than the intrinsic lifetime, showing up on a Weibull plot as an upturned "early-death tail" at the lower left, dragging the overall fitted slope down. The fix is <b>a two-population fit</b> (separating extrinsic from intrinsic), not forcing a single straight line through everything.</div></details><details><summary>Why can the percolation model explain the Weibull distribution, the β–t<sub>ox</sub> relationship, and the area-scaling law all at once?</summary><div class="a">Because all three come from the same assumption: <b>defects form randomly and independently, and a single percolating path is enough to fail the device</b>. Distribution shape comes from "taking a minimum"; β comes from "a path needs N defects"; the area law comes from "more area = more independent blocks." One assumption yields three independently verifiable conclusions — that's what a good model looks like.</div></details></div>
 <div class="pager"><a class="prev" href="tddb-1-intuition.html"><div class="d">← Previous · Stage 1</div><div class="t">Intuition</div></a><a class="next" href="tddb-3-trapsize.html"><div class="d">Next · Stage 3 →</div><div class="t">Trap Size & Weibull Slope</div></a></div>
 <div class="foot"><b>Model scope</b>: percolation is simulated with a simplified cubic lattice model, and the Weibull slope emerges from the simulation itself; acceleration models (E-model / 1/E-model / power law) use commonly cited literature forms and parameter magnitudes. <b>This coursework is meant to show physical cause-and-effect and statistical behavior — it is not a calibrated process model and cannot substitute for measurement or TCAD.</b><br><b>Privacy</b>: a purely static page — everything runs locally in your browser. No backend, no cookies, no tracking. For education only; verify independently before relying on it.</div>
 </div>

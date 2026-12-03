@@ -19,9 +19,8 @@
 <div lang="zh-Hant">
 <p class="eyebrow">階段 5 / 7 · HCI 規格</p>
 <h1>HCI 的可靠度規格</h1>
-<p class="lede">前面四頁講物理。這一頁只講一件事：<b>產業如何把 HCI 的物理變成可以簽名的規格</b> ——
-判定準則怎麼定、應力條件怎麼選、溫度等級代表什麼，
-以及那個把整份教材串起來的陷阱：<b>產品級的高溫測試，抓不到 HCI。</b></p>
+<p class="lede">前面四頁講物理。這頁只講一件事：<b>產業如何把 HCI 的物理變成可以簽名的規格</b>——判定準則、應力條件、溫度等級，
+以及串起整份教材的陷阱：<b>產品級的高溫測試，抓不到 HCI。</b></p>
 
 <div class="tldr"><div class="t">一分鐘版</div>
 <ul>
@@ -34,7 +33,7 @@
 </ul></div>
 
 <h2>HCI 在標準體系裡的位置</h2>
-<p>可靠度標準有很多份，但跟 HCI 直接有關的只有下面這條線。其他（封裝完整性、ESD、溫度循環等）與 HCI 無關，這裡不列。</p>
+<p>可靠度標準很多，但跟 HCI 直接有關的只有下面這條線；其他（封裝完整性、ESD、溫度循環等）與 HCI 無關，不列。</p>
 <table>
 <thead><tr><th class="nw">層級</th><th class="nw">文件</th><th>對 HCI 的角色</th></tr></thead>
 <tbody>
@@ -58,11 +57,11 @@
 </table>
 <div class="key"><div class="t">一句話</div>
 <p style="margin:0"><b>HCI 是「製程級」的問題，不是「產品級」的問題。</b>
-它在晶圓上用專用結構量、用模型外推、交給設計端使用。
+在晶圓上用專用結構量、用模型外推、交給設計端使用。
 等到封裝後的 HTOL 才想抓它，時機太晚、機制上也抓不到。</p></div>
 
 <h2>判定準則：什麼叫「壞了」</h2>
-<p>HCI 不會讓元件突然不動，它是連續的參數漂移。所以「失效」必須人為定義一條線。</p>
+<p>HCI 不會讓元件突然不動，是連續的參數漂移，所以「失效」必須人為定義一條線。</p>
 
 <div class="spec"><div class="t">標準的監測參數與壽命定義</div>
 <p style="margin:6px 0 0">監測四個參數：<b>臨界電壓 V<sub>TH</sub>、轉導 G<sub>M</sub>、線性區汲極電流 I<sub>DLIN</sub>、飽和區汲極電流 I<sub>DSAT</sub></b>。
@@ -91,15 +90,13 @@
 
 <div class="key"><div class="t">最常被誤解的一點</div>
 <p style="margin:0"><b>ΔI<sub>DLIN</sub> ≫ ΔI<sub>DSAT</sub>（文獻常見比值 3–10 倍）是 HCI 局部損傷的必然結果，不是元件異常。</b>
-<br><br>所以「I<sub>DLIN</sub> 先撞線、I<sub>DSAT</sub> 還很寬鬆」是正常現象。
-真正該問的不是「為什麼 I<sub>DLIN</sub> 這麼差」，而是<b>「這顆元件在應用裡工作在哪個區？」</b>——
-線性區操作（開關、pass device）就該卡 I<sub>DLIN</sub>；飽和區操作（放大器、電流源）的功能參數是 I<sub>DSAT</sub> 與 G<sub>M</sub>，
-I<sub>DLIN</sub> 不是它的功能限制。
-<br><br>進階技巧：把 source 與 drain 對調再量一次（<b>reverse mode</b>），讓損傷端變成源極，敏感度會再放大 ——
-這是定位損傷位置、確認「損傷確實在汲極端」的標準手法。</p></div>
+<br><br>真正該問的不是「為什麼 I<sub>DLIN</sub> 這麼差」，而是<b>「這顆元件在應用裡工作在哪個區？」</b>——
+線性區操作（開關、pass device）就該卡 I<sub>DLIN</sub>；飽和區操作（放大器、電流源）的功能參數是 I<sub>DSAT</sub> 與 G<sub>M</sub>。
+<br><br>進階技巧：把 source 與 drain 對調再量（<b>reverse mode</b>），讓損傷端變成源極，敏感度再放大——
+這是確認「損傷確實在汲極端」的標準手法。</p></div>
 
 <h2>應力條件怎麼定</h2>
-<p>HCI 應力測試的流程，本質上就是階段 4 那條 Age function 的實驗版：</p>
+<p>HCI 應力測試的流程，本質上是階段 4 那條 Age function 的實驗版：</p>
 <table>
 <thead><tr><th class="nw">步驟</th><th>做什麼</th><th class="nw">為什麼</th></tr></thead>
 <tbody>
@@ -121,23 +118,23 @@ I<sub>DLIN</sub> 不是它的功能限制。
 <thead><tr><th class="nw">問題</th><th>答案</th></tr></thead>
 <tbody>
 <tr><td class="nw"><b>為什麼用 DC 應力，<br>而不是模擬真實的 AC 波形？</b></td>
-  <td>因為 <b>HCI 是準靜態的</b>：載子加熱在次皮秒尺度完成，而且<b>沒有回復效應</b>。
-  所以任意 AC 波形造成的損傷，等於沿波形對 DC 損傷率作積分。
-  <br>DC 應力提供的是<b>模型參數</b>；AC 的部分交給設計端的 reliability simulator 沿自己的波形積分。
-  <b>用 DC 建模、用模型算 AC</b> —— 這樣一組資料可以服務所有客戶電路。</td></tr>
+  <td>因為 <b>HCI 是準靜態的</b>（載子加熱在次皮秒完成）且<b>沒有回復效應</b>，
+  任意 AC 波形造成的損傷等於沿波形對 DC 損傷率作積分。
+  <br>DC 應力提供<b>模型參數</b>；AC 部分交給設計端的 reliability simulator 沿自己波形積分。
+  <b>用 DC 建模、用模型算 AC</b>——一組資料可服務所有客戶電路。</td></tr>
 <tr><td class="nw"><b>為什麼在晶圓層級做，<br>不等封裝後的 HTOL？</b></td>
-  <td>三個理由。<b>機制上抓不到</b>（HTOL 在 125 °C，對負活化能的 HCI 是減速）；
-  <b>時機太晚</b>（HTOL 是產品級測試，發現時製程已定版、客戶已投片）；
-  <b>交付物不對</b>（客戶要的是能放進 reliability simulator 的模型，不是一句「我們過了」）。</td></tr>
+  <td>三個理由：<b>機制上抓不到</b>（HTOL 在 125 °C，對負活化能的 HCI 是減速）；
+  <b>時機太晚</b>（發現時製程已定版、客戶已投片）；
+  <b>交付物不對</b>（客戶要的是模型，不是一句「我們過了」）。</td></tr>
 <tr><td class="nw"><b>為什麼在 peak I<sub>sub</sub>？<br>那裡是損傷最大的地方嗎？</b></td>
   <td><b>不完全是。</b>peak I<sub>sub</sub> 是<b>訊號最好量、加速最穩定</b>的條件，是傳統做法。
-  但損傷率 ∝ I<sub>sub</sub><sup>m</sup>/I<sub>D</sub><sup>m−1</sup>，它的峰值會落在<b>比 peak I<sub>sub</sub> 更低的 V<sub>G</sub></b>。
-  <br>兩者不同是正常的。實務建議：兩個條件都掃過一次，別預設它們重合。</td></tr>
+  但損傷率 ∝ I<sub>sub</sub><sup>m</sup>/I<sub>D</sub><sup>m−1</sup>，峰值會落在<b>比 peak I<sub>sub</sub> 更低的 V<sub>G</sub></b>。
+  實務建議：兩個條件都掃過，別預設它們重合。</td></tr>
 </tbody>
 </table>
 
 <h2 id="trap">溫度：HCI 專屬的陷阱</h2>
-<p>這是整份教材真正想帶你到的地方。把階段 4 的負活化能結論，放進規格的脈絡：</p>
+<p>這是整份教材真正想帶你到的地方：把階段 4 的負活化能結論放進規格的脈絡。</p>
 
 <table>
 <thead><tr><th class="nw">磨耗機制</th><th class="nw">活化能</th><th class="nw">125 °C 高溫測試</th><th>該怎麼測</th></tr></thead>
@@ -156,11 +153,10 @@ I<sub>DLIN</sub> 不是它的功能限制。
 
 <div class="key"><div class="t">陷阱與對策</div>
 <p style="margin:0"><b>陷阱：</b>「我們過了 1000 小時 125 °C 的 HTOL，所以可靠度沒問題。」
-—— 這句話對 NBTI、TDDB、電遷移大致成立，<b>對 HCI 完全不成立</b>。
-在 125 °C，HCI 的損傷率比室溫還低；元件如果會因 HCI 出事，HTOL 反而是最不容易抓到的條件。
-<br><br><b>對策：</b>HCI 必須在晶圓層級單獨做，而且應力溫度要涵蓋規格的<b>低溫端</b>。
-對 Grade 0 / 1 的車規元件，那是 <b>−40 °C</b>，不是 150 °C。
-很多 qual 計畫只在高溫做，就是這樣漏掉 HCI 的 worst corner。</p></div>
+——這句話對 NBTI、TDDB、電遷移大致成立，<b>對 HCI 完全不成立</b>：125 °C 時 HCI 的損傷率比室溫還低，
+HTOL 反而是最不容易抓到問題的條件。
+<br><br><b>對策：</b>HCI 必須在晶圓層級單獨做，應力溫度要涵蓋規格的<b>低溫端</b>——
+對 Grade 0 / 1 車規元件是 <b>−40 °C</b>，不是 150 °C。很多 qual 計畫只做高溫，就這樣漏掉 worst corner。</p></div>
 </div>
 
 <div lang="en">
@@ -189,11 +185,11 @@ I<sub>DLIN</sub> 不是它的功能限制。
 </table>
 <div class="key"><div class="t">In one line</div>
 <p style="margin:0"><b>HCI is a "process-level" problem, not a "product-level" one.</b>
-It's measured on-wafer with dedicated structures, extrapolated with a model, and handed to the design side to use.
-Waiting until post-package HTOL to try to catch it is both too late and, mechanistically, doesn't work.</p></div>
+It's measured on-wafer with dedicated structures, extrapolated with a model, and handed to design to use.
+Waiting until post-package HTOL to catch it is both too late and, mechanistically, doesn't work.</p></div>
 
 <h2>Pass/fail criteria: what counts as "broken"</h2>
-<p>HCI doesn't make a device suddenly stop working — it's continuous parameter drift. So "failure" has to be an arbitrarily defined line.</p>
+<p>HCI doesn't make a device suddenly stop working — it's continuous drift, so "failure" has to be an arbitrarily defined line.</p>
 
 <div class="spec"><div class="t">Standard monitored parameters and lifetime definition</div>
 <p style="margin:6px 0 0">Four parameters are monitored: <b>threshold voltage V<sub>TH</sub>, transconductance G<sub>M</sub>, linear-region drain current I<sub>DLIN</sub>, saturation-region drain current I<sub>DSAT</sub></b>.
@@ -222,12 +218,10 @@ Waiting until post-package HTOL to try to catch it is both too late and, mechani
 
 <div class="key"><div class="t">The point most commonly misread</div>
 <p style="margin:0"><b>ΔI<sub>DLIN</sub> ≫ ΔI<sub>DSAT</sub> (commonly 3-10× in the literature) is the inevitable result of HCI's localized damage, not a device anomaly.</b>
-<br><br>So "I<sub>DLIN</sub> hits its limit first while I<sub>DSAT</sub> still has plenty of margin" is normal.
-The right question isn't "why is I<sub>DLIN</sub> so bad," it's <b>"which region does this device actually operate in?"</b> —
-linear-region operation (switches, pass devices) should be gated on I<sub>DLIN</sub>; saturation-region operation (amplifiers, current sources) has I<sub>DSAT</sub> and G<sub>M</sub> as its functional parameters,
-and I<sub>DLIN</sub> isn't a functional limit for it.
-<br><br>Advanced trick: swap source and drain and re-measure (<b>reverse mode</b>), turning the damaged end into the source, which amplifies sensitivity further —
-the standard technique for locating the damage and confirming "the damage really is at the drain."</p></div>
+<br><br>The right question isn't "why is I<sub>DLIN</sub> so bad," it's <b>"which region does this device actually operate in?"</b> —
+linear-region operation (switches, pass devices) should be gated on I<sub>DLIN</sub>; saturation-region operation (amplifiers, current sources) has I<sub>DSAT</sub> and G<sub>M</sub> as its functional parameters.
+<br><br>Advanced trick: swap source and drain and re-measure (<b>reverse mode</b>), turning the damaged end into the source — amplifies sensitivity further and
+confirms "the damage really is at the drain."</p></div>
 
 <h2>How stress conditions are set</h2>
 <p>The HCI stress-test procedure is, in essence, the experimental version of Stage 4's Age function:</p>
@@ -252,23 +246,23 @@ the standard technique for locating the damage and confirming "the damage really
 <thead><tr><th class="nw">Question</th><th>Answer</th></tr></thead>
 <tbody>
 <tr><td class="nw"><b>Why DC stress,<br>instead of simulating a real AC waveform?</b></td>
-  <td>Because <b>HCI is quasi-static</b>: carrier heating happens on a sub-picosecond timescale, and <b>there's no recovery effect</b>.
-  So the damage from any AC waveform equals the integral of the DC damage rate along that waveform.
-  <br>DC stress supplies <b>model parameters</b>; the AC part is left to the design side's reliability simulator, integrated along their own waveform.
-  <b>Model with DC, compute AC from the model</b> — that way one dataset can serve every customer circuit.</td></tr>
+  <td>Because <b>HCI is quasi-static</b> (carrier heating happens sub-picosecond) with <b>no recovery effect</b>,
+  so the damage from any AC waveform equals the integral of the DC damage rate along it.
+  <br>DC stress supplies <b>model parameters</b>; the AC part is left to the design side's reliability simulator.
+  <b>Model with DC, compute AC from the model</b> — one dataset serves every customer circuit.</td></tr>
 <tr><td class="nw"><b>Why test at wafer level<br>instead of waiting for post-package HTOL?</b></td>
-  <td>Three reasons. <b>Mechanistically it wouldn't catch it</b> (HTOL runs at 125 °C, which decelerates HCI's negative-activation-energy behavior);
-  <b>it's too late</b> (HTOL is a product-level test — by the time you find out, the process is frozen and customers have already taped out);
-  <b>it's the wrong deliverable</b> (customers need a model they can plug into a reliability simulator, not a "we passed").</td></tr>
+  <td>Three reasons: <b>mechanistically it wouldn't catch it</b> (HTOL at 125 °C decelerates HCI's negative-activation-energy behavior);
+  <b>it's too late</b> (by the time you find out, the process is frozen and customers have taped out);
+  <b>it's the wrong deliverable</b> (customers need a model, not a "we passed").</td></tr>
 <tr><td class="nw"><b>Why stress at peak I<sub>sub</sub>?<br>Is that where the damage is worst?</b></td>
-  <td><b>Not exactly.</b> Peak I<sub>sub</sub> is the condition where the <b>signal is easiest to measure and the acceleration is most stable</b> — that's why it became standard practice.
-  But since the damage rate ∝ I<sub>sub</sub><sup>m</sup>/I<sub>D</sub><sup>m−1</sup>, its actual peak sits at <b>a lower V<sub>G</sub> than peak I<sub>sub</sub></b>.
-  <br>It's normal for the two to differ. Practical advice: sweep both conditions rather than assuming they coincide.</td></tr>
+  <td><b>Not exactly.</b> Peak I<sub>sub</sub> is where the <b>signal is easiest to measure and acceleration most stable</b> — that's why it's standard.
+  But the damage rate ∝ I<sub>sub</sub><sup>m</sup>/I<sub>D</sub><sup>m−1</sup>, so its actual peak sits at <b>a lower V<sub>G</sub> than peak I<sub>sub</sub></b>.
+  Practical advice: sweep both conditions rather than assuming they coincide.</td></tr>
 </tbody>
 </table>
 
 <h2 id="trap-en">Temperature: HCI's own trap</h2>
-<p>This is where this whole course has really been leading. Put Stage 4's negative-activation-energy result into the context of a spec:</p>
+<p>This is where this whole course has been leading: put Stage 4's negative-activation-energy result into the context of a spec.</p>
 
 <table>
 <thead><tr><th class="nw">Wear-out mechanism</th><th class="nw">Activation energy</th><th class="nw">125 °C high-temp test</th><th>How to test it</th></tr></thead>
@@ -287,11 +281,10 @@ the standard technique for locating the damage and confirming "the damage really
 
 <div class="key"><div class="t">The trap, and the fix</div>
 <p style="margin:0"><b>The trap:</b> "We passed 1000 hours of 125 °C HTOL, so reliability is fine."
-— That statement roughly holds for NBTI, TDDB, and electromigration, but <b>it doesn't hold for HCI at all</b>.
-At 125 °C, HCI's damage rate is lower than at room temperature; if a device is going to have an HCI problem, HTOL is precisely the condition least likely to catch it.
-<br><br><b>The fix:</b> HCI must be tested separately at wafer level, with the stress temperature covering the spec's <b>low-temperature end</b>.
-For Grade 0 / 1 automotive parts, that's <b>−40 °C</b>, not 150 °C.
-A lot of qual plans only test at high temperature — that's exactly how HCI's worst corner gets missed.</p></div>
+— That holds roughly for NBTI, TDDB, and electromigration, but <b>not at all for HCI</b>: at 125 °C its damage rate is lower than at room temperature,
+so HTOL is precisely the condition least likely to catch a problem.
+<br><br><b>The fix:</b> test HCI separately at wafer level, with stress temperature covering the spec's <b>low-temperature end</b> —
+<b>−40 °C</b> for Grade 0/1 automotive parts, not 150 °C. Plenty of qual plans only test high temperature, missing the worst corner this way.</p></div>
 </div>
 
 <div lang="en">
@@ -312,9 +305,8 @@ For HCI, what matters isn't the upper bound — it's the <b>lower</b> one:</p>
 </tbody>
 </table>
 <p class="note"><b>Two things to note.</b>
-① AEC-Q100 specifies the <b>stress-test items and conditions</b>, not "how many years this part will last"; that lifetime comes from the automaker's mission profile,
-which the supplier uses to compute acceleration factors and set stress conditions from there. <b>"Passed Grade 1" does not mean "good for fifteen years."</b>
-② For most other mechanisms, qual focuses on the upper temperature; <b>for HCI, the focus is the lower bound</b>. The same qual plan has to cover both ends.</p>
+① AEC-Q100 specifies <b>stress-test items and conditions</b>, not "how many years this part will last" — that comes from the automaker's mission profile. <b>"Passed Grade 1" doesn't mean "good for fifteen years."</b>
+② Most other mechanisms qual at the upper temperature; <b>for HCI, the focus is the lower bound</b>. The same qual plan has to cover both ends.</p>
 </div>
 
 <div class="card">
@@ -353,10 +345,9 @@ which the supplier uses to compute acceleration factors and set stress condition
   <td class="nw">JESD47、AEC-Q100</td></tr>
 </tbody>
 </table>
-<p class="note"><b>接縫處最容易出事：</b>foundry 給的模型適用範圍、設計端用的 mission profile、
-產品端的測試條件，三者假設不一致時沒有人會發現 —— 直到量產後的返修率上升。
-對 HCI 尤其如此，因為它是唯一一個「產品級測試看不到」的主要機制。</p>
-<div class="quiz"><h3>檢查你懂了嗎</h3><details><summary>為什麼 HCI 的壽命準則 V<sub>TH</sub> 用「變化 50 mV」，其他參數卻用「變化 10%」？</summary><div class="a">因為對電路而言，V<sub>t</sub> 的<b>絕對漂移量</b>才是有意義的。50 mV 的偏移在類比電路裡直接變成 offset、在數位電路裡直接改變 noise margin —— 這件事跟 V<sub>t</sub> 原本是 0.4 V 還是 0.8 V 無關。<br><br>相對地，電流與轉導的絕對值隨元件尺寸差好幾個數量級，只有百分比才可比較。<b>準則的形式（絕對值 vs 百分比）反映的是它對應的電路功能，不是隨便定的。</b></div></details><details><summary>I<sub>DLIN</sub> 撞線但 I<sub>DSAT</sub> 還很寬鬆，是元件有問題嗎？</summary><div class="a"><b>不是，這是必然結果。</b>HCI 的損傷集中在汲極端幾十奈米。線性區量測時整條通道均勻反轉，損傷區直接串在電流路徑上（等效串聯電阻 + 局部 V<sub>t</sub> shift）→ 極敏感；飽和區量測時電流由源極端的位障與速度飽和決定 → 不敏感。文獻常見比值 3–10 倍。<br><br>真正該問的是：<b>這顆元件在應用裡工作在線性區還是飽和區？</b>線性區操作（開關、pass device、R<sub>on</sub> 是功能本身）就該卡 I<sub>DLIN</sub>；飽和區操作（放大器、電流源）的功能參數是 I<sub>DSAT</sub> 與 G<sub>M</sub>。</div></details><details><summary>為什麼 HCI 應力用 DC，而不是直接模擬客戶的 AC 波形？</summary><div class="a">因為 HCI 是<b>準靜態</b>（載子加熱在次皮秒完成）而且<b>沒有回復</b>，所以任意波形的損傷等於沿波形對 DC 損傷率作積分。<br><br>因此正確的分工是：<b>foundry 用 DC 應力建立模型參數，設計端用自己的波形去積分。</b>一組 DC 資料可以服務所有客戶電路 —— 如果改成用某個特定 AC 波形去測，那份資料只對那個電路有效。<br><br>（順帶一提：NBTI 有回復效應，這個「DC 建模、AC 積分」的邏輯對它就不能直接套用。）</div></details><details><summary>為什麼在 peak I<sub>sub</sub> 施加應力？那裡是損傷最大的地方嗎？</summary><div class="a"><b>不完全是。</b>peak I<sub>sub</sub> 是<b>訊號最好量、加速最穩定、可重複性最好</b>的條件，所以成為傳統做法。<br><br>但損傷率 ∝ I<sub>sub</sub><sup>m</sup>/I<sub>D</sub><sup>m−1</sup>，分母的 I<sub>D</sub><sup>m−1</sup> 會把峰值往<b>更低的 V<sub>G</sub></b>（低電流、高電場）拉。兩個峰不重合是正常的，實務上建議兩個條件都掃過，不要預設它們一樣。</div></details><details><summary>客戶說「你們的元件過了 1000 小時 125 °C 的 HTOL，所以 HCI 沒問題」。這句話對嗎？</summary><div class="a"><b>完全不對，而且是最危險的一種誤解。</b>HTOL 靠高溫加速，這對 NBTI、TDDB、電遷移（正活化能）成立，<b>但 HCI 的活化能是負的</b> —— 125 °C 的 HCI 損傷率比室溫還低。<br><br>換句話說，HTOL 對 HCI 不但不是加速測試，反而是<b>最不容易抓到問題的條件</b>。HCI 必須在晶圓層級用 JESD28 的方法單獨做，而且要涵蓋規格的<b>低溫端</b>。</div></details><details><summary>身為 foundry，交給客戶的 HCI 資料應該是什麼？</summary><div class="a"><b>是模型，不是一個壽命數字。</b>客戶（IC 設計端）需要的是能放進 reliability simulator 的參數：Age function 的 m、A<sub>i</sub>、B<sub>i</sub>，加上 E<sub>a</sub> 與它們各自的<b>適用範圍</b>（電壓區間、溫度區間、ΔL/L 的有效範圍）。<br><br>因為設計端的電路波形千變萬化，只有模型能讓他們沿自己的波形積分。給一句「我們的元件十年沒問題」對他們毫無用處 —— 那句話只在你假設的 mission profile 下成立。</div></details></div>
+<p class="note"><b>接縫處最容易出事：</b>foundry 的模型適用範圍、設計端的 mission profile、產品端的測試條件，
+三者假設不一致時沒有人會發現——直到量產後返修率上升。對 HCI 尤其如此，因為它是唯一「產品級測試看不到」的主要機制。</p>
+<div class="quiz"><h3>檢查你懂了嗎</h3><details><summary>為什麼 HCI 的壽命準則 V<sub>TH</sub> 用「變化 50 mV」，其他參數卻用「變化 10%」？</summary><div class="a">因為對電路而言，V<sub>t</sub> 的<b>絕對漂移量</b>才有意義：50 mV 的偏移在類比電路裡直接變成 offset、在數位電路裡改變 noise margin，跟 V<sub>t</sub> 原本是 0.4 V 還是 0.8 V 無關。<br><br>相對地，電流與轉導的絕對值隨元件尺寸差好幾個數量級，只有百分比可比較。<b>準則的形式反映的是對應的電路功能，不是隨便定的。</b></div></details><details><summary>I<sub>DLIN</sub> 撞線但 I<sub>DSAT</sub> 還很寬鬆，是元件有問題嗎？</summary><div class="a"><b>不是，這是必然結果。</b>線性區量測時損傷區直接串在電流路徑上（等效串聯電阻 + 局部 V<sub>t</sub> shift）→ 極敏感；飽和區量測由源極端位障與速度飽和決定 → 不敏感。文獻常見比值 3–10 倍。<br><br>真正該問的是：<b>這顆元件工作在線性區還是飽和區？</b>線性區操作（開關、pass device）就該卡 I<sub>DLIN</sub>；飽和區操作（放大器、電流源）的功能參數是 I<sub>DSAT</sub> 與 G<sub>M</sub>。</div></details><details><summary>為什麼 HCI 應力用 DC，而不是直接模擬客戶的 AC 波形？</summary><div class="a">因為 HCI 是<b>準靜態</b>且<b>沒有回復</b>，任意波形的損傷等於沿波形對 DC 損傷率作積分。<br><br>正確分工是：<b>foundry 用 DC 應力建立模型參數，設計端用自己波形積分。</b>一組 DC 資料可服務所有客戶電路——改成測某個特定 AC 波形，那份資料就只對那個電路有效。<br><br>（NBTI 有回復效應，這套邏輯對它不能直接套用。）</div></details><details><summary>為什麼在 peak I<sub>sub</sub> 施加應力？那裡是損傷最大的地方嗎？</summary><div class="a"><b>不完全是。</b>peak I<sub>sub</sub> 是<b>訊號最好量、加速最穩定</b>的條件，所以成為傳統做法。<br><br>但損傷率 ∝ I<sub>sub</sub><sup>m</sup>/I<sub>D</sub><sup>m−1</sup>，會把峰值往<b>更低的 V<sub>G</sub></b> 拉。兩個峰不重合是正常的，建議兩個條件都掃過。</div></details><details><summary>客戶說「你們的元件過了 1000 小時 125 °C 的 HTOL，所以 HCI 沒問題」。這句話對嗎？</summary><div class="a"><b>完全不對，是最危險的誤解之一。</b>HTOL 靠高溫加速，對 NBTI、TDDB、電遷移（正活化能）成立，<b>但 HCI 活化能是負的</b>——125 °C 的 HCI 損傷率比室溫還低。<br><br>HTOL 對 HCI 反而是<b>最不容易抓到問題的條件</b>。HCI 必須用 JESD28 在晶圓層級單獨做，且涵蓋規格的<b>低溫端</b>。</div></details><details><summary>身為 foundry，交給客戶的 HCI 資料應該是什麼？</summary><div class="a"><b>是模型，不是一個壽命數字。</b>客戶需要能放進 reliability simulator 的參數：Age function 的 m、A<sub>i</sub>、B<sub>i</sub>，加上 E<sub>a</sub> 與各自的<b>適用範圍</b>。<br><br>設計端的電路波形千變萬化，只有模型能讓他們沿自己波形積分。「我們的元件十年沒問題」對他們沒用——那句話只在你假設的 mission profile 下成立。</div></details></div>
 <h2>來源與查證狀態</h2>
 <p class="note">依照「呈現的資料事實必須與來源相同」的原則，以下標明每一項的查證狀態。</p>
 <table>
@@ -418,10 +409,10 @@ which the supplier uses to compute acceleration factors and set stress condition
   <td class="nw">JESD47, AEC-Q100</td></tr>
 </tbody>
 </table>
-<p class="note"><b>The seams are where things go wrong:</b> when the foundry's model's valid range, the design side's mission profile,
+<p class="note"><b>The seams are where things go wrong:</b> when the foundry's valid range, the design side's mission profile,
 and the product side's test conditions carry mismatched assumptions, nobody notices — until the return rate climbs after volume production.
-This is especially true for HCI, since it's the one major mechanism that "product-level testing can't see."</p>
-<div class="quiz"><h3>Check your understanding</h3><details><summary>Why does HCI's lifetime criterion for V<sub>TH</sub> use "a 50 mV change" while the other parameters use "a 10% change"?</summary><div class="a">Because for a circuit, it's V<sub>t</sub>'s <b>absolute drift</b> that matters. A 50 mV shift becomes an offset in an analog circuit or directly eats into noise margin in a digital circuit — regardless of whether V<sub>t</sub> started at 0.4 V or 0.8 V.<br><br>By contrast, the absolute values of current and transconductance vary by orders of magnitude across device sizes, so only a percentage is comparable. <b>The form of the criterion (absolute vs. percentage) reflects the circuit function it corresponds to — it's not arbitrary.</b></div></details><details><summary>I<sub>DLIN</sub> hits its limit while I<sub>DSAT</sub> still has plenty of margin — is something wrong with the device?</summary><div class="a"><b>No, this is the inevitable outcome.</b> HCI's damage is concentrated in a few tens of nanometers at the drain. A linear-region measurement uniformly inverts the whole channel, putting the damaged region directly in series with the current path (equivalent series resistance + local V<sub>t</sub> shift) → extremely sensitive; a saturation-region measurement is dominated by the source-side barrier and velocity saturation → insensitive. Ratios of 3-10× are common in the literature.<br><br>The real question is: <b>which region does this device actually operate in?</b> Linear-region operation (switches, pass devices, where R<sub>on</sub> is the function itself) should be gated on I<sub>DLIN</sub>; saturation-region operation (amplifiers, current sources) has I<sub>DSAT</sub> and G<sub>M</sub> as its functional parameters.</div></details><details><summary>Why does HCI stress use DC instead of directly simulating the customer's AC waveform?</summary><div class="a">Because HCI is <b>quasi-static</b> (carrier heating completes in sub-picoseconds) and has <b>no recovery</b>, so the damage from any waveform equals the integral of the DC damage rate along that waveform.<br><br>So the correct division of labor is: <b>the foundry builds model parameters from DC stress, and the design side integrates along their own waveform.</b> One set of DC data can serve every customer circuit — if you instead measured against one specific AC waveform, that data would only be valid for that one circuit.<br><br>(As an aside: NBTI does have a recovery effect, so this "model with DC, integrate AC" logic can't be applied to it directly.)</div></details><details><summary>Why stress at peak I<sub>sub</sub>? Is that where the damage is worst?</summary><div class="a"><b>Not exactly.</b> Peak I<sub>sub</sub> is the condition with the <b>easiest signal to measure, the most stable acceleration, and the best repeatability</b>, which is why it became standard practice.<br><br>But since the damage rate ∝ I<sub>sub</sub><sup>m</sup>/I<sub>D</sub><sup>m−1</sup>, the I<sub>D</sub><sup>m−1</sup> in the denominator pulls the true peak toward <b>a lower V<sub>G</sub></b> (lower current, higher field). It's normal for the two peaks not to coincide; in practice, sweep both conditions rather than assuming they're the same.</div></details><details><summary>A customer says "your device passed 1000 hours of 125 °C HTOL, so HCI isn't a problem." Is that right?</summary><div class="a"><b>Completely wrong, and one of the most dangerous misunderstandings out there.</b> HTOL relies on high temperature for acceleration, which holds for NBTI, TDDB, and electromigration (positive activation energy), <b>but HCI's activation energy is negative</b> — HCI's damage rate at 125 °C is lower than at room temperature.<br><br>In other words, HTOL isn't just a non-accelerated test for HCI — it's <b>precisely the condition least likely to catch a problem</b>. HCI has to be tested separately at wafer level using the JESD28 method, covering the spec's <b>low-temperature end</b>.</div></details><details><summary>As a foundry, what HCI data should you hand to customers?</summary><div class="a"><b>A model, not a single lifetime number.</b> The customer (the IC design side) needs parameters they can plug into a reliability simulator: the Age function's m, A<sub>i</sub>, B<sub>i</sub>, plus E<sub>a</sub> and each one's <b>valid range</b> (voltage range, temperature range, the valid range of ΔL/L).<br><br>Because the design side's circuit waveforms vary endlessly, only a model lets them integrate along their own waveform. Telling them "our device is fine for ten years" is useless — that statement only holds under the mission profile you assumed.</div></details></div>
+This is especially true for HCI, the one major mechanism "product-level testing can't see."</p>
+<div class="quiz"><h3>Check your understanding</h3><details><summary>Why does HCI's lifetime criterion for V<sub>TH</sub> use "a 50 mV change" while others use "a 10% change"?</summary><div class="a">Because for a circuit, V<sub>t</sub>'s <b>absolute drift</b> matters: a 50 mV shift becomes an offset in an analog circuit or eats into digital noise margin, regardless of whether V<sub>t</sub> started at 0.4 V or 0.8 V.<br><br>Current and transconductance vary by orders of magnitude across device sizes, so only a percentage is comparable. <b>The criterion's form reflects the circuit function it corresponds to — not arbitrary.</b></div></details><details><summary>I<sub>DLIN</sub> hits its limit while I<sub>DSAT</sub> still has plenty of margin — is something wrong?</summary><div class="a"><b>No, this is the inevitable outcome.</b> A linear-region measurement puts the damaged region directly in series with the current path → extremely sensitive; a saturation-region measurement is dominated by the source-side barrier → insensitive. Ratios of 3-10× are common.<br><br>The real question: <b>which region does this device operate in?</b> Linear-region operation should be gated on I<sub>DLIN</sub>; saturation-region operation has I<sub>DSAT</sub> and G<sub>M</sub> as its functional parameters.</div></details><details><summary>Why does HCI stress use DC instead of simulating the customer's AC waveform?</summary><div class="a">Because HCI is <b>quasi-static</b> with <b>no recovery</b>, so the damage from any waveform equals the integral of the DC damage rate along it.<br><br>The correct division: <b>the foundry builds model parameters from DC stress, design integrates along its own waveform.</b> One DC dataset serves every customer circuit — measuring one specific AC waveform would only be valid for that circuit.<br><br>(NBTI does have recovery, so this logic doesn't apply directly to it.)</div></details><details><summary>Why stress at peak I<sub>sub</sub>? Is that where the damage is worst?</summary><div class="a"><b>Not exactly.</b> Peak I<sub>sub</sub> has the <b>easiest signal and most stable acceleration</b>, which is why it's standard.<br><br>But the damage rate ∝ I<sub>sub</sub><sup>m</sup>/I<sub>D</sub><sup>m−1</sup> pulls the true peak toward <b>a lower V<sub>G</sub></b>. It's normal for the two peaks to differ — sweep both conditions rather than assume they match.</div></details><details><summary>A customer says "your device passed 1000 hours of 125 °C HTOL, so HCI isn't a problem." Right?</summary><div class="a"><b>Completely wrong — one of the most dangerous misunderstandings out there.</b> HTOL's acceleration holds for NBTI, TDDB, and electromigration (positive activation energy), <b>but HCI's is negative</b> — its damage rate at 125 °C is lower than at room temperature.<br><br>HTOL is <b>precisely the condition least likely to catch a problem</b>. HCI must be tested separately at wafer level with JESD28, covering the <b>low-temperature end</b>.</div></details><details><summary>As a foundry, what HCI data should you hand to customers?</summary><div class="a"><b>A model, not a single lifetime number.</b> Customers need parameters for a reliability simulator: the Age function's m, A<sub>i</sub>, B<sub>i</sub>, plus E<sub>a</sub> and each one's <b>valid range</b>.<br><br>Since circuit waveforms vary endlessly, only a model lets them integrate along their own waveform. "Fine for ten years" is useless — it only holds under the mission profile you assumed.</div></details></div>
 <h2>Sources and verification status</h2>
 <p class="note">Following the principle that "the facts presented must match the source," the verification status of each item is noted below.</p>
 <table>
@@ -524,36 +515,30 @@ function drawG(){
   var Ea=activationEnergy(Object.assign({},P,D));
   var arr=Math.exp(-Ea/K*(1/233.15-1/423.15));
   $('gnote').innerHTML = L(
-    '從 Grade 0 的上限（+150 °C）降到下限（−40 °C），本模型算出損傷率變成 <b>'+
+    '從 Grade 0 上限（+150 °C）降到下限（−40 °C），本模型算出損傷率變成 <b>'+
       (isFinite(ratio)?ratio.toFixed(1):'—')+' 倍</b>；'+
-      '而 HTOL 的 125 °C 只有室溫的 <b>'+(isFinite(r125/r25)?(r125/r25).toFixed(2):'—')+' 倍</b> —— '+
+      'HTOL 的 125 °C 只有室溫的 <b>'+(isFinite(r125/r25)?(r125/r25).toFixed(2):'—')+' 倍</b>——'+
       '<b>對 HCI，高溫測試是減速，不是加速。</b>'+
       '<br><br><b>兩個必須一起講的但書：</b>'+
-      '<br>① <b>這不是純 Arrhenius。</b>用上面標的 E<sub>a</sub> = '+Ea.toFixed(3)+' eV 直接外推只會得到約 <b>'+
-      arr.toFixed(0)+' 倍</b>，比模型實算的 '+(isFinite(ratio)?ratio.toFixed(0):'—')+' 倍小。'+
-      '因為 λ(T)=λ<sub>0</sub>tanh(E<sub>p</sub>/2kT) 不是指數形式，<b>E<sub>a</sub> 本身會隨溫度變化</b>，'+
-      '標示的值只是 25 °C 附近的切線斜率。這就是為什麼報告 E<sub>a</sub> 一定要附上量測的溫度區間。'+
-      '<br>② <b>倍率本身要打折看。</b>本模型未納入的效應（LDD、二維摻雜、實際的遷移率溫度依賴、'+
-      '低溫下載子凍結與封裝熱阻）都會壓低這個比值；文獻上 125 °C → −40 °C 的實測比值通常落在'+
-      '<b>個位數到十幾倍</b>，而不是數百倍。<b>「低溫較嚴重、HTOL 抓不到」這個定性結論很穩固；'+
-      '倍率的絕對值請以你自己的實測為準。</b>'+
-      '<br><br>另外把 V<sub>D</sub> 調低（更接近真實使用條件），會看到曲線變陡 —— '+
-      '因為 |E<sub>a</sub>| 在低電場時更大。<b>用高壓應力量到的 E<sub>a</sub> 去外推，會低估使用條件下低溫的風險。</b>',
-    'Going from Grade 0\'s upper bound (+150 °C) down to its lower bound (−40 °C), this model computes the damage rate changing by <b>'+
+      '<br>① <b>這不是純 Arrhenius。</b>用上面的 E<sub>a</sub> = '+Ea.toFixed(3)+' eV 直接外推只得約 <b>'+
+      arr.toFixed(0)+' 倍</b>，比模型實算的 '+(isFinite(ratio)?ratio.toFixed(0):'—')+' 倍小，'+
+      '因為 λ(T) 不是指數形式，<b>E<sub>a</sub> 本身隨溫度變化</b>，標示值只是 25 °C 附近的切線斜率——報告 E<sub>a</sub> 務必附上量測溫度區間。'+
+      '<br>② <b>倍率本身要打折看。</b>本模型未納入的效應會壓低這個比值；文獻上 125 °C → −40 °C 的實測比值通常是'+
+      '<b>個位數到十幾倍</b>，不是數百倍。<b>「低溫較嚴重、HTOL 抓不到」這個定性結論很穩固；倍率絕對值請以實測為準。</b>'+
+      '<br><br>把 V<sub>D</sub> 調低（更接近真實使用條件）會看到曲線變陡——'+
+      '<b>用高壓應力量到的 E<sub>a</sub> 去外推，會低估使用條件下低溫的風險。</b>',
+    'Going from Grade 0\'s upper bound (+150 °C) to its lower bound (−40 °C), this model computes the damage rate changing by <b>'+
       (isFinite(ratio)?ratio.toFixed(1):'—')+'×</b>; '+
-      'while HTOL\'s 125 °C is only <b>'+(isFinite(r125/r25)?(r125/r25).toFixed(2):'—')+'×</b> room temperature — '+
+      'HTOL\'s 125 °C is only <b>'+(isFinite(r125/r25)?(r125/r25).toFixed(2):'—')+'×</b> room temperature — '+
       '<b>for HCI, a high-temperature test decelerates it, rather than accelerating it.</b>'+
-      '<br><br><b>Two caveats that always need to travel together:</b>'+
-      '<br>① <b>This isn\'t pure Arrhenius behavior.</b> Extrapolating directly with the E<sub>a</sub> = '+Ea.toFixed(3)+' eV shown above only gives about <b>'+
-      arr.toFixed(0)+'×</b>, smaller than the model\'s actual '+(isFinite(ratio)?ratio.toFixed(0):'—')+'×. '+
-      'Because λ(T)=λ<sub>0</sub>tanh(E<sub>p</sub>/2kT) isn\'t exponential in form, <b>E<sub>a</sub> itself changes with temperature</b> — '+
-      'the value shown is just the tangent slope near 25 °C. That\'s exactly why reporting E<sub>a</sub> always needs to come with the temperature range it was measured over.'+
-      '<br>② <b>Take the ratio itself with a grain of salt.</b> Effects this model omits (LDD, 2D doping, the real temperature dependence of mobility, '+
-      'carrier freeze-out at low temperature, and package thermal resistance) would all pull this ratio down; literature-reported 125 °C → −40 °C measured ratios usually fall in the '+
-      '<b>single digits to low teens</b>, not hundreds. <b>The qualitative conclusion (worse at low temperature, HTOL doesn\'t catch it) is solid; '+
-      'defer to your own measurements for the ratio\'s absolute value.</b>'+
-      '<br><br>Also, lowering V<sub>D</sub> (closer to a real use condition) makes the curve steeper — '+
-      'because |E<sub>a</sub>| is larger at lower fields. <b>Extrapolating from an E<sub>a</sub> measured under high-voltage stress will underestimate the low-temperature risk at use conditions.</b>'
+      '<br><br><b>Two caveats that travel together:</b>'+
+      '<br>① <b>This isn\'t pure Arrhenius.</b> Extrapolating with E<sub>a</sub> = '+Ea.toFixed(3)+' eV above gives only about <b>'+
+      arr.toFixed(0)+'×</b>, smaller than the model\'s actual '+(isFinite(ratio)?ratio.toFixed(0):'—')+'×, '+
+      'because λ(T) isn\'t exponential — <b>E<sub>a</sub> itself changes with temperature</b>, the value shown is just the tangent slope near 25 °C. Always report E<sub>a</sub> with the temperature range it was measured over.'+
+      '<br>② <b>Take the ratio with a grain of salt.</b> Effects this model omits would pull it down; literature-reported 125 °C → −40 °C ratios usually fall in the '+
+      '<b>single digits to low teens</b>, not hundreds. <b>The qualitative conclusion is solid; defer to your own measurements for the absolute value.</b>'+
+      '<br><br>Lowering V<sub>D</sub> (closer to real use) makes the curve steeper — '+
+      '<b>extrapolating from an E<sub>a</sub> measured under high-voltage stress underestimates the low-temperature risk at use conditions.</b>'
   );
 }
 $('rVD5').addEventListener('input',function(e){D.VD=parseFloat(e.target.value);$('vVD5').textContent=D.VD.toFixed(2)+' V';drawG();});

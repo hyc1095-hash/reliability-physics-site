@@ -124,9 +124,9 @@ Which distribution does the 1-ppm verdict actually land on?</p>
 
 <div lang="zh-Hant">
 <div class="key"><b>看清楚這件事：只要外質不良比例高於你的目標失效率，那條線就完全由外質決定。</b>
-此時再怎麼改善本質壽命（加厚、降壓）都不會讓判定變好 ——
+此時再怎麼改善本質壽命（加厚、降壓）都不會讓判定變好——
 你要做的是<b>把外質模式消掉</b>（製程潔淨度、antenna 規則）或<b>篩掉它</b>（burn-in）。
-反過來說，外質已經降到目標失效率以下之後，本質壽命才重新變成瓶頸。
+反過來，外質降到目標失效率以下之後，本質壽命才重新變成瓶頸。
 <b>搞錯自己在哪一個區間，是 TDDB 改善計畫最常見的浪費。</b></div>
 
 <h2>對策一：製程</h2>
@@ -251,9 +251,9 @@ DVFS（動態電壓頻率調節）除了省電，也是在省 TDDB 壽命。</p>
 <tr><td class="nw">High-k</td><td class="nw">漏電（非 TDDB）</td><td class="nw"><b>不確定</b></td><td class="nw">全新的缺陷物理</td><td class="nw">Foundry</td></tr>
 </tbody></table>
 <p class="note"><b>兩個容易被忽略的重點：</b>
-（一）表中「槓桿極大」的三項裡有兩項不在 foundry 手上 —— TDDB 是<b>跨層的問題</b>；
-（二）氮化這一項是 TDDB 與 NBTI 的直接對打，
-單獨最佳化任何一個機制都會把另一個弄壞。可靠度是聯合最佳化，不是逐項闖關。</p>
+（一）表中「槓桿極大」的三項裡有兩項不在 foundry 手上——TDDB 是<b>跨層的問題</b>；
+（二）氮化這一項是 TDDB 與 NBTI 的直接對打，單獨最佳化任何一個機制都會把另一個弄壞。
+可靠度是聯合最佳化，不是逐項闖關。</p>
 <div class="quiz"><h3>檢查你懂了嗎</h3><details><summary>主管要你「把 TDDB 壽命提升 10 倍」，預算只夠做一件事。你會先看什麼？</summary><div class="a">先看<b>現在是外質支配還是本質支配</b>。把 V-Ramp / J-Ramp 的 wafer map 與定電壓 TDDB 的 Weibull 圖攤開來：如果 Weibull 圖左下角有明顯翹起的早夭群（β 遠低於 t<sub>ox</sub>/a₀），那是外質，錢要花在潔淨度、antenna 規則、電漿損傷；如果分布是乾淨的單一直線，才是本質問題，錢要花在加厚 / 降壓。<b>順序搞反的話，改善本質壽命 10 倍在 ppm 判定上會完全看不到效果。</b></div></details><details><summary>為什麼 high-k 讓漏電降了三個數量級，TDDB 卻沒有等比例改善？</summary><div class="a">因為串聯介電層的<b>位移場連續</b>：E<sub>IL</sub>/E<sub>hk</sub> = k<sub>hk</sub>/k<sub>IL</sub>，薄的低 k 界面層承受的電場最高，而且 E<sub>IL</sub> 其實就等於 V/EOT —— 跟同樣 EOT 的純 SiO₂ 一模一樣。漏電是<b>穿隧</b>問題（看物理厚度，high-k 大勝），TDDB 是<b>界面層電場與缺陷生成</b>問題（看 EOT，沒有變好）。兩個機制看的是不同的厚度，這是 high-k 最容易被誤解的地方。</div></details><details><summary>氮化可以同時降電場又拉大 β，聽起來全是好處。為什麼不氮化到底？</summary><div class="a">因為界面附近的氮會<b>顯著惡化 NBTI</b>（產生更多可被電洞活化的界面態前驅物）。TDDB 與 NBTI 在「氮放多少、放哪裡」這件事上是直接對打的。現代做法是電漿氮化加後退火，把氮往遠離 Si/SiO₂ 界面的方向推，取一個折衷。這是可靠度工程的常態：<b>沒有單向的改善，只有取捨的位置</b>。</div></details><details><summary>電路端說「我降 0.1 V 就好」，這對 TDDB 有多少用？</summary><div class="a">算一下就知道：E-model 下壽命 ∝ exp(−γE)，γ = 2 cm/MV。t<sub>ox</sub> = 3 nm 時，降 0.1 V 等於降 0.33 MV/cm，壽命 ×exp(0.67) ≈ <b>2 倍</b>。對照之下，降 20 °C 也只有約 1.8 倍。<b>0.1 V 就抵得上 20 °C 的散熱工程</b> —— 這就是為什麼要先去談電壓，再去談散熱。</div></details><details><summary>Burn-in 條件開得越兇越好嗎？</summary><div class="a">不是。burn-in 用的是同一套加速模型，它同時在加速外質<b>和</b>本質。條件太兇時，外質確實燒得快，但好品也被消耗掉不可忽略的壽命，甚至可能製造出新的缺陷（尤其電壓拉太高進入不同的損傷機制）。正確做法是用外質與本質的<b>兩條加速曲線</b>算出一個窗口：在該條件下外質失效時間 ≪ burn-in 時間 ≪ 本質壽命的可忽略比例。</div></details></div>
 <div class="pager"><a class="prev" href="tddb-5-spec.html"><div class="d">← 上一課 · 階段 5</div><div class="t">TDDB 規格</div></a><a class="next" href="tddb-7-playground.html"><div class="d">下一課 · 階段 7 →</div><div class="t">可調模型</div></a></div>
 <div class="foot"><b>模型範圍</b>：滲流以簡化的立方格點模型模擬，Weibull 斜率由模擬本身湧現；加速模型（E-model / 1-E model / 冪次律）採文獻常見形式與參數量級。<b>本教材用於呈現物理因果與統計行為，不是校準過的製程模型，也不能取代實測與 TCAD。</b><br><b>隱私</b>：純靜態頁面，全部運算在你的瀏覽器本機執行 —— 無後端、無 cookie、無追蹤。教育用途，使用者自負驗證責任。</div>
@@ -263,8 +263,8 @@ DVFS（動態電壓頻率調節）除了省電，也是在省 TDDB 壽命。</p>
 <div class="key"><b>Look closely at this: as long as the extrinsic defect fraction is higher than your target failure rate, that line is entirely determined by extrinsics.</b>
 At that point, no amount of improving the intrinsic lifetime (thicker oxide, lower voltage) will improve the verdict —
 what you need to do is <b>eliminate the extrinsic mode</b> (process cleanliness, antenna rules) or <b>screen it out</b> (burn-in).
-Conversely, once extrinsics drop below the target failure rate, the intrinsic lifetime becomes the bottleneck again.
-<b>Not knowing which regime you're in is the single most common waste in a TDDB improvement effort.</b></div>
+Conversely, once extrinsics drop below the target failure rate, the intrinsic lifetime becomes the bottleneck again —
+<b>not knowing which regime you're in is the single most common waste in a TDDB improvement effort.</b></div>
 
 <h2>Countermeasure set 1: Process</h2>
 
@@ -389,8 +389,8 @@ Worth noting: it points opposite to HCI — <b>making the chip colder improves T
 </tbody></table>
 <p class="note"><b>Two easily-overlooked points:</b>
 (1) of the three "very large leverage" items in the table, two aren't in the foundry's hands — TDDB is <b>a cross-layer problem</b>;
-(2) nitridation pits TDDB directly against NBTI —
-optimizing either mechanism alone will damage the other. Reliability engineering is a joint optimization, not a sequence of independent wins.</p>
+(2) nitridation pits TDDB directly against NBTI — optimizing either mechanism alone damages the other.
+Reliability engineering is a joint optimization, not a sequence of independent wins.</p>
 <div class="quiz"><h3>Check your understanding</h3><details><summary>Your manager wants "10× TDDB lifetime," but the budget only covers one change. What do you check first?</summary><div class="a">Whether you're currently <b>extrinsic-dominated or intrinsic-dominated</b>. Lay out the V-Ramp / J-Ramp wafer map alongside the constant-voltage TDDB Weibull plot: if the Weibull plot shows an upturned early-death cluster at the lower left (β far below t<sub>ox</sub>/a₀), that's extrinsic — spend on cleanliness, antenna rules, plasma-damage control. If the distribution is a clean single line, it's an intrinsic problem — spend on a thicker oxide or lower voltage. <b>Get the order backward and a 10× improvement in intrinsic lifetime will show up as zero improvement in the ppm verdict.</b></div></details><details><summary>Why doesn't high-k improve TDDB proportionally, even though it drops leakage by three orders of magnitude?</summary><div class="a">Because the <b>displacement field is continuous</b> across series dielectrics: E<sub>IL</sub>/E<sub>hk</sub> = k<sub>hk</sub>/k<sub>IL</sub>, so the thin low-k interfacial layer carries the highest field, and E<sub>IL</sub> actually just equals V/EOT — identical to plain SiO₂ at the same EOT. Leakage is a <b>tunneling</b> problem (depends on physical thickness, where high-k wins big); TDDB is an <b>interfacial-layer field and defect-generation</b> problem (depends on EOT, which hasn't improved). The two mechanisms look at different thicknesses — this is where high-k is most easily misunderstood.</div></details><details><summary>Nitridation lowers the field and raises β at the same time — sounds like pure upside. Why not nitride to the max?</summary><div class="a">Because nitrogen near the interface <b>significantly worsens NBTI</b> (it creates more interface-trap precursors that holes can activate). TDDB and NBTI pit directly against each other over "how much nitrogen, and where." The modern approach is plasma nitridation plus a post-anneal that pushes nitrogen away from the Si/SiO₂ interface — a compromise. This is the norm in reliability engineering: <b>there's no one-directional improvement, only a choice of where to sit on the trade-off.</b></div></details><details><summary>The circuit team says "we can only spare 0.1 V." How much does that actually help TDDB?</summary><div class="a">Just calculate it: under the E-model, lifetime ∝ exp(−γE), γ = 2 cm/MV. At t<sub>ox</sub> = 3 nm, dropping 0.1 V is a 0.33 MV/cm field drop, so lifetime ×exp(0.67) ≈ <b>2×</b>. For comparison, dropping 20 °C only buys about 1.8×. <b>0.1 V is worth about as much as 20 °C of thermal engineering</b> — which is why voltage should always be discussed before cooling.</div></details><details><summary>Is a harsher burn-in condition always better?</summary><div class="a">No. Burn-in runs on the same acceleration model, so it accelerates extrinsics <b>and</b> intrinsics simultaneously. Push the conditions too hard and extrinsics do burn out faster, but good parts also lose a non-negligible chunk of lifetime — and may even develop new defects (especially if the voltage is pushed high enough to trigger a different damage mechanism). The right approach is to use the <b>two acceleration curves</b> for extrinsic and intrinsic to find a window where: extrinsic failure time ≪ burn-in duration ≪ a negligible fraction of the intrinsic lifetime.</div></details></div>
 <div class="pager"><a class="prev" href="tddb-5-spec.html"><div class="d">← Previous · Stage 5</div><div class="t">TDDB Specs</div></a><a class="next" href="tddb-7-playground.html"><div class="d">Next · Stage 7 →</div><div class="t">Tunable Model</div></a></div>
 <div class="foot"><b>Model scope</b>: percolation is simulated with a simplified cubic lattice model, and the Weibull slope emerges from the simulation itself; acceleration models (E-model / 1/E-model / power law) use commonly cited literature forms and parameter magnitudes. <b>This coursework is meant to show physical cause-and-effect and statistical behavior — it is not a calibrated process model and cannot substitute for measurement or TCAD.</b><br><b>Privacy</b>: a purely static page — everything runs locally in your browser. No backend, no cookies, no tracking. For education only; verify independently before relying on it.</div>

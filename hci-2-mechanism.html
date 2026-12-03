@@ -19,24 +19,22 @@
 <div lang="zh-Hant">
 <p class="eyebrow">階段 2 / 7 · 物理機制</p>
 <h1>五個步驟，看損傷怎麼發生</h1>
-<p class="lede">上一頁講的是「一顆電子的故事」。這一頁把它放回真實的元件結構裡，
-一步一步看：電場在哪裡變強、哪裡開始出事、缺陷留在哪。</p>
+<p class="lede">上一頁是「一顆電子的故事」。這頁放回真實元件結構，一步一步看：電場在哪變強、哪裡開始出事、缺陷留在哪。</p>
 
 <div class="tldr"><div class="t">一分鐘版</div>
 <p>汲極電壓夠高時，通道靠近汲極的一段會「夾止」（pinch-off）。
-所有多出來的電壓幾乎全部落在這一小段上 —— <b>強電場就集中在那裡，損傷也就只發生在那裡</b>。
-這是 HCI 最重要的一個特徵：它是<b>局部</b>的。</p></div>
+多出來的電壓幾乎全落在這一小段上 —— <b>強電場集中在那裡，損傷也只發生在那裡</b>。
+這是 HCI 最重要的特徵：<b>局部</b>。</p></div>
 </div>
 
 <div lang="en">
 <p class="eyebrow">Stage 2 / 7 · Mechanism</p>
 <h1>Five steps: watching the damage happen</h1>
-<p class="lede">The last page told "one electron's story." This page puts it back into the real device structure,
-walking through step by step: where the field gets strong, where trouble starts, where the defects end up.</p>
+<p class="lede">The last page told "one electron's story." This page puts it back into the real device structure, step by step: where the field gets strong, where trouble starts, where the defects end up.</p>
 
 <div class="tldr"><div class="t">The 1-minute version</div>
 <p>Once the drain voltage is high enough, the stretch of channel near the drain "pinches off."
-Almost all of the extra voltage drops across this one short stretch — <b>that's where the strong field concentrates, and that's the only place damage happens</b>.
+Almost all the extra voltage drops across this one short stretch — <b>that's where the strong field concentrates, and the only place damage happens</b>.
 This is HCI's single most important trait: it's <b>local</b>.</p></div>
 </div>
 
@@ -56,14 +54,13 @@ This is HCI's single most important trait: it's <b>local</b>.</p></div>
 
 <div lang="zh-Hant">
 <h2>四種熱載子注入模式</h2>
-<p>同樣是「熱載子」，依照 V<sub>G</sub> 與 V<sub>D</sub> 的組合，主導的機制不一樣。
-初學階段先記住前兩種就夠了 —— 它們涵蓋絕大多數實際應力條件。</p>
+<p>依照 V<sub>G</sub> 與 V<sub>D</sub> 的組合，主導的機制不同。初學先記住前兩種就夠——涵蓋絕大多數實際應力條件。</p>
 <table>
 <thead><tr><th class="nw">模式</th><th class="nw">偏壓條件</th><th>發生什麼</th><th class="nw">何時最重要</th></tr></thead>
 <tbody>
 <tr><td class="nw"><b>DAHC</b><br><span class="note">汲極崩潰熱載子</span></td>
   <td class="nw">V<sub>G</sub> ≈ V<sub>D</sub>/2</td>
-  <td>通道電流與峰值電場的乘積最大，撞擊游離最劇烈，電子電洞對大量產生，界面態生成最快。I<sub>sub</sub> 在此達到峰值。</td>
+  <td>通道電流與峰值電場的乘積最大，撞擊游離最劇烈，界面態生成最快。I<sub>sub</sub> 在此達到峰值。</td>
   <td class="nw">厚氧 / 長通道 NMOS 的 worst case；<b>JESD28 的標準應力條件</b></td></tr>
 <tr><td class="nw"><b>CHE</b><br><span class="note">通道熱電子</span></td>
   <td class="nw">V<sub>G</sub> ≈ V<sub>D</sub></td>
@@ -71,22 +68,22 @@ This is HCI's single most important trait: it's <b>local</b>.</p></div>
   <td class="nw">薄氧 / 短通道元件；量測上以 I<sub>G</sub> 為 monitor</td></tr>
 <tr><td class="nw"><b>SHE</b><br><span class="note">基板熱電子</span></td>
   <td class="nw">加基板偏壓</td>
-  <td>載子從基板被空乏區電場加速後注入。主要用於<b>特性分析</b>，不是自然工作條件。</td>
+  <td>載子被基板空乏區電場加速後注入，主要用於<b>特性分析</b>，非自然工作條件。</td>
   <td class="nw">實驗室的機制拆解</td></tr>
 <tr><td class="nw"><b>Off-state</b><br><span class="note">關閉狀態</span></td>
   <td class="nw">V<sub>G</sub> ≈ 0、V<sub>D</sub> 高</td>
-  <td>通道關閉但閘極–汲極重疊區有很強的垂直場，發生能帶對能帶穿隧（GIDL）。<b>機制與前三者不同。</b></td>
+  <td>通道關閉，但閘極–汲極重疊區垂直場很強，發生能帶對能帶穿隧（GIDL）。<b>機制與前三者不同。</b></td>
   <td class="nw">高壓 / I/O 元件、長時間待機的電路</td></tr>
 </tbody>
 </table>
-<p class="note">本教材的模型涵蓋 DAHC 與 CHE；SHE 與 off-state / GIDL 未納入 —— 所以把 V<sub>G</sub> 調到 0 時，模型只會顯示「幾乎沒有電流」，
-而真實元件在那裡仍有 GIDL 造成的退化。<b>知道模型的邊界，跟知道模型本身一樣重要。</b></p>
+<p class="note">本模型涵蓋 DAHC 與 CHE；SHE 與 off-state / GIDL 未納入 —— V<sub>G</sub> 調到 0 時模型只顯示「幾乎沒有電流」，
+但真實元件仍有 GIDL 造成的退化。<b>知道模型的邊界跟知道模型本身一樣重要。</b></p>
 
 <div class="key"><div class="t">最該帶走的一句話</div>
 <p style="margin:0">HCI 的損傷<b>集中在汲極端那幾十奈米</b>。
-這個「局部性」會直接影響後面的量測：線性區量測（I<sub>dlin</sub>）時損傷區正好卡在電流路徑上，非常敏感；
-飽和區量測（I<sub>dsat</sub>）時電流由源極端決定，就不敏感。同一顆元件，兩個指標的退化量可以差 3 到 10 倍。</p></div>
-<div class="quiz"><h3>檢查你懂了嗎</h3><details><summary>為什麼步驟 1（線性區）幾乎不會有 HCI？</summary><div class="a">因為 V<sub>D</sub> &lt; V<sub>dsat</sub>，通道從源極到汲極都完整反轉，電壓平均分攤在整條通道上，<b>沒有任何一段的電場特別強</b>。沒有高場區就沒有熱載子。<br><br>這解釋了一件實務上很有用的事：類比開關在<b>導通期間</b>幾乎不產生 HCI，損傷幾乎全發生在開關<b>轉態</b>的那一瞬間 —— 那時 V<sub>D</sub> 還沒塌下來、通道卻已經開始導通。</div></details><details><summary>為什麼電洞會往基板跑，形成 I<sub>sub</sub>？</summary><div class="a">撞擊游離產生一對電子與電洞。電子被汲極的正電壓吸走（併入 I<sub>D</sub>），電洞則被推向電位最低的地方 —— 也就是接地的基板。<br><br>這件事在工程上非常好用：<b>I<sub>sub</sub> 是唯一能從外部直接量到的『高場強度指標』</b>。所以 HCI 的標準做法是掃 I<sub>sub</sub>–V<sub>G</sub> 找峰值，把它當作應力條件。</div></details><details><summary>界面態 N<sub>it</sub> 和氧化層裡的陷阱電荷有什麼不同？</summary><div class="a"><b>界面態</b>在 Si/SiO₂ 介面上，能量位置在矽的能隙裡，可以隨閘極電壓充放電 —— 它會同時造成 V<sub>t</sub> 漂移<b>和</b>遷移率下降（因為它散射通道裡的載子）。<br><br><b>氧化層陷阱電荷</b>在氧化層內部，是被捕獲的固定電荷 —— 主要造成 V<sub>t</sub> 平移。<br><br>兩者都會發生，但 NMOS 的 HCI 退化通常由界面態主導，這也是為什麼轉導 g<sub>m</sub> 的衰退是很靈敏的指標。</div></details><details><summary>為什麼說「損傷是局部的」這件事會影響量測？</summary><div class="a">因為損傷只在汲極端那一小塊。<b>線性區量測</b>（V<sub>D</sub> 很小）時整條通道均勻反轉，損傷區直接串在電流路徑上，等效於一段額外電阻 —— 極度敏感。<b>飽和區量測</b>（V<sub>G</sub>=V<sub>D</sub>=高壓）時電流由源極端的位障決定，汲極端本來就在夾止區、載子少 —— 相對不敏感。<br><br>進階技巧：把 source 和 drain 對調再量一次（reverse mode），讓損傷端變成 source，敏感度會再放大 —— 這是定位損傷位置的標準手法。</div></details></div>
+這個「局部性」直接影響量測：線性區量測（I<sub>dlin</sub>）損傷區卡在電流路徑上，非常敏感；
+飽和區量測（I<sub>dsat</sub>）由源極端決定，不敏感。同一顆元件，兩個指標可以差 3 到 10 倍。</p></div>
+<div class="quiz"><h3>檢查你懂了嗎</h3><details><summary>為什麼步驟 1（線性區）幾乎不會有 HCI？</summary><div class="a">因為 V<sub>D</sub> &lt; V<sub>dsat</sub>，通道完整反轉，電壓平均分攤，<b>沒有任何一段的電場特別強</b>。沒有高場區就沒有熱載子。<br><br>這也是為什麼類比開關在<b>導通期間</b>幾乎不產生 HCI，損傷幾乎全發生在開關<b>轉態</b>的那一瞬間 —— 那時 V<sub>D</sub> 還沒塌下來、通道卻已經開始導通。</div></details><details><summary>為什麼電洞會往基板跑，形成 I<sub>sub</sub>？</summary><div class="a">撞擊游離產生一對電子與電洞：電子被汲極正電壓吸走（併入 I<sub>D</sub>），電洞被推向電位最低的接地基板。<br><br><b>I<sub>sub</sub> 是唯一能從外部直接量到的『高場強度指標』</b>，所以標準做法是掃 I<sub>sub</sub>–V<sub>G</sub> 找峰值，當作應力條件。</div></details><details><summary>界面態 N<sub>it</sub> 和氧化層裡的陷阱電荷有什麼不同？</summary><div class="a"><b>界面態</b>在 Si/SiO₂ 介面上，會隨閘極電壓充放電，同時造成 V<sub>t</sub> 漂移<b>和</b>遷移率下降。<br><br><b>氧化層陷阱電荷</b>在氧化層內部，是固定電荷，主要造成 V<sub>t</sub> 平移。<br><br>NMOS 的 HCI 退化通常由界面態主導，這也是為什麼轉導 g<sub>m</sub> 衰退是很靈敏的指標。</div></details><details><summary>為什麼說「損傷是局部的」這件事會影響量測？</summary><div class="a">因為損傷只在汲極端那一小塊。<b>線性區量測</b>（V<sub>D</sub> 很小）損傷區直接串在電流路徑上，等效一段額外電阻 —— 極度敏感。<b>飽和區量測</b>（V<sub>G</sub>=V<sub>D</sub>=高壓）由源極端位障決定，汲極端本來就在夾止區、載子少 —— 相對不敏感。<br><br>進階技巧：把 source 和 drain 對調再量（reverse mode），讓損傷端變成 source，敏感度會再放大。</div></details></div>
 <div class="pager"><a class="prev" href="hci-1-intuition.html"><div class="d">← 上一課 · 階段 1</div><div class="t">直覺</div></a><a class="next" href="hci-3-model.html"><div class="d">下一課 · 階段 3 →</div><div class="t">物理模型</div></a></div>
 <div class="foot"><b>模型範圍</b>：橫向電場採 Ko / Hu 的 pseudo-2D 解，游離係數採 Chynoweth 形式，λ(T) 採 Crowell–Sze 的聲子散射修正。目的是把因果鏈可視化，<b>不是校準過的元件模型，也不能取代 TCAD</b>；GIDL、基板偏壓、self-heating、2D 摻雜分布、以及先進節點的冷載子（MVE）機制均未納入。<br><b>隱私</b>：純靜態頁面，全部運算在你的瀏覽器本機執行 —— 無後端、無 cookie、無追蹤，你輸入的參數不會離開這台裝置。教育用途，使用者自負驗證責任。</div>
 </div>
@@ -94,14 +91,13 @@ This is HCI's single most important trait: it's <b>local</b>.</p></div>
 <!-- ============ ENGLISH ============ -->
 <div lang="en">
 <h2>Four hot-carrier injection modes</h2>
-<p>They're all "hot carriers," but which mechanism dominates depends on the V<sub>G</sub>/V<sub>D</sub> combination.
-At the beginner stage, the first two are enough to remember — they cover the vast majority of real stress conditions.</p>
+<p>Which mechanism dominates depends on the V<sub>G</sub>/V<sub>D</sub> combination. At the start, the first two are enough — they cover most real stress conditions.</p>
 <table>
 <thead><tr><th class="nw">Mode</th><th class="nw">Bias condition</th><th>What happens</th><th class="nw">When it matters most</th></tr></thead>
 <tbody>
 <tr><td class="nw"><b>DAHC</b><br><span class="note">Drain avalanche hot carriers</span></td>
   <td class="nw">V<sub>G</sub> ≈ V<sub>D</sub>/2</td>
-  <td>The product of channel current and peak field is maximized; impact ionization is most intense, generating the most electron-hole pairs and the fastest interface-trap growth. I<sub>sub</sub> peaks here.</td>
+  <td>The product of channel current and peak field is maximized; impact ionization is most intense, interface-trap growth fastest. I<sub>sub</sub> peaks here.</td>
   <td class="nw">Worst case for thick-oxide / long-channel NMOS; <b>JESD28's standard stress condition</b></td></tr>
 <tr><td class="nw"><b>CHE</b><br><span class="note">Channel hot electrons</span></td>
   <td class="nw">V<sub>G</sub> ≈ V<sub>D</sub></td>
@@ -109,22 +105,22 @@ At the beginner stage, the first two are enough to remember — they cover the v
   <td class="nw">Thin-oxide / short-channel devices; monitored via I<sub>G</sub> in practice</td></tr>
 <tr><td class="nw"><b>SHE</b><br><span class="note">Substrate hot electrons</span></td>
   <td class="nw">Applied substrate bias</td>
-  <td>Carriers are accelerated by the depletion-region field from the substrate before injection. Mainly used for <b>characterization</b>, not a natural operating condition.</td>
+  <td>Carriers are accelerated by the substrate depletion-region field before injection. Mainly for <b>characterization</b>, not a natural operating condition.</td>
   <td class="nw">Lab-bench mechanism isolation</td></tr>
 <tr><td class="nw"><b>Off-state</b><br><span class="note">Off-state</span></td>
   <td class="nw">V<sub>G</sub> ≈ 0, high V<sub>D</sub></td>
-  <td>The channel is off, but the gate-drain overlap region has a very strong vertical field, causing band-to-band tunneling (GIDL). <b>A different mechanism from the first three.</b></td>
+  <td>The channel is off, but the gate-drain overlap region has a strong vertical field, causing band-to-band tunneling (GIDL). <b>A different mechanism from the first three.</b></td>
   <td class="nw">High-voltage / I/O devices, circuits idle for long periods</td></tr>
 </tbody>
 </table>
-<p class="note">This course's model covers DAHC and CHE; SHE and off-state / GIDL are not included — so when you turn V<sub>G</sub> down to 0, the model will simply show "almost no current,"
+<p class="note">This model covers DAHC and CHE; SHE and off-state / GIDL are not included — turning V<sub>G</sub> down to 0 just shows "almost no current,"
 while a real device would still be degrading there from GIDL. <b>Knowing a model's boundaries matters as much as knowing the model itself.</b></p>
 
 <div class="key"><div class="t">The one line to remember</div>
 <p style="margin:0">HCI damage is <b>concentrated in the tens of nanometers near the drain</b>.
-That "locality" directly shapes how you measure it afterward: a linear-region measurement (I<sub>dlin</sub>) puts the damaged region right in the current path, so it's very sensitive;
-a saturation-region measurement (I<sub>dsat</sub>) is dominated by the source-side barrier, so it's much less sensitive. On the same device, the two metrics' degradation can differ by 3-10×.</p></div>
-<div class="quiz"><h3>Check your understanding</h3><details><summary>Why does Step 1 (linear region) show almost no HCI?</summary><div class="a">Because V<sub>D</sub> &lt; V<sub>dsat</sub>, the channel stays fully inverted from source to drain, and the voltage is spread evenly along its whole length — <b>no single stretch has an especially strong field</b>. No high-field region means no hot carriers.<br><br>This explains something practically useful: an analog switch generates almost no HCI <b>while it's on</b> — nearly all the damage happens in the instant of <b>switching</b>, when V<sub>D</sub> hasn't collapsed yet but the channel has already started conducting.</div></details><details><summary>Why do holes flow to the substrate, forming I<sub>sub</sub>?</summary><div class="a">Impact ionization produces an electron-hole pair. The electron gets pulled away by the drain's positive voltage (joining I<sub>D</sub>), while the hole gets pushed toward the lowest potential available — the grounded substrate.<br><br>This turns out to be extremely useful in practice: <b>I<sub>sub</sub> is the only externally measurable proxy for "how strong the local field is."</b> That's why the standard HCI procedure is to sweep I<sub>sub</sub>-V<sub>G</sub>, find the peak, and use that as the stress condition.</div></details><details><summary>What's the difference between interface traps N<sub>it</sub> and oxide trapped charge?</summary><div class="a"><b>Interface traps</b> sit right at the Si/SiO₂ interface, with energy levels inside silicon's bandgap, and can charge and discharge as the gate voltage changes — they cause both a V<sub>t</sub> shift <b>and</b> mobility degradation (since they scatter carriers in the channel).<br><br><b>Oxide trapped charge</b> sits inside the bulk of the oxide as captured fixed charge — it mainly causes a V<sub>t</sub> shift.<br><br>Both occur, but NMOS HCI degradation is usually dominated by interface traps, which is why the drop in transconductance g<sub>m</sub> is such a sensitive indicator.</div></details><details><summary>Why does "the damage is local" matter for measurement?</summary><div class="a">Because the damage only exists in that one small region near the drain. A <b>linear-region measurement</b> (small V<sub>D</sub>) inverts the whole channel uniformly, putting the damaged region directly in series with the current path — like an extra resistor — extremely sensitive. A <b>saturation-region measurement</b> (V<sub>G</sub>=V<sub>D</sub>=high) is dominated by the source-side barrier; the drain end is already pinched off with few carriers there anyway — comparatively insensitive.<br><br>Advanced trick: swap source and drain and re-measure (reverse mode), turning the damaged end into the source — this amplifies the sensitivity further, and is the standard technique for locating where the damage sits.</div></details></div>
+That "locality" directly shapes measurement: a linear-region measurement (I<sub>dlin</sub>) puts the damaged region right in the current path, so it's very sensitive;
+a saturation-region measurement (I<sub>dsat</sub>) is dominated by the source-side barrier, so it's much less sensitive. The two metrics can differ by 3-10× on the same device.</p></div>
+<div class="quiz"><h3>Check your understanding</h3><details><summary>Why does Step 1 (linear region) show almost no HCI?</summary><div class="a">Because V<sub>D</sub> &lt; V<sub>dsat</sub>, the channel stays fully inverted, the voltage spreads evenly — <b>no single stretch has an especially strong field</b>. No high-field region means no hot carriers.<br><br>That's also why an analog switch generates almost no HCI <b>while it's on</b> — nearly all the damage happens in the instant of <b>switching</b>, when V<sub>D</sub> hasn't collapsed yet but the channel has already started conducting.</div></details><details><summary>Why do holes flow to the substrate, forming I<sub>sub</sub>?</summary><div class="a">Impact ionization produces an electron-hole pair: the electron is pulled away by the drain's positive voltage (joining I<sub>D</sub>), the hole pushed toward the grounded substrate.<br><br><b>I<sub>sub</sub> is the only externally measurable proxy for "how strong the local field is."</b> That's why the standard procedure sweeps I<sub>sub</sub>-V<sub>G</sub>, finds the peak, and uses it as the stress condition.</div></details><details><summary>What's the difference between interface traps N<sub>it</sub> and oxide trapped charge?</summary><div class="a"><b>Interface traps</b> sit at the Si/SiO₂ interface and charge/discharge with the gate voltage — causing both a V<sub>t</sub> shift <b>and</b> mobility degradation.<br><br><b>Oxide trapped charge</b> sits inside the oxide as captured fixed charge — mainly causing a V<sub>t</sub> shift.<br><br>NMOS HCI degradation is usually dominated by interface traps, which is why the drop in g<sub>m</sub> is such a sensitive indicator.</div></details><details><summary>Why does "the damage is local" matter for measurement?</summary><div class="a">Because the damage only exists in that one small region near the drain. A <b>linear-region measurement</b> (small V<sub>D</sub>) puts the damaged region directly in series with the current path, like an extra resistor — extremely sensitive. A <b>saturation-region measurement</b> (V<sub>G</sub>=V<sub>D</sub>=high) is dominated by the source-side barrier — comparatively insensitive.<br><br>Advanced trick: swap source and drain and re-measure (reverse mode), turning the damaged end into the source — this amplifies sensitivity further.</div></details></div>
 <div class="pager"><a class="prev" href="hci-1-intuition.html"><div class="d">← Previous · Stage 1</div><div class="t">Intuition</div></a><a class="next" href="hci-3-model.html"><div class="d">Next · Stage 3 →</div><div class="t">Physical Model</div></a></div>
 <div class="foot"><b>Model scope</b>: the lateral field uses the Ko/Hu pseudo-2D solution, the ionization coefficient uses the Chynoweth form, and λ(T) uses the Crowell–Sze phonon-scattering correction. The goal is to visualize the causal chain — <b>this is not a calibrated device model and cannot substitute for TCAD</b>; GIDL, substrate bias, self-heating, 2D doping profiles, and advanced-node cold-carrier (MVE) mechanisms are not included.<br><b>Privacy</b>: a purely static page — everything runs locally in your browser. No backend, no cookies, no tracking; parameters you enter never leave this device. For education only, verify independently before relying on it.</div>
 </div>
@@ -438,60 +434,56 @@ function loop(ts){
 var STEPS=[
  {n:['步驟 1','Step 1'],t:['通道形成','Channel forms'],stage:1,bias:{VG:2.5,VD:0.3},
   h:['閘極把電子拉到表面，形成通道','The gate pulls electrons to the surface, forming a channel'],
-  p:[['V<sub>G</sub> 超過臨界電壓 V<sub>t</sub> 之後，閘極的正電壓把電子吸到矽表面，形成一層薄薄的反轉層 —— 這就是通道。',
-      'Once V<sub>G</sub> exceeds the threshold voltage V<sub>t</sub>, the gate\'s positive voltage pulls electrons to the silicon surface, forming a thin inversion layer — the channel.'],
-     ['現在 V<sub>D</sub> 只有 0.3 V，很小。電子從源極流到汲極，一路上電場都差不多、都很弱。',
-      'Right now V<sub>D</sub> is only 0.3 V — small. Electrons flow from source to drain, and the field stays roughly the same, and weak, along the whole way.'],
-     ['<b>這是線性區（三極管區）。此時幾乎沒有 HCI</b> —— 沒有任何一段的電場強到能把電子加熱。',
-      '<b>This is the linear (triode) region. There\'s almost no HCI here</b> — no stretch of the field is strong enough to heat any electrons.']]},
+  p:[['V<sub>G</sub> 超過 V<sub>t</sub> 後，閘極正電壓把電子吸到矽表面，形成薄薄的反轉層——這就是通道。',
+      'Once V<sub>G</sub> exceeds V<sub>t</sub>, the gate\'s positive voltage pulls electrons to the surface, forming a thin inversion layer — the channel.'],
+     ['V<sub>D</sub> 只有 0.3 V，電子從源極流到汲極，一路電場都差不多、都弱。',
+      'V<sub>D</sub> is only 0.3 V here. Electrons flow from source to drain with the field staying roughly the same, and weak, the whole way.'],
+     ['<b>這是線性區（三極管區），幾乎沒有 HCI</b>——沒有一段電場強到能把電子加熱。',
+      '<b>This is the linear (triode) region — almost no HCI</b>, since no stretch of the field is strong enough to heat electrons.']]},
  {n:['步驟 2','Step 2'],t:['夾止與高場區','Pinch-off & the high-field region'],stage:2,bias:{VG:2.5,VD:5.0},
   h:['汲極加壓 → 通道在汲極端夾止 → 電場集中','Raise the drain voltage → the channel pinches off at the drain → the field concentrates'],
-  p:[['把 V<sub>D</sub> 拉到 5 V。當 V<sub>D</sub> 超過 V<sub>dsat</sub>，靠近汲極的那一段通道會「夾止」—— 反轉層在那裡消失。',
-      'Pull V<sub>D</sub> up to 5 V. Once V<sub>D</sub> exceeds V<sub>dsat</sub>, the stretch of channel near the drain "pinches off" — the inversion layer disappears there.'],
-     ['關鍵在於：<b>多出來的電壓（V<sub>D</sub> − V<sub>dsat</sub>）幾乎全部落在這一小段夾止區上</b>。'+
-      '同樣的電壓擠進更短的距離，電場就暴增 —— 圖上的橘紅色熱區就是它。',
-      'Here\'s the key: <b>the extra voltage (V<sub>D</sub> − V<sub>dsat</sub>) drops almost entirely across this one short pinch-off stretch</b>. '+
-      'Squeeze the same voltage into a shorter distance and the field spikes — that\'s the orange-red hot zone in the diagram.'],
-     ['注意熱區有多窄：它只佔通道的一小部分。<b>HCI 的一切都發生在這裡。</b>',
+  p:[['V<sub>D</sub> 拉到 5 V，超過 V<sub>dsat</sub> 後，靠近汲極那段通道「夾止」—— 反轉層消失。',
+      'Pull V<sub>D</sub> up to 5 V. Once it exceeds V<sub>dsat</sub>, the channel near the drain "pinches off" — the inversion layer disappears there.'],
+     ['關鍵：<b>多出來的電壓（V<sub>D</sub> − V<sub>dsat</sub>）幾乎全落在這一小段夾止區上</b>。'+
+      '同樣電壓擠進更短距離，電場暴增 —— 圖上橘紅色熱區就是它。',
+      'Key point: <b>the extra voltage (V<sub>D</sub> − V<sub>dsat</sub>) drops almost entirely across this one short stretch</b>. '+
+      'Squeeze the same voltage into a shorter distance and the field spikes — the orange-red hot zone in the diagram.'],
+     ['注意熱區有多窄，只佔通道一小部分。<b>HCI 的一切都發生在這裡。</b>',
       'Notice how narrow the hot zone is — just a small fraction of the channel. <b>Everything about HCI happens right here.</b>']]},
  {n:['步驟 3','Step 3'],t:['撞擊游離','Impact ionization'],stage:3,bias:{VG:2.5,VD:5.0},
   h:['熱電子撞出電子電洞對，電洞流向基板','Hot electrons knock loose electron-hole pairs; the holes flow to the substrate'],
-  p:[['電子進入高場區後急速加速。少數「幸運」電子（上一頁講的那些）累積到 1.3 eV 以上，'+
-      '就能把矽的價電子撞進導電帶 —— 一個電子變成三個載子。',
-      'Once electrons enter the high-field region they accelerate rapidly. A rare few "lucky" electrons (the ones from the last page) build up more than 1.3 eV, '+
+  p:[['電子進入高場區後急速加速。少數「幸運」電子累積到 1.3 eV 以上，'+
+      '就能把矽的價電子撞進導電帶 —— 一個電子變三個載子。',
+      'Electrons entering the high-field region accelerate rapidly. A rare few "lucky" electrons build up more than 1.3 eV, '+
       'enough to knock a valence electron in silicon into the conduction band — one electron becomes three carriers.'],
-     ['新生的<b style="color:var(--h)">電洞</b>被推向接地的基板，形成可以從外部量到的 <b>基板電流 I<sub>sub</sub></b>。'+
-      '這是 HCI 最重要的實驗指標。',
-      'The newborn <b style="color:var(--h)">hole</b> gets pushed toward the grounded substrate, forming the externally measurable <b>substrate current I<sub>sub</sub></b>. '+
-      'This is HCI\'s single most important experimental signature.'],
-     ['看動畫裡電洞的來源位置：<b>全部集中在汲極角落</b>。這就是損傷局部化的直接原因。',
-      'Watch where the holes originate in the animation: <b>all clustered right at the drain corner</b>. That\'s the direct reason the damage is localized.']]},
+     ['新生的<b style="color:var(--h)">電洞</b>被推向接地基板，形成可從外部量到的<b>基板電流 I<sub>sub</sub></b>——HCI 最重要的實驗指標。',
+      'The newborn <b style="color:var(--h)">hole</b> gets pushed toward the grounded substrate, forming the externally measurable <b>substrate current I<sub>sub</sub></b> — HCI\'s single most important experimental signature.'],
+     ['看動畫裡電洞的來源位置：<b>全部集中在汲極角落</b>，這就是損傷局部化的直接原因。',
+      'Watch where the holes originate: <b>all clustered right at the drain corner</b> — the direct reason the damage is localized.']]},
  {n:['步驟 4','Step 4'],t:['注入閘極','Injection into the gate'],stage:4,bias:{VG:4.5,VD:5.0},
   h:['能量更高的電子翻過 Si/SiO₂ 的能量牆','Even higher-energy electrons clear the Si/SiO₂ energy wall'],
-  p:[['把 V<sub>G</sub> 拉高到接近 V<sub>D</sub>。此時氧化層裡的電場方向有利於把電子往閘極拉。',
-      'Pull V<sub>G</sub> up close to V<sub>D</sub>. Now the field direction inside the oxide favors pulling electrons toward the gate.'],
-     ['能量超過 3.1 eV 的電子可以翻過矽與二氧化矽之間的位障，形成 <b>閘極電流 I<sub>G</sub></b>。'+
-      '它非常小（常常是 pA 甚至 fA 等級），但可以量。',
-      'Electrons with more than 3.1 eV can clear the barrier between silicon and silicon dioxide, forming <b>gate current I<sub>G</sub></b>. '+
-      'It\'s tiny (often pA or even fA scale), but measurable.'],
-     ['<b>這個偏壓條件叫 CHE（通道熱電子）</b>，是薄氧化層元件的主要退化模式。'+
-      '相對地，步驟 3 的 V<sub>G</sub>≈V<sub>D</sub>/2 條件叫 DAHC，是厚氧元件的 worst case。',
-      '<b>This bias condition is called CHE (channel hot electrons)</b>, the dominant degradation mode for thin-oxide devices. '+
-      'By contrast, Step 3\'s V<sub>G</sub>≈V<sub>D</sub>/2 condition is called DAHC, the worst case for thick-oxide devices.']]},
+  p:[['V<sub>G</sub> 拉高到接近 V<sub>D</sub>，氧化層內電場方向轉為有利於把電子往閘極拉。',
+      'Pull V<sub>G</sub> up close to V<sub>D</sub>. The field direction inside the oxide now favors pulling electrons toward the gate.'],
+     ['能量超過 3.1 eV 的電子可翻過矽與二氧化矽間的位障，形成 <b>閘極電流 I<sub>G</sub></b>，'+
+      '雖小（常為 pA 甚至 fA 等級）但可量。',
+      'Electrons with more than 3.1 eV can clear the barrier between silicon and silicon dioxide, forming <b>gate current I<sub>G</sub></b> — '+
+      'tiny (often pA or fA scale), but measurable.'],
+     ['這個偏壓條件叫 <b>CHE</b>（通道熱電子），是薄氧元件的主要退化模式；步驟 3 的 V<sub>G</sub>≈V<sub>D</sub>/2 叫 DAHC，是厚氧元件的 worst case。',
+      'This bias condition is called <b>CHE</b> (channel hot electrons), the dominant mode for thin-oxide devices; Step 3\'s V<sub>G</sub>≈V<sub>D</sub>/2 is DAHC, the worst case for thick-oxide devices.']]},
  {n:['步驟 5','Step 5'],t:['留下永久缺陷','A permanent defect is left behind'],stage:5,bias:{VG:2.5,VD:5.0},
   h:['打斷 Si–H 鍵，界面態持續累積','Si–H bonds break, and interface traps keep accumulating'],
-  p:[['矽表面原本有很多懸鍵（dangling bond），製程用氫把它們封起來。'+
-      '能量超過約 3.7 eV 的載子可以把氫撞掉，留下一個<b style="color:var(--nit)">界面態 N<sub>it</sub></b>。',
+  p:[['矽表面原本有很多懸鍵，製程用氫把它們封起來。能量超過約 3.7 eV 的載子可把氫撞掉，'+
+      '留下一個<b style="color:var(--nit)">界面態 N<sub>it</sub></b>。',
       'The silicon surface starts out full of dangling bonds, capped with hydrogen during processing. '+
-      'A carrier with more than about 3.7 eV can knock that hydrogen loose, leaving behind an <b style="color:var(--nit)">interface trap N<sub>it</sub></b>.'],
-     ['<b>這個過程沒有回復。</b>停止應力之後，界面態不會自己修好 —— 這是 HCI 與 NBTI 最重要的差別。'+
-      '（NBTI 停止應力後會部分回復，所以它的 duty cycle 依賴性完全不同。）',
-      '<b>This never heals.</b> Once stress stops, interface traps don\'t repair themselves — the most important difference between HCI and NBTI. '+
-      '(NBTI partially recovers once stress stops, so its duty-cycle dependence is completely different.)'],
-     ['看圖上汲極角落的 ✕ 一顆一顆累積起來。真實元件一天工作幾兆個週期，'+
-      '每個週期都在往上加一點點 —— 可靠度工程要回答的就是：<b>十年後累積到多少？還在規格內嗎？</b>',
-      'Watch the ✕ marks pile up one by one at the drain corner in the diagram. A real device runs trillions of cycles a day, '+
-      'each one adding a little more — the question reliability engineering has to answer is: <b>how much accumulates in ten years, and is the device still within spec?</b>']]}
+      'A carrier with more than about 3.7 eV can knock that hydrogen loose, leaving an <b style="color:var(--nit)">interface trap N<sub>it</sub></b>.'],
+     ['<b>這個過程沒有回復</b>——停止應力後界面態不會自己修好，這是 HCI 與 NBTI 最重要的差別'+
+      '（NBTI 會部分回復，duty cycle 依賴性完全不同）。',
+      '<b>This never heals</b> — once stress stops, interface traps don\'t repair themselves, the key difference between HCI and NBTI '+
+      '(which partially recovers, giving it a completely different duty-cycle dependence).'],
+     ['看汲極角落的 ✕ 一顆一顆累積。真實元件一天跑幾兆週期，每次都加一點 —— '+
+      '可靠度工程要回答：<b>十年後累積多少？還在規格內嗎？</b>',
+      'Watch the ✕ marks pile up at the drain corner. A real device runs trillions of cycles a day, each adding a little more — '+
+      'the question reliability engineering must answer: <b>how much accumulates in ten years, and is the device still within spec?</b>']]}
 ];
 var cur=0;
 P.L=1.0;P.tox=20;P.xj=200;P.Vt0=0.7;P.W=10;P.Tc=25;

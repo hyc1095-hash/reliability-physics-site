@@ -20,8 +20,8 @@
 <div lang="zh-Hant">
 <p class="eyebrow">階段 2 / 4 · 物理機制與 R-D 模型</p>
 <h1>Si–H 鍵斷裂，反應與擴散的耦合</h1>
-<p class="lede">負偏壓下電洞在界面累積，界面處鈍化用的 Si–H 鍵在電場與電洞共同作用下斷裂，
-釋出的氫物種擴散進閘極介電層，留下的懸鍵就是界面態 N<sub>it</sub> —— 這是一個
+<p class="lede">負偏壓下電洞在界面累積，鈍化用的 Si–H 鍵在電場與電洞共同作用下斷裂，
+釋出的氫物種擴散進閘極介電層，留下的懸鍵就是界面態 N<sub>it</sub>——這是
 <b>反應（介面 Si-H 斷裂）＋ 擴散（H 物種離開介面）</b>耦合的過程，稱為 R-D（Reaction-Diffusion）模型。</p>
 
 <div class="eq"><span class="lbl">R-D 時間律</span>
@@ -31,9 +31,9 @@
 
 <div class="warn" style="border-left:3px solid var(--h);background:var(--surface);border-radius:0 10px 10px 0;padding:13px 17px;margin:14px 0">
 <div style="font-size:13.5px;font-weight:750;letter-spacing:.05em;color:var(--h);margin-bottom:3px">實測落差</div>
-<p style="margin:0;font-size:16px">大量文獻室溫平面元件實測 n 落在 <b>0.15–0.25</b> 之間，跟理論值 1/6 同一量級但不精確吻合；
+<p style="margin:0;font-size:16px">大量文獻室溫平面元件實測 n 落在 <b>0.15–0.25</b>，跟理論值 1/6 同量級但不精確吻合；
 先進節點與 high-k／metal gate 疊層常見 n 偏高（0.2 附近），跟界面／介電層缺陷態密度、氮化製程有關。
-跟本站 HCI 章節處理幸運電子指數 m 的原則一致：<b>不要把單一理論值當成放諸四海皆準的常數，要標示實測範圍。</b></p></div>
+跟 HCI 章節處理幸運電子指數 m 的原則一致：<b>不要把單一理論值當成放諸四海皆準的常數，要標示實測範圍。</b></p></div>
 
 <h2>互動：R-D 時間律推移</h2>
 </div>
@@ -41,8 +41,8 @@
 <div lang="en">
 <p class="eyebrow">Stage 2 / 4 · Physical Mechanism & the R-D Model</p>
 <h1>Si–H bond breaking: reaction coupled to diffusion</h1>
-<p class="lede">Under negative bias, holes accumulate at the interface, and the Si–H bonds that passivate it break under the combined action of the field and those holes.
-The released hydrogen species diffuse into the gate dielectric, and the dangling bonds left behind are the interface traps N<sub>it</sub> — this is a process where
+<p class="lede">Under negative bias, holes accumulate at the interface, and the Si–H bonds passivating it break under the combined action of field and holes.
+The released hydrogen species diffuse into the gate dielectric, and the dangling bonds left behind are interface traps N<sub>it</sub> — a process where
 <b>reaction (Si-H breaking at the interface) couples with diffusion (H species leaving the interface)</b>, known as the R-D (Reaction-Diffusion) model.</p>
 
 <div class="eq"><span class="lbl">R-D time law</span>
@@ -52,9 +52,9 @@ Diffusion-limited theory gives <b>n = 1/6 ≈ 0.167</b> (H₂ molecular diffusio
 
 <div class="warn" style="border-left:3px solid var(--h);background:var(--surface);border-radius:0 10px 10px 0;padding:13px 17px;margin:14px 0">
 <div style="font-size:13.5px;font-weight:750;letter-spacing:.05em;color:var(--h);margin-bottom:3px">The gap with measurement</div>
-<p style="margin:0;font-size:16px">A large body of literature on room-temperature planar devices measures n in the range <b>0.15–0.25</b> — the same order of magnitude as the theoretical 1/6, but not an exact match;
-advanced nodes and high-k/metal-gate stacks commonly see n run higher (near 0.2), related to interface/dielectric defect-state density and the nitridation process.
-This follows the same principle this site's HCI chapter uses for the lucky-electron exponent m: <b>don't treat a single theoretical value as a universal constant — report the measured range.</b></p></div>
+<p style="margin:0;font-size:16px">A large body of literature on room-temperature planar devices measures n in the range <b>0.15–0.25</b> — the same order of magnitude as 1/6, but not an exact match;
+advanced nodes and high-k/metal-gate stacks commonly see n run higher (near 0.2), tied to interface/dielectric defect-state density and nitridation.
+Same principle as the HCI chapter's lucky-electron exponent m: <b>don't treat a single theoretical value as a universal constant — report the measured range.</b></p></div>
 
 <h2>Interactive: watching the R-D time law shift</h2>
 </div>
@@ -77,15 +77,15 @@ This follows the same principle this site's HCI chapter uses for the lucky-elect
 <div lang="zh-Hant">
 <div class="quiz"><h3>檢查你懂了嗎</h3>
 <details><summary>為什麼先進節點 high-k/metal gate 的 n 常偏高，接近 0.2 而不是 1/6？</summary>
-<div class="a">n 值反映的是哪種微觀過程在限制動力學。理論 n=1/6 假設純擴散限制、界面缺陷態密度均勻；
-先進節點的界面／介電層缺陷密度較高、缺陷分布也更不均勻，使得動力學偏離純擴散限制的理想情況，
-表現為實測 n 值偏離理論值。這跟 HCI 章節裡幸運電子指數 m 在 28nm HKMG 實測只有 1.1（遠低於理論 2.85）
-是同一類現象 ——<b>疊層界面的缺陷物理會系統性地把實測值推離簡化模型的理論值</b>。</div></details>
+<div class="a">n 值反映哪種微觀過程在限制動力學。理論 n=1/6 假設純擴散限制、界面缺陷態密度均勻；
+先進節點的界面／介電層缺陷密度較高且更不均勻，使動力學偏離純擴散限制的理想情況，
+表現為實測 n 偏離理論值。這跟 HCI 章節幸運電子指數 m 在 28nm HKMG 實測只有 1.1（遠低於理論 2.85）
+是同一類現象——<b>疊層界面的缺陷物理會系統性地把實測值推離簡化模型的理論值</b>。</div></details>
 <details><summary>R-D 模型的「反應」跟「擴散」分別對應哪個物理量？</summary>
-<div class="a">「反應」是介面處 Si-H 鍵斷裂生成界面態與氫原子的化學反應速率；「擴散」是生成的氫物種
-（原子或分子）離開界面、往閘極介電層內部擴散的速率。兩者耦合的意思是：如果氫物種擴散得不夠快、
+<div class="a">「反應」是介面 Si-H 鍵斷裂生成界面態與氫原子的化學反應速率；「擴散」是生成的氫物種
+（原子或分子）離開界面、往閘極介電層內部擴散的速率。兩者耦合的意思是：氫物種擴散不夠快、
 在界面附近堆積，會提高局部氫濃度、抑制反應繼續往前（化學平衡往回推）——
-這正是為什麼<b>純反應限制</b>（n=1，線性）和<b>純擴散限制</b>（n=1/6 或 1/4）是兩個極端，
+這正是<b>純反應限制</b>（n=1，線性）和<b>純擴散限制</b>（n=1/6 或 1/4）是兩個極端的原因，
 實際系統通常介於中間，且隨應力時間從反應限制段過渡到擴散限制段。</div></details>
 </div>
 
@@ -95,16 +95,16 @@ This follows the same principle this site's HCI chapter uses for the lucky-elect
 <div lang="en">
 <div class="quiz"><h3>Check your understanding</h3>
 <details><summary>Why is n on advanced-node high-k/metal-gate stacks often high, near 0.2 rather than 1/6?</summary>
-<div class="a">The value of n reflects which microscopic process is limiting the kinetics. Theoretical n=1/6 assumes pure diffusion-limited behavior with a uniform interface defect-state density;
-advanced nodes have a higher interface/dielectric defect density with a less uniform distribution, pushing the kinetics away from the ideal pure-diffusion-limited case
-and showing up as a measured n that deviates from theory. This is the same class of phenomenon as the HCI chapter's lucky-electron exponent m measuring only 1.1 on 28nm HKMG (far below the theoretical 2.85) —
-<b>defect physics at stacked interfaces systematically pushes measured values away from a simplified model's theoretical prediction.</b></div></details>
+<div class="a">n reflects which microscopic process is limiting the kinetics. Theoretical n=1/6 assumes pure diffusion-limited behavior with uniform interface defect density;
+advanced nodes have higher, less uniform interface/dielectric defect density, pushing kinetics away from the ideal pure-diffusion case
+and showing up as a measured n that deviates from theory. Same class of phenomenon as the HCI chapter's lucky-electron exponent m measuring only 1.1 on 28nm HKMG (far below the theoretical 2.85) —
+<b>defect physics at stacked interfaces systematically pushes measured values away from a simplified model's prediction.</b></div></details>
 <details><summary>What physical quantities do "reaction" and "diffusion" correspond to in the R-D model?</summary>
-<div class="a">"Reaction" is the chemical reaction rate at which interfacial Si-H bonds break to generate interface traps and hydrogen atoms; "diffusion" is the rate at which the generated hydrogen species
-(atomic or molecular) leave the interface and diffuse into the gate dielectric. The coupling between the two means: if the hydrogen species doesn't diffuse away fast enough and piles up near the interface,
-it raises the local hydrogen concentration and suppresses the reaction from proceeding further (pushing the chemical equilibrium back) —
-this is exactly why <b>pure reaction-limited</b> (n=1, linear) and <b>pure diffusion-limited</b> (n=1/6 or 1/4) are two extremes,
-and a real system usually sits somewhere in between, transitioning from the reaction-limited regime to the diffusion-limited regime as stress time goes on.</div></details>
+<div class="a">"Reaction" is the rate at which interfacial Si-H bonds break, generating interface traps and hydrogen atoms; "diffusion" is the rate at which those hydrogen species
+(atomic or molecular) leave the interface and diffuse into the gate dielectric. Coupling means: if hydrogen doesn't diffuse away fast enough and piles up near the interface,
+local hydrogen concentration rises and suppresses the reaction from proceeding further (pushing the chemical equilibrium back) —
+exactly why <b>pure reaction-limited</b> (n=1, linear) and <b>pure diffusion-limited</b> (n=1/6 or 1/4) are two extremes,
+with a real system usually sitting in between, transitioning from reaction-limited to diffusion-limited as stress time goes on.</div></details>
 </div>
 
 <div class="pager"><a class="prev" href="nbti-1-intuition.html"><div class="d">← Previous · Stage 1</div><div class="t">Intuition</div></a><a class="next" href="nbti-3-recovery.html"><div class="d">Next · Stage 3 →</div><div class="t">Recovery & Measurement Traps</div></a></div>

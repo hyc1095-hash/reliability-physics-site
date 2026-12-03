@@ -24,7 +24,7 @@ button:hover{border-color:var(--e);color:var(--e)}
 <div lang="zh-Hant">
 <p class="eyebrow">階段 5 / 7</p>
 <h1>TDDB 的規格：JEDEC 怎麼規定、車規又加嚴了什麼</h1>
-<p class="lede">前三頁講的是物理與統計。這一頁講<b>業界怎麼把它寫成可以驗收的條文</b> ——
+<p class="lede">前三頁講的是物理與統計。這頁講<b>業界怎麼把它寫成可以驗收的條文</b>——
 以及一件很多人還不知道的事：<b>TDDB 的 JEDEC 標準在 2024 年整個重組了</b>。</p>
 
 <div class="tldr"><h3>先講結論</h3><ul>
@@ -97,7 +97,7 @@ button:hover{border-color:var(--e);color:var(--e)}
 <span class="badge ok">用途</span> 取得電壓與溫度加速參數，做壽命外推 —— <b>這才是規格數字的來源</b>。<br>
 <span class="badge bad">代價</span> 慢、貴，而且應力電壓選太高會偏離使用條件的物理。</div></div>
 </div>
-<p class="note">實務上兩者是搭配的：V-Ramp / J-Ramp 天天跑當製程哨兵，定電壓 TDDB 在製程定版與週期性可靠度驗證時做。</p>
+<p class="note">實務上兩者搭配使用：V-Ramp / J-Ramp 天天跑當製程哨兵，定電壓 TDDB 在製程定版與週期性可靠度驗證時做。</p>
 
 <h2>一份 TDDB 規格到底寫了什麼</h2>
 <div class="spec"><div class="t">TDDB 規格必須同時講清楚這六件事</div>
@@ -111,9 +111,9 @@ button:hover{border-color:var(--e);color:var(--e)}
 </tbody></table></div>
 
 <div class="key"><b>對照一下 HCI。</b>HCI 的規格是「V<sub>D</sub> = 某值、10 年後 ΔI<sub>dsat</sub> ≤ 10%」——
-一個<b>參數門檻</b>。TDDB 的規格是「10 年後失效率 ≤ 1 ppm」—— 一個<b>機率</b>。
-兩者不能互相翻譯，因為背後的失效型態根本不同（連續漂移 vs 一次性崩潰）。
-這也是為什麼 TDDB 報告一定要附 Weibull 圖，而 HCI 報告附的是退化曲線。</div>
+一個<b>參數門檻</b>。TDDB 的規格是「10 年後失效率 ≤ 1 ppm」——一個<b>機率</b>。
+兩者不能互相翻譯，因為背後的失效型態根本不同（連續漂移 vs 一次性崩潰），
+這也是為什麼 TDDB 報告一定附 Weibull 圖，HCI 報告附的則是退化曲線。</div>
 
 <h2>商規 vs 車規：同一顆元件，判定會不一樣</h2>
 <p>下面用階段 4 的模型實際算：固定一顆元件與一個實測校正點，
@@ -211,8 +211,8 @@ Hold one (or several) stress voltages fixed and measure the <b>time</b> to break
 
 <div class="key"><b>Compare this to HCI.</b> HCI's spec reads "at V<sub>D</sub> = some value, ΔI<sub>dsat</sub> ≤ 10% after 10 years" —
 a <b>parameter threshold</b>. TDDB's spec reads "failure rate ≤ 1 ppm after 10 years" — a <b>probability</b>.
-The two can't be translated into each other, because the underlying failure modes are fundamentally different (continuous drift vs. one-shot breakdown).
-That's also why a TDDB report always comes with a Weibull plot, while an HCI report comes with a degradation curve.</div>
+The two can't be translated into each other, since the underlying failure modes are fundamentally different (continuous drift vs. one-shot breakdown) —
+which is also why a TDDB report always comes with a Weibull plot, while an HCI report comes with a degradation curve.</div>
 
 <h2>Commercial vs. automotive grade: the same device, a different verdict</h2>
 <p>Below, using Stage 4's model: fix one device and one measured calibration point,
@@ -246,8 +246,7 @@ test capacitor 1×10⁻⁴ cm², E-model (γ = 2.0 cm/MV), E<sub>a</sub> = 0.75 
 
 <div lang="zh-Hant">
 <div class="key"><b>注意判定翻盤的方式。</b>從商規（Grade 3 溫度 + 100 ppm）換到車規（Grade 0 溫度 + 1 ppm），
-壽命同時被<b>溫度</b>與<b>失效率</b>兩刀砍。
-其中失效率那一刀的大小完全由 β 決定 —— 也就是由 t<sub>ox</sub> 決定。
+壽命同時被<b>溫度</b>與<b>失效率</b>兩刀砍，其中失效率那一刀的大小完全由 β 決定——也就是由 t<sub>ox</sub> 決定。
 <b>薄氧製程要進車規，難的通常不是平均壽命，是分布的尾巴。</b></div>
 
 <h2>TDDB 資料的三層分工</h2>
@@ -267,7 +266,7 @@ test capacitor 1×10⁻⁴ cm², E-model (γ = 2.0 cm/MV), E<sub>a</sub> = 0.75 
   <td class="nw">JESD47、AEC-Q100</td></tr>
 </tbody></table>
 <p class="note"><b>跟 HCI 的關鍵差異：</b>HCI 在產品級測試裡幾乎看不到（E<sub>a</sub> 為負），
-TDDB 則會在 HTOL 與 burn-in 中真實地被加速。所以 TDDB 有一個 HCI 沒有的工具 ——
+TDDB 則會在 HTOL 與 burn-in 中真實被加速。所以 TDDB 有一個 HCI 沒有的工具——
 <b>burn-in 可以篩掉外質失效</b>，但對本質 TDDB 無效（本質壽命還遠得很，burn-in 只是消耗了一點點）。</p>
 
 <h2>來源與查證狀態</h2>
@@ -314,8 +313,7 @@ TDDB 則會在 HTOL 與 burn-in 中真實地被加速。所以 TDDB 有一個 HC
 
 <div lang="en">
 <div class="key"><b>Notice how the verdict flips.</b> Moving from commercial grade (Grade 3 temperature + 100 ppm) to automotive grade (Grade 0 temperature + 1 ppm),
-lifetime gets cut twice — once by <b>temperature</b> and once by <b>failure rate</b>.
-The size of the failure-rate cut is entirely determined by β — which is to say, by t<sub>ox</sub>.
+lifetime gets cut twice — once by <b>temperature</b> and once by <b>failure rate</b> — and the size of the failure-rate cut is entirely determined by β, which is to say, by t<sub>ox</sub>.
 <b>For a thin-oxide process to reach automotive grade, the hard part usually isn't the average lifetime — it's the tail of the distribution.</b></div>
 
 <h2>The three-tier division of TDDB responsibility</h2>
@@ -335,7 +333,7 @@ The size of the failure-rate cut is entirely determined by β — which is to sa
   <td class="nw">JESD47, AEC-Q100</td></tr>
 </tbody></table>
 <p class="note"><b>The key difference from HCI:</b> HCI is nearly invisible in product-level testing (its E<sub>a</sub> is negative),
-while TDDB genuinely does get accelerated during HTOL and burn-in. So TDDB has a tool HCI doesn't —
+while TDDB genuinely gets accelerated during HTOL and burn-in. So TDDB has a tool HCI doesn't —
 <b>burn-in can screen out extrinsic failures</b>, though it has no effect on intrinsic TDDB (the intrinsic lifetime is still far away; burn-in only consumes a negligible sliver of it).</p>
 
 <h2>Sources and verification status</h2>

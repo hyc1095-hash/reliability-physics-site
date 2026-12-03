@@ -20,17 +20,17 @@
 <div lang="zh-Hant">
 <p class="eyebrow">階段 3 / 4 · 恢復動力學與量測陷阱</p>
 <h1>移除應力的瞬間，訊號已經開始回復</h1>
-<p class="lede">這是 NBTI 最麻煩的地方：一部分界面態會被鈍化回復、一部分被侷限的電荷會被釋放，
+<p class="lede">這是 NBTI 最麻煩的地方：一部分界面態會被鈍化回復、一部分侷限電荷會被釋放，
 ΔV<sub>t</sub> 在<b>對數時間尺度</b>上快速回彈，接著趨緩。傳統量測方法會系統性低估真實劣化量。</p>
 
 <h2>為什麼傳統量測會踩到這個陷阱</h2>
-<p>傳統做法是「先移除應力偏壓、再切到量測模式量 I-V」。這個切換本身需要時間 —— 通常毫秒到秒級 ——
-而這段時間已經足以讓恢復吃掉可觀的訊號量。<b>應力時間越短，這個誤差佔的比例越大</b>，
+<p>傳統做法是「先移除應力偏壓、再切到量測模式量 I-V」。這個切換本身需要時間——通常毫秒到秒級——
+已經足以讓恢復吃掉可觀的訊號量。<b>應力時間越短，這個誤差佔的比例越大</b>，
 因為短時間應力點量到的 ΔV<sub>t</sub> 本來就小，恢復掉的那一小塊相對影響更劇烈。</p>
 
 <div class="key"><div class="t">關鍵直覺</div>
 <p style="margin:0">你以為量到的是「劣化量」，量到的其實是「劣化量 − 量測延遲期間已經回復掉的量」。
-這不是雜訊，是<b>系統性偏誤</b>，而且偏誤大小隨量測方法本身變化，不是元件的物理性質。</p></div>
+這不是雜訊，是<b>系統性偏誤</b>，大小隨量測方法本身變化，不是元件的物理性質。</p></div>
 
 <h2>業界怎麼解決：OTF 與 ultra-fast I-V</h2>
 <table>
@@ -44,14 +44,14 @@
 
 <div class="quiz"><h3>檢查你懂了嗎</h3>
 <details><summary>為什麼「應力時間越短，量測陷阱誤差比例越大」？</summary>
-<div class="a">恢復掉的訊號量在早期應力階段跟總劣化量相比，佔的比例通常比後期更高
-（恢復動力學本身也接近對數時間律，跟劣化的冪次律時間常數不同步）。
+<div class="a">恢復掉的訊號量佔早期應力階段總劣化量的比例，通常比後期更高
+（恢復動力學本身接近對數時間律，跟劣化的冪次律時間常數不同步）。
 早期應力點的 ΔV<sub>t</sub> 絕對值本來就小，同樣的恢復量佔的相對比例就被放大，
-使得早期數據點看起來比真實情況「乾淨」很多、n 值擬合結果因此被扭曲。</div></details>
+使早期數據點看起來比真實情況「乾淨」很多、n 值擬合結果因此被扭曲。</div></details>
 <details><summary>如果不管恢復陷阱，直接用傳統量測的數據去外推 10 年壽命，會高估還是低估風險？</summary>
 <div class="a"><b>低估風險（過度樂觀）</b>。因為傳統量測系統性低估了真實 ΔV<sub>t</sub>，
-外推出來的失效時間會比實際更長、允許的判準門檻在等效意義上被放寬了。
-這跟階段 2 提到「不要把理論 n 值當通用常數」是同一個工程教訓的不同面向：
+外推出來的失效時間會比實際更長，判準門檻等效上被放寬了。
+這跟階段 2「不要把理論 n 值當通用常數」是同一個工程教訓的不同面向：
 <b>模型參數的準確性，前提是量測方法本身要先站得住腳</b>。</div></details>
 </div>
 
@@ -67,13 +67,13 @@
 so ΔV<sub>t</sub> snaps back quickly on a <b>logarithmic time scale</b> and then levels off. Conventional measurement methods systematically underestimate the true degradation.</p>
 
 <h2>Why conventional measurement falls into this trap</h2>
-<p>The conventional approach is "remove the stress bias first, then switch to measurement mode to measure I-V." That switch itself takes time — typically milliseconds to seconds —
-and that's already enough time for recovery to eat up a significant amount of signal. <b>The shorter the stress time, the larger this error's proportional impact</b>,
+<p>The conventional approach: "remove the stress bias, then switch to measurement mode to measure I-V." That switch itself takes time — typically milliseconds to seconds —
+already enough for recovery to eat a significant amount of signal. <b>The shorter the stress time, the larger this error's proportional impact</b>,
 because the ΔV<sub>t</sub> measured at an early stress point is already small, so the same amount recovered has a proportionally bigger effect.</p>
 
 <div class="key"><div class="t">The key intuition</div>
-<p style="margin:0">You think you're measuring "the amount of degradation," but you're actually measuring "the amount of degradation minus whatever already recovered during the measurement delay."
-This isn't noise — it's a <b>systematic bias</b>, and the size of the bias changes with the measurement method itself, not with the device's physics.</p></div>
+<p style="margin:0">You think you're measuring "the amount of degradation," but you're actually measuring degradation minus whatever already recovered during the measurement delay.
+This isn't noise — it's a <b>systematic bias</b>, and its size changes with the measurement method, not the device's physics.</p></div>
 
 <h2>How industry deals with it: OTF and ultra-fast I-V</h2>
 <table>
@@ -87,14 +87,14 @@ This isn't noise — it's a <b>systematic bias</b>, and the size of the bias cha
 
 <div class="quiz"><h3>Check your understanding</h3>
 <details><summary>Why does "the shorter the stress time, the bigger the measurement-trap error's proportional impact"?</summary>
-<div class="a">The amount of signal recovered, compared to the total degradation, is usually a bigger fraction early in the stress than it is later
-(recovery dynamics themselves are close to a logarithmic time law, out of step with degradation's power-law time constant).
-The absolute ΔV<sub>t</sub> at an early stress point is already small, so the same amount of recovery represents a proportionally larger fraction —
-making early data points look far "cleaner" than reality, which distorts the fitted n value.</div></details>
-<details><summary>If you ignore the recovery trap and extrapolate a 10-year lifetime directly from conventionally measured data, does that overestimate or underestimate the risk?</summary>
-<div class="a"><b>It underestimates the risk (overly optimistic)</b>. Because conventional measurement systematically underestimates the true ΔV<sub>t</sub>,
-the extrapolated failure time comes out longer than it really is, and the allowed pass/fail threshold is effectively loosened.
-This is a different facet of the same engineering lesson Stage 2 raised — "don't treat the theoretical n value as a universal constant":
+<div class="a">Recovered signal, relative to total degradation, is usually a bigger fraction early in the stress than later
+(recovery dynamics are close to a logarithmic time law, out of step with degradation's power-law time constant).
+The absolute ΔV<sub>t</sub> at an early stress point is already small, so the same recovery represents a proportionally larger fraction —
+making early data points look far "cleaner" than reality, distorting the fitted n value.</div></details>
+<details><summary>If you ignore the recovery trap and extrapolate a 10-year lifetime from conventionally measured data, does that over- or underestimate the risk?</summary>
+<div class="a"><b>Underestimates it (overly optimistic)</b>. Since conventional measurement systematically underestimates the true ΔV<sub>t</sub>,
+the extrapolated failure time comes out longer than it really is, and the pass/fail threshold is effectively loosened.
+A different facet of Stage 2's lesson — "don't treat the theoretical n value as a universal constant":
 <b>a model parameter's accuracy is only as good as the measurement method it was extracted with.</b></div></details>
 </div>
 

@@ -71,10 +71,10 @@ select:focus,input[type=text]:focus{outline:2px solid color-mix(in srgb,var(--e)
 
 <div lang="zh-Hant">
 <div class="tldr"><div class="t">怎麼用這一頁</div>
-<p>前六個階段的所有東西在這裡合成一個工作台。四個分頁：
-<b>① 結構與材料</b> 決定你在模擬哪一種元件、<b>② 摻雜與製程</b> 決定電場分布、
-<b>③ 偏壓與環境</b> 決定應力有多兇、<b>④ 壽命與統計</b> 把損傷率換成年數與失效率。<br>
-最上面那條數值列會一直跟著你。建議玩法：<b>一次只動一根滑桿，動之前先預測哪個數字會怎麼變。</b></p></div>
+<p>前六階段合成一個工作台，四個分頁：
+<b>① 結構與材料</b> 決定元件種類、<b>② 摻雜與製程</b> 決定電場分布、
+<b>③ 偏壓與環境</b> 決定應力大小、<b>④ 壽命與統計</b> 把損傷率換成年數與失效率。<br>
+建議玩法：<b>一次只動一根滑桿，動之前先預測哪個數字會怎麼變。</b></p></div>
 
 <p class="eyebrow">階段 7 / 7 · 可調模型</p>
 <h1>可調模型工作台</h1>
@@ -82,10 +82,10 @@ select:focus,input[type=text]:focus{outline:2px solid color-mix(in srgb,var(--e)
 
 <div lang="en">
 <div class="tldr"><div class="t">How to use this page</div>
-<p>Everything from the first six stages comes together here as one workbench. Four tabs:
-<b>① Structure & materials</b> decides which device you're simulating, <b>② Doping & process</b> decides the field distribution,
-<b>③ Bias & environment</b> decides how hard the stress is, <b>④ Lifetime & statistics</b> converts the damage rate into years and failure rates.<br>
-The row of numbers at the top always tracks you. Suggested way to play: <b>move one slider at a time, and predict how a number will change before you move it.</b></p></div>
+<p>The first six stages come together here as one workbench, four tabs:
+<b>① Structure & materials</b> decides the device, <b>② Doping & process</b> decides the field distribution,
+<b>③ Bias & environment</b> decides the stress level, <b>④ Lifetime & statistics</b> converts the damage rate into years and failure rates.<br>
+Suggested way to play: <b>move one slider at a time, and predict how a number will change before you move it.</b></p></div>
 
 <p class="eyebrow">Stage 7 / 7 · Tunable Model</p>
 <h1>Tunable model workbench</h1>
@@ -135,9 +135,9 @@ The row of numbers at the top always tracks you. Suggested way to play: <b>move 
       <tr><td class="nw"><span lang="zh-Hant">同 EOT 下的<b>物理厚度</b></span><span lang="en">Physical thickness at the same EOT</span></td><td id="dTp"></td></tr>
       <tr><td class="nw"><span lang="zh-Hant">特徵長度 l = √(3·EOT·x<sub>j</sub>)</span><span lang="en">Characteristic length l = √(3·EOT·x<sub>j</sub>)</span></td><td id="dL2"></td></tr>
     </tbody></table>
-    <p class="note" style="margin:8px 0 0"><span lang="zh-Hant">注意最後兩列：<b>換 high-k 不會改變 l，也不會改變 C<sub>ox</sub></b>
-    —— 兩者都只看 EOT。high-k 真正改變的是 <b>ΔE<sub>c</sub></b>（閘極注入位障）與漏電。</span><span lang="en">Notice the last two rows: <b>switching to high-k changes neither l nor C<sub>ox</sub></b>
-    — both only care about EOT. What high-k actually changes is <b>ΔE<sub>c</sub></b> (the gate-injection barrier) and leakage.</span></p>
+    <p class="note" style="margin:8px 0 0"><span lang="zh-Hant">注意最後兩列：<b>換 high-k 不會改變 l 或 C<sub>ox</sub></b>——兩者只看 EOT。
+    high-k 真正改變的是 <b>ΔE<sub>c</sub></b>（閘極注入位障）與漏電。</span><span lang="en">Notice the last two rows: <b>switching to high-k changes neither l nor C<sub>ox</sub></b> — both only care about EOT.
+    What high-k actually changes is <b>ΔE<sub>c</sub></b> (the gate-injection barrier) and leakage.</span></p>
   </div>
 </div>
 
@@ -150,11 +150,11 @@ The row of numbers at the top always tracks you. Suggested way to play: <b>move 
   <div><div class="cap"><span lang="zh-Hant">能帶對齊（真空能階為 0，向下為結合更緊）</span><span lang="en">Band alignment (vacuum level = 0, downward = more tightly bound)</span></div><div id="band"></div></div>
 </div>
 <p class="note"><span lang="zh-Hant">設計目標（Appl. Sci. 9, 2388）：平面 CMOS 需要 nMOS ≈ 4.2 eV、pMOS ≈ 5.0 eV（離中能隙 0.4 eV）；
-<b>未摻雜通道的 FinFET / GAA 只需要 nMOS ≈ 4.4、pMOS ≈ 4.85 eV（離中能隙 0.2 eV）</b> ——
+<b>未摻雜通道的 FinFET / GAA 只需要 nMOS ≈ 4.4、pMOS ≈ 4.85 eV（離中能隙 0.2 eV）</b>——
 因為 V<sub>t</sub> 不再靠通道摻雜調，而是靠金屬功函數。
 <a href="materials.html">完整材料表與逐項出處 →</a></span><span lang="en">Design targets (Appl. Sci. 9, 2388): planar CMOS needs nMOS ≈ 4.2 eV, pMOS ≈ 5.0 eV (0.4 eV off midgap);
 <b>FinFET / GAA with an undoped channel only need nMOS ≈ 4.4, pMOS ≈ 4.85 eV (0.2 eV off midgap)</b> —
-because V<sub>t</sub> is no longer tuned by channel doping, but by the metal work function.
+V<sub>t</sub> is no longer tuned by channel doping, but by the metal work function.
 <a href="materials.html">Full materials table with per-item sourcing →</a></span></p>
 </div>
 
@@ -162,10 +162,8 @@ because V<sub>t</sub> is no longer tuned by channel doping, but by the metal wor
 <div class="panel" id="p1" hidden>
 <h3 class="sec"><span lang="zh-Hant">摻雜濃度</span><span lang="en">Doping concentration</span></h3>
 <p class="note" style="margin:0 0 6px"><span lang="zh-Hant">三個欄位都可以直接<b>打數字</b>（例如 <code>3e18</code>）。
-下限是矽的本質載子濃度 <b>1×10¹⁰ cm⁻³</b>，上限是矽的原子密度 <b>5×10²² cm⁻³</b>（Ioffe NSM Archive）——
-超過後者在物理上不可能，超過固溶度在製程上做不到。</span><span lang="en">All three fields accept <b>typed-in numbers</b> directly (e.g. <code>3e18</code>).
-The lower bound is silicon's intrinsic carrier concentration, <b>1×10¹⁰ cm⁻³</b>; the upper bound is silicon's atomic density, <b>5×10²² cm⁻³</b> (Ioffe NSM Archive) —
-exceeding the latter is physically impossible, and exceeding solid solubility isn't manufacturable.</span></p>
+下限是矽的本質載子濃度 <b>1×10¹⁰ cm⁻³</b>，上限是矽的原子密度 <b>5×10²² cm⁻³</b>——超過後者物理上不可能，超過固溶度製程上做不到。</span><span lang="en">All three fields accept <b>typed-in numbers</b> directly (e.g. <code>3e18</code>).
+The lower bound is silicon's intrinsic carrier concentration, <b>1×10¹⁰ cm⁻³</b>; the upper bound is its atomic density, <b>5×10²² cm⁻³</b> — exceeding the latter is physically impossible, and exceeding solid solubility isn't manufacturable.</span></p>
 <div class="two2">
   <div>
     <div class="dop" data-k="Nsub"><label><span lang="zh-Hant">N<sub>sub</sub>　通道 / 井區摻雜（p 型）</span><span lang="en">N<sub>sub</sub>  channel / well doping (p-type)</span></label>
@@ -194,13 +192,11 @@ exceeding the latter is physically impossible, and exceeding solid solubility is
     <div class="eqbox" id="eqDop"></div>
   </div>
 </div>
-<p class="note"><span lang="zh-Hant"><b>預設值：LDD 與 pocket 都是開的</b>，而且濃度刻意訂得溫和
-（N<sub>LDD</sub> = 3×10¹⁸、N<sub>halo</sub> = 2×10¹⁷ cm⁻³）——
-真實製程的 LDD 常在 10¹⁸～10¹⁹、halo 在 3×10¹⁷～10¹⁸。把它們關掉就是「裸元件」對照組。
-取捨的完整討論在<a href="hci-6-fix.html">階段 6</a>。</span><span lang="en"><b>Defaults: both LDD and pocket are on</b>, and the concentrations are set deliberately mild
-(N<sub>LDD</sub> = 3×10¹⁸, N<sub>halo</sub> = 2×10¹⁷ cm⁻³) —
-real processes commonly run LDD at 10¹⁸–10¹⁹ and halo at 3×10¹⁷–10¹⁸. Turning them off gives the "bare device" control.
-The full trade-off discussion is in <a href="hci-6-fix.html">Stage 6</a>.</span></p>
+<p class="note"><span lang="zh-Hant"><b>預設值：LDD 與 pocket 都是開的</b>，濃度刻意訂得溫和
+（N<sub>LDD</sub> = 3×10¹⁸、N<sub>halo</sub> = 2×10¹⁷ cm⁻³）——真實製程常見 LDD 在 10¹⁸～10¹⁹、halo 在 3×10¹⁷～10¹⁸。
+關掉就是「裸元件」對照組。取捨的完整討論在<a href="hci-6-fix.html">階段 6</a>。</span><span lang="en"><b>Defaults: both LDD and pocket are on</b>, with concentrations set deliberately mild
+(N<sub>LDD</sub> = 3×10¹⁸, N<sub>halo</sub> = 2×10¹⁷ cm⁻³) — real processes commonly run LDD at 10¹⁸–10¹⁹ and halo at 3×10¹⁷–10¹⁸.
+Turning them off gives the "bare device" control. Full trade-off discussion in <a href="hci-6-fix.html">Stage 6</a>.</span></p>
 </div>
 
 <!-- ================= 分頁 3 ================= -->
@@ -221,17 +217,13 @@ The full trade-off discussion is in <a href="hci-6-fix.html">Stage 6</a>.</span>
 <div>
   <div class="eqbox" id="eqSH"></div>
   <div class="key" style="margin:12px 0 0" lang="zh-Hant"><b>自我發熱對 HCI 的方向是反直覺的。</b>
-  溫度升高 → 聲子散射變多 → 熱載子跑不遠 → <b>損傷率下降</b>（這就是 HCI 的負活化能）。
-  所以自我發熱本身<b>不會讓 HCI 變糟</b>。
-  真正的危險在於：你在高加速條件下量到的資料被自我發熱「幫忙」壓低了，
-  拿去擬合出來的<b>電壓加速因子與活化能都會偏高</b>，外推到使用條件就偏樂觀 ——
+  溫度升高 → 聲子散射變多 → 熱載子跑不遠 → <b>損傷率下降</b>（HCI 的負活化能）。所以自我發熱本身<b>不會讓 HCI 變糟</b>。
+  真正的危險是：高加速條件量到的資料被它「幫忙」壓低，擬合出的<b>電壓加速因子與活化能都偏高</b>，外推到使用條件就偏樂觀——
   GAA 文獻的實測正是「修正自我發熱後 VAF 與 E<sub>A</sub> 都變小」。</div>
   <div class="key" style="margin:12px 0 0" lang="en"><b>Self-heating's effect on HCI is counter-intuitive.</b>
-  Higher temperature → more phonon scattering → hot carriers travel less far → <b>the damage rate drops</b> (this is HCI's negative activation energy).
-  So self-heating by itself <b>doesn't make HCI worse</b>.
-  The real danger is that data measured under high-acceleration conditions gets "helped" lower by self-heating,
-  and fitting to it <b>overstates both the voltage-acceleration factor and the activation energy</b>, making the extrapolation to use conditions overly optimistic —
-  GAA measurements in the literature show exactly this: "after correcting for self-heating, both VAF and E<sub>A</sub> shrink."</div>
+  Higher temperature → more phonon scattering → hot carriers travel less far → <b>the damage rate drops</b> (HCI's negative activation energy). So self-heating by itself <b>doesn't make HCI worse</b>.
+  The real danger: data measured under high-acceleration conditions gets "helped" lower by it, so fitting <b>overstates both the voltage-acceleration factor and the activation energy</b>, making the extrapolation to use conditions overly optimistic —
+  GAA measurements show exactly this: "after correcting for self-heating, both VAF and E<sub>A</sub> shrink."</div>
 </div>
 </div>
 <h3 class="sec"><span lang="zh-Hant">物理常數（進階）</span><span lang="en">Physical constants (advanced)</span></h3>
@@ -246,10 +238,9 @@ The full trade-off discussion is in <a href="hci-6-fix.html">Stage 6</a>.</span>
 <div class="big">ΔP(t) <span class="op">∝</span> t<sup>n</sup>　，
 壽命 τ <span class="op">=</span> H <span class="op">·</span> (W / I<sub>D</sub>) <span class="op">·</span>
 ( I<sub>sub</sub> / I<sub>D</sub> )<sup>−m</sup> <span class="op">·</span> (C / C<sub>ref</sub>)<sup>1/n</sup></div>
-<p class="why">右邊那條是 <b>Hu 等人 1985</b> 的幸運電子壽命式（IEEE TED 32(2), 375）。
-指數 <b>m = φ<sub>it</sub>/φ<sub>i</sub></b>：理論 3.7/1.3 ≈ 2.85，SiO₂ 實測 2.9–3.3，
-<b>但 28 nm 疊層 high-k 實測只有約 1.1</b>。左邊的 <b>n</b> 是時間指數，
-把「量到的退化」換算成「到達判準的時間」。</p>
+<p class="why">右邊是 <b>Hu 等人 1985</b> 的幸運電子壽命式（IEEE TED 32(2), 375）。
+指數 <b>m = φ<sub>it</sub>/φ<sub>i</sub></b>：理論 3.7/1.3 ≈ 2.85，SiO₂ 實測 2.9–3.3，<b>但 28 nm 疊層 high-k 實測只有約 1.1</b>。
+左邊的 <b>n</b> 是時間指數，把「量到的退化」換算成「到達判準的時間」。</p>
 </div>
 </div>
 <div lang="en">
@@ -295,11 +286,11 @@ converting "measured degradation" into "time to reach a criterion."</p>
 </div>
 
 <h3 class="sec"><span lang="zh-Hant">② 五個判準各自的壽命</span><span lang="en">② Lifetime under each of the five criteria</span></h3>
-<p class="note" style="margin:0 0 8px"><span lang="zh-Hant">判準取自 Keithley AN 2197（其依據為 JESD28）：
+<p class="note" style="margin:0 0 8px"><span lang="zh-Hant">判準取自 Keithley AN 2197（依據 JESD28）：
 「target device lifetime is defined as a <b>10% parameter change</b> or, in the case of V<sub>TH</sub>,
-a change of <b>50 mV</b> from its unstressed value」。監控參數為 V<sub>T</sub>、I<sub>DLIN</sub>、I<sub>DSAT</sub>。</span><span lang="en">Criteria taken from Keithley AN 2197 (based on JESD28):
+a change of <b>50 mV</b>」。監控參數為 V<sub>T</sub>、I<sub>DLIN</sub>、I<sub>DSAT</sub>。</span><span lang="en">Criteria from Keithley AN 2197 (based on JESD28):
 "target device lifetime is defined as a <b>10% parameter change</b> or, in the case of V<sub>TH</sub>,
-a change of <b>50 mV</b> from its unstressed value." Monitored parameters are V<sub>T</sub>, I<sub>DLIN</sub>, I<sub>DSAT</sub>.</span></p>
+a change of <b>50 mV</b>." Monitored parameters: V<sub>T</sub>, I<sub>DLIN</sub>, I<sub>DSAT</sub>.</span></p>
 <table class="crit"><thead><tr>
 <th class="nw"><span lang="zh-Hant">判準</span><span lang="en">Criterion</span></th>
 <th class="nw"><span lang="zh-Hant">等效 ΔI<sub>dlin</sub></span><span lang="en">Equivalent ΔI<sub>dlin</sub></span></th>
@@ -315,23 +306,21 @@ a change of <b>50 mV</b> from its unstressed value." Monitored parameters are V<
 <div>
   <div class="ctrl"><label><span lang="zh-Hant">對數常態形狀參數 σ</span><span lang="en">Lognormal shape parameter σ</span></label>
     <div class="row"><input type="range" id="rSig" min="0.15" max="1.6" step="0.01"><span class="val" id="vSig"></span></div></div>
-  <p class="note" style="margin:4px 0 10px"><span lang="zh-Hant">SEMATECH：<b>σ ≈ 0.5 屬磨耗型、σ ≈ 1.5 屬缺陷型</b>，
-  且「lognormal is the preferred distribution for most failure mechanisms」。
-  實用估計式 σ = ln(t<sub>50</sub>/t<sub>16</sub>)。</span><span lang="en">SEMATECH: <b>σ ≈ 0.5 is typical of wear-out, σ ≈ 1.5 of defect-driven</b> failures,
-  and "lognormal is the preferred distribution for most failure mechanisms."
-  A practical estimator is σ = ln(t<sub>50</sub>/t<sub>16</sub>).</span></p>
+  <p class="note" style="margin:4px 0 10px"><span lang="zh-Hant">SEMATECH：<b>σ ≈ 0.5 屬磨耗型、σ ≈ 1.5 屬缺陷型</b>。
+  實用估計式 σ = ln(t<sub>50</sub>/t<sub>16</sub>)。</span><span lang="en">SEMATECH: <b>σ ≈ 0.5 is typical of wear-out, σ ≈ 1.5 of defect-driven</b> failures.
+  Practical estimator: σ = ln(t<sub>50</sub>/t<sub>16</sub>).</span></p>
   <div class="ctrl"><label><span lang="zh-Hant">目標累積失效率 F</span><span lang="en">Target cumulative failure rate F</span></label>
     <div class="row"><input type="range" id="rF" min="-6" max="-0.4" step="0.05"><span class="val" id="vF"></span></div></div>
   <div class="eqbox" id="eqStat"></div>
   <div class="cmp" style="margin-top:12px">
     <div class="col"><div class="h"><span lang="zh-Hant">HCI → 對數常態</span><span lang="en">HCI → lognormal</span></div>
-      <div style="font-size:15px;line-height:1.75"><span lang="zh-Hant">單顆元件參數的<b>連續乘性退化</b>。
-      NIST/SEMATECH：對數常態來自「退化量每一步的增量正比於目前已累積的退化量」。</span><span lang="en">A <b>continuous multiplicative degradation</b> of a single device's parameter.
-      NIST/SEMATECH: lognormal arises from "the increment of degradation at each step being proportional to the degradation already accumulated."</span></div></div>
+      <div style="font-size:15px;line-height:1.75"><span lang="zh-Hant">單顆元件參數的<b>連續乘性退化</b>——
+      NIST/SEMATECH：每一步的增量正比於已累積的退化量。</span><span lang="en">A <b>continuous multiplicative degradation</b> of a single device's parameter —
+      NIST/SEMATECH: each step's increment is proportional to the degradation already accumulated.</span></div></div>
     <div class="col"><div class="h">TDDB → Weibull</div>
-      <div style="font-size:15px;line-height:1.75"><span lang="zh-Hant">大量獨立區塊<b>取最小值</b>（最弱環節）。
-      Weibull 是極值分布。<a href="tddb-2-percolation.html">滲流模擬直接長出它</a>。</span><span lang="en">A large number of independent regions, <b>taking the minimum</b> (weakest link).
-      Weibull is an extreme-value distribution. <a href="tddb-2-percolation.html">A percolation simulation grows it directly</a>.</span></div></div>
+      <div style="font-size:15px;line-height:1.75"><span lang="zh-Hant">大量獨立區塊<b>取最小值</b>（最弱環節），
+      是極值分布。<a href="tddb-2-percolation.html">滲流模擬直接長出它</a>。</span><span lang="en">A large number of independent regions, <b>taking the minimum</b> (weakest link) —
+      an extreme-value distribution. <a href="tddb-2-percolation.html">A percolation simulation grows it directly</a>.</span></div></div>
   </div>
 </div>
 <div><div class="cap"><span lang="zh-Hant">壽命分布：同一組 (t<sub>50</sub>, t<sub>10</sub>) 用兩種分布外推</span><span lang="en">Lifetime distribution: the same (t<sub>50</sub>, t<sub>10</sub>) pair, extrapolated with two distributions</span></div>
@@ -354,17 +343,15 @@ a change of <b>50 mV</b> from its unstressed value." Monitored parameters are V<
   <div class="cap" style="margin-bottom:6px"><span lang="zh-Hant">結構示意圖 ——</span><span lang="en">Structure schematic —</span> <b id="schemaName">Planar bulk MOSFET</b>
   <span class="note" style="margin-left:8px"><span lang="zh-Hant">幾何示意，隨下拉選單即時切換</span><span lang="en">Geometric illustration, switches live with the dropdown</span></span></div>
   <div id="structSchema"></div>
-  <p class="note" style="margin:8px 0 0"><span lang="zh-Hant"><b>誠實邊界</b>：這張圖只換幾何輪廓，讓你看出來現在選的是哪種結構。
-  下方的<b>定量橫向電場剖面與熱載子動態</b>仍然是同一套平面 pseudo-2D 模型算出來的數字 ——
-  選 FinFET／GAA／LDMOS 不會讓計算變成該結構真正的 3D／環繞閘極電靜學解。細節見本頁最下方的模型範圍說明。</span><span lang="en"><b>Honest boundary</b>: this diagram only swaps the geometric outline, so you can see which structure is currently selected.
-  The <b>quantitative lateral-field profile and hot-carrier dynamics</b> below are still numbers from the same planar pseudo-2D model —
-  selecting FinFET / GAA / LDMOS doesn't turn the calculation into that structure's real 3D / gate-all-around electrostatic solution. See the model-scope note at the bottom of the page for details.</span></p>
+  <p class="note" style="margin:8px 0 0"><span lang="zh-Hant"><b>誠實邊界</b>：這張圖只換幾何輪廓，讓你看出現在選的是哪種結構。
+  下方的<b>定量橫向電場剖面與熱載子動態</b>仍是同一套平面 pseudo-2D 模型算出來的——選 FinFET／GAA／LDMOS 不會變成該結構真正的 3D／環繞閘極解。細節見本頁最下方的模型範圍說明。</span><span lang="en"><b>Honest boundary</b>: this diagram only swaps the geometric outline, so you can see which structure is selected.
+  The <b>quantitative lateral-field profile and hot-carrier dynamics</b> below are still numbers from the same planar pseudo-2D model — selecting FinFET / GAA / LDMOS doesn't turn the calculation into that structure's real 3D / gate-all-around solution. See the model-scope note at the bottom for details.</span></p>
 </div>
 <p class="note" style="margin-top:18px"><span lang="zh-Hant">前方切面上發生所有物理：電子由源極漂移 → 進入 pinch-off 高場區 → 撞擊游離產生電子電洞對
-（電洞流向基板成為 I<sub>sub</sub>）→ 少數能量夠高的電子越過 Si/SiO₂ 位障注入閘極 →
-打斷 Si–H 鍵留下界面態 N<sub>it</sub>（✕，會累積）。粒子的產生率由目前的模型數值即時決定，<b>不是裝飾動畫</b>。</span><span lang="en">All the physics happens on the front cross-section: electrons drift from the source → enter the pinch-off high-field region → impact ionization produces electron-hole pairs
-(the hole flows to the substrate, becoming I<sub>sub</sub>) → the rare electron with enough energy clears the Si/SiO₂ barrier and injects into the gate →
-breaking a Si–H bond leaves behind an interface trap N<sub>it</sub> (✕, which accumulates). Particle generation rates are decided live by the current model values — <b>this isn't a decorative animation</b>.</span></p>
+（電洞流向基板成為 I<sub>sub</sub>）→ 少數能量夠高的電子越過 Si/SiO₂ 位障注入閘極 → 打斷 Si–H 鍵留下界面態 N<sub>it</sub>（✕，會累積）。
+粒子的產生率由目前的模型數值即時決定，<b>不是裝飾動畫</b>。</span><span lang="en">All the physics happens on the front cross-section: electrons drift from the source → enter the pinch-off high-field region → impact ionization produces electron-hole pairs
+(the hole flows to the substrate, becoming I<sub>sub</sub>) → a rare electron with enough energy clears the Si/SiO₂ barrier and injects into the gate → breaking a Si–H bond leaves an interface trap N<sub>it</sub> (✕, accumulating).
+Particle generation rates are decided live by the current model values — <b>this isn't a decorative animation</b>.</span></p>
 <div class="tools"><button id="bPlay" aria-pressed="true">▮▮ <span lang="zh-Hant">暫停動畫</span><span lang="en">Pause animation</span></button>
 <button id="bClr"><span lang="zh-Hant">清除累積損傷</span><span lang="en">Clear accumulated damage</span></button></div>
 <div id="viz"></div><div class="legend" id="legV"></div>
@@ -379,14 +366,14 @@ breaking a Si–H bond leaves behind an interface trap N<sub>it</sub> (✕, whic
 </div>
 
 <div lang="zh-Hant">
-<div class="quiz"><h3>檢查你懂了嗎</h3><details><summary>把介電層從 SiON 換成 HfO₂、EOT 維持不變，模型裡哪些量會變、哪些不會？</summary><div class="a"><b>不變</b>：特徵長度 l = √(3·EOT·x<sub>j</sub>)、氧化層電容 C<sub>ox</sub> = ε<sub>ox</sub>/EOT、因此峰值電場 E<sub>m</sub> 與 I<sub>sub</sub> 幾乎不動 —— 這兩個量只認 EOT。<br><b>會變</b>：物理厚度變成 EOT×(k/3.9)（漏電大幅下降），以及<b>閘極注入位障 ΔE<sub>c</sub> 從 3.2 eV 掉到 1.4 eV</b>，I<sub>G</sub>/I<sub>D</sub> 因此暴增。<br>這正是 high-k 的真面目：它解決的是<b>穿隧漏電</b>（看物理厚度），不是通道電場（看 EOT）。</div></details><details><summary>為什麼 TiN 在下拉選單裡的真空功函數 4.33 eV 跟它在 HfO₂ 上的 4.4–4.9 eV 對不起來？</summary><div class="a">因為 4.33 eV 是<b>「Ti 元素」</b>的多晶真空功函數（Michaelson 1977），不是 TiN 這個化合物的，更不是 TiN 在某個疊構上的有效功函數。<br>真正的原因是<b>費米能階釘扎</b>：金屬與高k 界面的偶極與缺陷會把有效功函數往中能隙拉。同一個 ALD Pt 在 SiO₂ 上量到 5.52 eV、在 ZrO₂ 上只有 4.76 eV —— 差 0.76 eV。<b>真空功函數只能當排序參考；設計必須用該疊構的實測 EWF。</b></div></details><details><summary>打開自我發熱之後，界面態生成率下降了。這是好消息嗎？</summary><div class="a">對元件本身是，對<b>你的外推</b>不是。HCI 的活化能是負的（溫度升高 → 聲子散射變多 → 熱載子跑不遠），所以自我發熱確實會壓低瞬時損傷率。<br>危險在於：你在高加速條件量到的資料被自我發熱「幫忙」壓低了，拿去擬合出來的<b>電壓加速因子與活化能都會偏高</b>，外推到使用條件（自我發熱小得多）就會偏樂觀。GAA 文獻的實測正是「做完自我發熱修正後，VAF 與 E<sub>A</sub> 都變小」，EOL ΔI<sub>dsat</sub>% 的修正量達 10%～35%。</div></details><details><summary>把 N<sub>halo</sub> 從 2×10¹⁷ 調到 1×10¹⁸，E<sub>m</sub> 與壽命各變多少？為什麼還要做 halo？</summary><div class="a">自己拉一次看。halo 讓空乏區縮短 → 有效特徵長度 l 變小 → 峰值電場升高 → 壽命明顯變差。<br>做 halo 不是為了 HCI，是為了<b>抑制短通道效應</b>（roll-off、DIBL、punch-through）。它是效能／短通道控制與 HCI 之間的直接取捨 —— 跟氮化在 TDDB 與 NBTI 之間的取捨是同一類問題。<b>可靠度參數彼此耦合，單獨最佳化任何一項都會把別的弄壞。</b></div></details><details><summary>判準表裡 I<sub>dsat</sub> 10% 的壽命遠長於 I<sub>dlin</sub> 10%。這代表 I<sub>dlin</sub> 判準比較嚴格 —— 那該用哪一個？</summary><div class="a">兩者都不是「比較對」，差別在<b>元件在電路裡實際工作在哪一區</b>。<br>損傷集中在汲極端：線性區時那一段直接落在導通路徑上（等效串聯電阻），退化被完整看見；飽和區時那一段被夾止區遮住，退化被稀釋 —— 所以 ΔI<sub>dlin</sub> 天生就是 ΔI<sub>dsat</sub> 的幾倍。<br>判準應該跟著應用走：<b>差動對、電流鏡、cascode、共源放大、主動負載這類飽和區元件，功能參數是 I<sub>dsat</sub>、g<sub>m</sub> 與匹配漂移，卡 I<sub>dlin</sub> 沒有對應的電路後果</b>；傳輸閘、開關、導通電阻型應用才該卡 I<sub>dlin</sub>。這張表可以直接拿去跟 RD／business 說明「同一份資料，換判準差幾倍」。</div></details><details><summary>這一頁選了 FinFET 或 GAA，算出來的數字可以拿去用嗎？</summary><div class="a">不可以。<b>電靜學核心仍然是平面 pseudo-2D 模型</b> —— 選結構改變的是預設參數、加速指數、自我發熱熱阻與說明文字，不是換成該架構的三維解。<br>它能給你的是<b>方向與量級</b>：哪一個旋鈕最有力、m 從 2.9 掉到 1.1 會讓外推差多少、自我發熱怎麼污染擬合。真正的數字必須來自你自己的量測與 TCAD。</div></details></div>
+<div class="quiz"><h3>檢查你懂了嗎</h3><details><summary>把介電層從 SiON 換成 HfO₂、EOT 維持不變，模型裡哪些量會變、哪些不會？</summary><div class="a"><b>不變</b>：特徵長度 l、C<sub>ox</sub>、峰值電場 E<sub>m</sub> 與 I<sub>sub</sub>——這些只認 EOT。<br><b>會變</b>：物理厚度變成 EOT×(k/3.9)（漏電大幅下降），且<b>閘極注入位障 ΔE<sub>c</sub> 從 3.2 eV 掉到 1.4 eV</b>，I<sub>G</sub>/I<sub>D</sub> 因此暴增。<br>這正是 high-k 的真面目：解決的是<b>穿隧漏電</b>，不是通道電場。</div></details><details><summary>為什麼 TiN 在下拉選單裡的真空功函數 4.33 eV 跟它在 HfO₂ 上的 4.4–4.9 eV 對不起來？</summary><div class="a">因為 4.33 eV 是<b>「Ti 元素」</b>的多晶真空功函數，不是 TiN 在某個疊構上的有效功函數。<br>真正原因是<b>費米能階釘扎</b>：金屬與高k 界面的偶極與缺陷會把有效功函數往中能隙拉。同一個 ALD Pt 在 SiO₂ 上量到 5.52 eV、在 ZrO₂ 上只有 4.76 eV。<b>真空功函數只能當排序參考；設計必須用該疊構的實測 EWF。</b></div></details><details><summary>打開自我發熱之後，界面態生成率下降了。這是好消息嗎？</summary><div class="a">對元件本身是，對<b>你的外推</b>不是。HCI 活化能是負的，所以自我發熱確實壓低瞬時損傷率。<br>危險在於：高加速條件量到的資料被它「幫忙」壓低，擬合出的<b>電壓加速因子與活化能都偏高</b>，外推到使用條件就偏樂觀——GAA 文獻實測「修正後 VAF 與 E<sub>A</sub> 都變小」，修正量達 10%～35%。</div></details><details><summary>把 N<sub>halo</sub> 從 2×10¹⁷ 調到 1×10¹⁸，E<sub>m</sub> 與壽命各變多少？為什麼還要做 halo？</summary><div class="a">自己拉一次看：halo 讓空乏區縮短 → l 變小 → 峰值電場升高 → 壽命明顯變差。<br>做 halo 不是為了 HCI，是為了<b>抑制短通道效應</b>（roll-off、DIBL、punch-through）。<b>可靠度參數彼此耦合，單獨最佳化任何一項都會把別的弄壞。</b></div></details><details><summary>判準表裡 I<sub>dsat</sub> 10% 的壽命遠長於 I<sub>dlin</sub> 10%。這代表 I<sub>dlin</sub> 判準比較嚴格 —— 那該用哪一個？</summary><div class="a">兩者都不是「比較對」，差別在<b>元件實際工作在哪一區</b>。損傷集中在汲極端，線性區時那段直接落在導通路徑上、退化完整可見；飽和區被夾止區遮住，退化被稀釋——所以 ΔI<sub>dlin</sub> 天生是 ΔI<sub>dsat</sub> 的幾倍。<br><b>差動對、電流鏡、cascode 這類飽和區元件，卡 I<sub>dlin</sub> 沒有對應的電路後果</b>；傳輸閘、開關才該卡 I<sub>dlin</sub>。</div></details><details><summary>這一頁選了 FinFET 或 GAA，算出來的數字可以拿去用嗎？</summary><div class="a">不可以。<b>電靜學核心仍是平面 pseudo-2D 模型</b>——選結構只改變預設參數與說明文字，不是換成該架構的三維解。<br>它能給你的是<b>方向與量級</b>：哪個旋鈕最有力、m 改變會讓外推差多少。真正的數字必須來自你自己的量測與 TCAD。</div></details></div>
 <div class="pager"><a class="prev" href="hci-6-fix.html"><div class="d">← 上一課 · 階段 6</div><div class="t">如何防治</div></a><a class="next" href="materials.html"><div class="d">延伸 →</div><div class="t">材料與結構參考表</div></a></div>
 <div class="foot"><b>模型範圍</b>：橫向電場採 Ko / Hu 的 pseudo-2D 解，游離係數採 Chynoweth 形式，λ(T) 採 Crowell–Sze 的聲子散射修正。<b>電靜學核心是平面元件模型</b> —— 選 FinFET / GAA / LDMOS 時，改變的是預設參數、加速指數、自我發熱與已知差異的說明，<b>不是換成該架構的三維電靜學</b>。教學用途，不是校準過的元件模型，不能取代 TCAD。<br><b>隱私</b>：純靜態頁面，全部運算在你的瀏覽器本機執行 —— 無後端、無 cookie、無追蹤。</div>
 </div>
 
 <!-- ============ ENGLISH ============ -->
 <div lang="en">
-<div class="quiz"><h3>Check your understanding</h3><details><summary>Switch the dielectric from SiON to HfO₂ while keeping EOT fixed — which quantities in the model change, and which don't?</summary><div class="a"><b>Unchanged</b>: the characteristic length l = √(3·EOT·x<sub>j</sub>), the oxide capacitance C<sub>ox</sub> = ε<sub>ox</sub>/EOT, and so the peak field E<sub>m</sub> and I<sub>sub</sub> barely move — both of these quantities only care about EOT.<br><b>Changed</b>: the physical thickness becomes EOT×(k/3.9) (leakage drops sharply), and the <b>gate-injection barrier ΔE<sub>c</sub> falls from 3.2 eV to 1.4 eV</b>, so I<sub>G</sub>/I<sub>D</sub> shoots up.<br>This is high-k's real story: it solves <b>tunneling leakage</b> (which cares about physical thickness), not the channel field (which cares about EOT).</div></details><details><summary>Why doesn't TiN's vacuum work function of 4.33 eV in the dropdown match its 4.4–4.9 eV on HfO₂?</summary><div class="a">Because 4.33 eV is the polycrystalline vacuum work function of <b>"elemental Ti"</b> (Michaelson 1977) — not of the compound TiN, and certainly not TiN's effective work function on some particular stack.<br>The real cause is <b>Fermi-level pinning</b>: dipoles and defects at the metal/high-k interface pull the effective work function toward midgap. The very same ALD Pt measures 5.52 eV on SiO₂ but only 4.76 eV on ZrO₂ — a 0.76 eV difference. <b>The vacuum work function is only a rough ranking reference; a design must use the measured EWF for its actual stack.</b></div></details><details><summary>After turning on self-heating, the interface-trap generation rate drops. Is that good news?</summary><div class="a">For the device itself, yes; for <b>your extrapolation</b>, no. HCI's activation energy is negative (higher temperature → more phonon scattering → hot carriers travel less far), so self-heating genuinely does suppress the instantaneous damage rate.<br>The danger: data measured under high-acceleration conditions gets "helped" lower by self-heating, so fitting to it <b>overstates both the voltage-acceleration factor and the activation energy</b>, making the extrapolation to use conditions (where self-heating is much smaller) overly optimistic. GAA measurements in the literature show exactly this — "after correcting for self-heating, both VAF and E<sub>A</sub> shrink" — with the correction to EOL ΔI<sub>dsat</sub>% reaching 10%–35%.</div></details><details><summary>Turn N<sub>halo</sub> from 2×10¹⁷ up to 1×10¹⁸ — how much do E<sub>m</sub> and lifetime change? So why bother with halo at all?</summary><div class="a">Try it yourself. Halo shortens the depletion region → the effective characteristic length l shrinks → the peak field rises → lifetime clearly worsens.<br>Halo isn't there for HCI — it's there to <b>suppress short-channel effects</b> (roll-off, DIBL, punch-through). It's a direct trade-off between performance/short-channel control and HCI — the same category of problem as nitridation's trade-off between TDDB and NBTI. <b>Reliability parameters are coupled to each other; optimizing any one in isolation breaks another.</b></div></details><details><summary>In the criteria table, the lifetime at I<sub>dsat</sub> 10% is far longer than at I<sub>dlin</sub> 10%. Does that mean the I<sub>dlin</sub> criterion is stricter — so which one should be used?</summary><div class="a">Neither one is "more correct" — the difference comes down to <b>which region the device actually operates in within the circuit</b>.<br>The damage is concentrated at the drain: in the linear region, that spot sits directly in the conduction path (as equivalent series resistance), so the degradation is fully visible; in saturation, that spot is shielded by the pinch-off region, so the degradation is diluted — which is why ΔI<sub>dlin</sub> is inherently several times ΔI<sub>dsat</sub>.<br>The criterion should follow the application: <b>for saturation-region devices like differential pairs, current mirrors, cascodes, common-source amplifiers, and active loads, the functional parameters are I<sub>dsat</sub>, g<sub>m</sub>, and matching drift — gating on I<sub>dlin</sub> has no corresponding circuit consequence</b>; transmission gates, switches, and R<sub>on</sub>-type applications are the ones that should gate on I<sub>dlin</sub>. This table is something you can take straight to R&D or business stakeholders to show "the same data, off by however many times depending on which criterion you pick."</div></details><details><summary>This page has FinFET or GAA selected — can the resulting numbers actually be used?</summary><div class="a">No. <b>The electrostatic core is still the planar pseudo-2D model</b> — selecting a structure changes the default parameters, the acceleration exponents, the self-heating thermal resistance, and the explanatory text, not the underlying calculation into that architecture's real 3D solution.<br>What it can give you is <b>direction and order of magnitude</b>: which knob has the most leverage, how much the extrapolation shifts when m drops from 2.9 to 1.1, how self-heating contaminates a fit. The real numbers have to come from your own measurements and TCAD.</div></details></div>
+<div class="quiz"><h3>Check your understanding</h3><details><summary>Switch the dielectric from SiON to HfO₂ while keeping EOT fixed — which quantities in the model change, and which don't?</summary><div class="a"><b>Unchanged</b>: the characteristic length l, C<sub>ox</sub>, and so the peak field E<sub>m</sub> and I<sub>sub</sub> barely move — these only care about EOT.<br><b>Changed</b>: the physical thickness becomes EOT×(k/3.9) (leakage drops sharply), and the <b>gate-injection barrier ΔE<sub>c</sub> falls from 3.2 eV to 1.4 eV</b>, so I<sub>G</sub>/I<sub>D</sub> shoots up.<br>This is high-k's real story: it solves <b>tunneling leakage</b>, not the channel field.</div></details><details><summary>Why doesn't TiN's vacuum work function of 4.33 eV in the dropdown match its 4.4–4.9 eV on HfO₂?</summary><div class="a">Because 4.33 eV is the polycrystalline vacuum work function of <b>"elemental Ti"</b> — not TiN's effective work function on a particular stack.<br>The real cause is <b>Fermi-level pinning</b>: dipoles and defects at the metal/high-k interface pull the effective work function toward midgap. The same ALD Pt measures 5.52 eV on SiO₂ but only 4.76 eV on ZrO₂. <b>The vacuum work function is only a rough ranking reference; a design must use the measured EWF for its actual stack.</b></div></details><details><summary>After turning on self-heating, the interface-trap generation rate drops. Is that good news?</summary><div class="a">For the device itself, yes; for <b>your extrapolation</b>, no. HCI's activation energy is negative, so self-heating genuinely suppresses the instantaneous damage rate.<br>The danger: data measured under high-acceleration conditions gets "helped" lower by it, so fitting <b>overstates both the voltage-acceleration factor and the activation energy</b>, making the extrapolation to use conditions overly optimistic — GAA measurements show exactly this, with the correction reaching 10%–35%.</div></details><details><summary>Turn N<sub>halo</sub> from 2×10¹⁷ up to 1×10¹⁸ — how much do E<sub>m</sub> and lifetime change? So why bother with halo at all?</summary><div class="a">Try it yourself: halo shortens the depletion region → l shrinks → the peak field rises → lifetime clearly worsens.<br>Halo isn't there for HCI — it's there to <b>suppress short-channel effects</b> (roll-off, DIBL, punch-through). <b>Reliability parameters are coupled; optimizing any one in isolation breaks another.</b></div></details><details><summary>In the criteria table, the lifetime at I<sub>dsat</sub> 10% is far longer than at I<sub>dlin</sub> 10%. Does that mean I<sub>dlin</sub> is stricter — so which one should be used?</summary><div class="a">Neither is "more correct" — it comes down to <b>which region the device operates in</b>. The damage is at the drain: in the linear region it's fully visible as series resistance; in saturation it's shielded by pinch-off and diluted — so ΔI<sub>dlin</sub> is inherently several times ΔI<sub>dsat</sub>.<br><b>Differential pairs, current mirrors, cascodes — gating on I<sub>dlin</sub> has no circuit consequence for them</b>; transmission gates and switches are what should gate on I<sub>dlin</sub>.</div></details><details><summary>This page has FinFET or GAA selected — can the resulting numbers actually be used?</summary><div class="a">No. <b>The electrostatic core is still the planar pseudo-2D model</b> — selecting a structure only changes default parameters and explanatory text, not the calculation into that architecture's real 3D solution.<br>What it gives you is <b>direction and order of magnitude</b>: which knob has the most leverage, how much m shifts the extrapolation. Real numbers have to come from your own measurements and TCAD.</div></details></div>
 <div class="pager"><a class="prev" href="hci-6-fix.html"><div class="d">← Previous · Stage 6</div><div class="t">Mitigation</div></a><a class="next" href="materials.html"><div class="d">Further →</div><div class="t">Materials & Structure Reference</div></a></div>
 <div class="foot"><b>Model scope</b>: the lateral field uses the Ko/Hu pseudo-2D solution, the ionization coefficient uses the Chynoweth form, and λ(T) uses the Crowell–Sze phonon-scattering correction. <b>The electrostatic core is a planar device model</b> — selecting FinFET / GAA / LDMOS changes the default parameters, acceleration exponents, self-heating, and known-differences notes, <b>not the underlying calculation into that architecture's 3D electrostatics</b>. For education only; not a calibrated device model, and cannot substitute for TCAD.<br><b>Privacy</b>: a purely static page — everything runs locally in your browser. No backend, no cookies, no tracking.</div>
 </div>
@@ -1343,14 +1330,14 @@ function drawDist(LC){
     '<span style="color:var(--crit)">'+L('紅虛線 = 目標失效率','dashed red = target failure rate')+'</span>';
   $('distNote').innerHTML = L(
     '在 '+(Ft*1e6).toPrecision(3)+' ppm：對數常態給 <b>'+fmtYears(tl)+
-      '</b>，Weibull 給 <b>'+fmtYears(tw)+'</b> —— 相差 <b>'+(tl/tw).toFixed(1)+' 倍</b>。'+
-      '兩條線在資料涵蓋的區間（10%～50%）幾乎重疊，分歧全部發生在<b>沒有資料的外推區</b>。'+
-      'Lloyd（NASA NEPP 2018）警告過：同一組資料在相同相關係數下，兩種分布外推到 1 ppm 可以差到 130 倍。'+
+      '</b>，Weibull 給 <b>'+fmtYears(tw)+'</b>——相差 <b>'+(tl/tw).toFixed(1)+' 倍</b>。'+
+      '兩條線在資料涵蓋區間（10%～50%）幾乎重疊，分歧全在<b>沒有資料的外推區</b>。'+
+      'Lloyd（NASA NEPP 2018）警告：同一組資料外推到 1 ppm，兩種分布可以差到 130 倍。'+
       '<b>要靠物理決定用哪一個，不是靠哪條線比較直。</b>',
     'At '+(Ft*1e6).toPrecision(3)+' ppm: lognormal gives <b>'+fmtYears(tl)+
       '</b>, Weibull gives <b>'+fmtYears(tw)+'</b> — a <b>'+(tl/tw).toFixed(1)+'×</b> difference.'+
-      'The two curves nearly overlap over the region the data actually covers (10%–50%); all the divergence happens in the <b>extrapolated region with no data</b>.'+
-      'Lloyd (NASA NEPP 2018) warned that the same dataset, at the same correlation coefficient, can extrapolate to 1 ppm and differ by up to 130× between the two distributions.'+
+      'The two curves nearly overlap over the region the data covers (10%–50%); all the divergence happens in the <b>extrapolated region with no data</b>.'+
+      'Lloyd (NASA NEPP 2018): the same dataset extrapolated to 1 ppm can differ by up to 130× between the two distributions.'+
       '<b>Which one to use has to be decided by physics, not by which line looks straighter.</b>'
   );
 }
@@ -1448,15 +1435,15 @@ function drawVext(LC){
       const a=pts[i-1],b=pts[i];
       vTen=a.v+(b.v-a.v)*(Math.log10(TEN)-Math.log10(a.t))/(Math.log10(b.t)-Math.log10(a.t));break;}}
   $('vextNote').innerHTML = L(
-    '這張圖就是業界最常見的 HCI 外推圖。'+
-      (vTen!=null?('在目前設定下，<b>V<sub>D</sub> = '+vTen.toFixed(3)+' V</b> 時剛好達到十年（'+
-        (Ft*1e6).toPrecision(3)+' ppm）—— 距離你設定的使用電壓 '+
+    '業界最常見的 HCI 外推圖。'+
+      (vTen!=null?('目前設定下 <b>V<sub>D</sub> = '+vTen.toFixed(3)+' V</b> 時剛好達到十年（'+
+        (Ft*1e6).toPrecision(3)+' ppm）—— 距使用電壓 '+
         (SS.VDu-vTen>0?('還差 '+(SS.VDu-vTen).toFixed(3)+' V'):('還有 '+(vTen-SS.VDu).toFixed(3)+' V 餘裕'))+'。')
-       :'在目前掃描範圍內沒有跨過十年線。'),
-    'This is the classic HCI extrapolation plot used across the industry.'+
-      (vTen!=null?(' With the current settings, <b>V<sub>D</sub> = '+vTen.toFixed(3)+' V</b> is exactly where ten years is reached ('+
+       :'目前掃描範圍內沒有跨過十年線。'),
+    'The classic HCI extrapolation plot.'+
+      (vTen!=null?(' At current settings, <b>V<sub>D</sub> = '+vTen.toFixed(3)+' V</b> is exactly where ten years is reached ('+
         (Ft*1e6).toPrecision(3)+' ppm) — '+
-        (SS.VDu-vTen>0?('still '+(SS.VDu-vTen).toFixed(3)+' V short of'):((vTen-SS.VDu).toFixed(3)+' V of margin above'))+' your set use voltage.')
+        (SS.VDu-vTen>0?('still '+(SS.VDu-vTen).toFixed(3)+' V short of'):((vTen-SS.VDu).toFixed(3)+' V above'))+' your set use voltage.')
        :' No crossing of the ten-year line within the current sweep range.')
   );
 }
@@ -1465,12 +1452,11 @@ function drawVext(LC){
 function drawPanels(M,LC){
   const s=S_OF(ST.sid), d=D_OF(ST.did), em=effMetal();
   $('sNote').innerHTML = L(
-    '<b>此選項改變的是</b>：預設參數組、加速指數 m 與時間指數 n 的預設值、'+
-      '自我發熱熱阻，以及本頁所有「已知差異」的說明。'+
+    '<b>這個選項改變</b>：預設參數組、加速指數 m 與時間指數 n、自我發熱熱阻，及本頁的「已知差異」說明。'+
       '<b>電靜學核心仍是平面 pseudo-2D 模型</b>，不會變成該架構的三維解。',
-    '<b>Changing this changes</b>: the default parameter set, the default acceleration exponent m and time exponent n, '+
-      'the self-heating thermal resistance, and every "known differences" note on this page. '+
-      '<b>The electrostatic core is still the planar pseudo-2D model</b> — it never becomes that architecture\'s 3D solution.'
+    '<b>Changing this changes</b>: the default parameter set, default exponents m and n, '+
+      'the self-heating thermal resistance, and this page\'s "known differences" notes. '+
+      '<b>The electrostatic core stays the planar pseudo-2D model</b> — never that architecture\'s 3D solution.'
   );
   $('sWorst').innerHTML=L(s.worst[0],s.worst[1]); $('sDmg').innerHTML=L(s.dmg[0],s.dmg[1]); $('sMon').innerHTML=L(s.mon[0],s.mon[1]);
   $('sRth').innerHTML=s.rth+' K per mW/µm　<span class="note">（'+L('文獻量級校準值','calibrated to literature order-of-magnitude')+'）</span>';
@@ -1488,22 +1474,22 @@ function drawPanels(M,LC){
   $('mNote').innerHTML = L(
     '<b>'+em.m.name[0]+'</b>：'+em.m.note[0]+
       '<br><br><b>本頁採用 '+em.phi.toFixed(2)+' eV</b>（'+
-      (em.useEwf?('在 '+(em.m.ewfOn?em.m.ewfOn[0]:'high-k')+' 上的實測有效功函數 EWF'):'真空功函數')+'）'+
+      (em.useEwf?('在 '+(em.m.ewfOn?em.m.ewfOn[0]:'high-k')+' 上的實測 EWF'):'真空功函數')+'）'+
       (em.m.rng?('，文獻範圍 '+em.m.rng[0]+'–'+em.m.rng[1]+' eV'):'')+
-      '。相對此結構的預設金屬（'+M_OF(S_OF(ST.sid).metal).name[0]+'，'+em.ref.toFixed(2)+' eV）'+'造成 ΔV<sub>t</sub> = <b>'+(dv>=0?'+':'')+dv.toFixed(3)+' V</b>。'+
-      '<br>此結構的 nMOS 目標約 '+tgt.n+' eV、pMOS 約 '+tgt.p+' eV（離中能隙 '+tgt.sep+' eV）。'+
-      (em.useEwf?'<br><br><b>為什麼不用真空功函數？</b>因為高k 疊構上會發生費米能階釘扎 —— '+
-        '同一個 ALD Pt 在 SiO₂ 上量到 5.52 eV、在 ZrO₂ 上只有 4.76 eV，差 0.76 eV。'+
-        '真空功函數只能當排序參考，設計必須用該疊構的實測 EWF。':''),
+      '。相對預設金屬（'+M_OF(S_OF(ST.sid).metal).name[0]+'，'+em.ref.toFixed(2)+' eV）'+'造成 ΔV<sub>t</sub> = <b>'+(dv>=0?'+':'')+dv.toFixed(3)+' V</b>。'+
+      '<br>此結構 nMOS 目標約 '+tgt.n+' eV、pMOS 約 '+tgt.p+' eV（離中能隙 '+tgt.sep+' eV）。'+
+      (em.useEwf?'<br><br><b>為何不用真空功函數？</b>高k 疊構上有費米能階釘扎——'+
+        '同一個 ALD Pt 在 SiO₂ 上量到 5.52 eV、ZrO₂ 上只有 4.76 eV。'+
+        '真空功函數只能當排序參考，設計須用該疊構的實測 EWF。':''),
     '<b>'+em.m.name[1]+'</b>: '+em.m.note[1]+
       '<br><br><b>This page uses '+em.phi.toFixed(2)+' eV</b> ('+
-      (em.useEwf?('the measured effective work function EWF on '+(em.m.ewfOn?em.m.ewfOn[1]:'high-k')):'the vacuum work function')+')'+
+      (em.useEwf?('the measured EWF on '+(em.m.ewfOn?em.m.ewfOn[1]:'high-k')):'the vacuum work function')+')'+
       (em.m.rng?(', literature range '+em.m.rng[0]+'–'+em.m.rng[1]+' eV'):'')+
-      '. Relative to this structure\'s default metal ('+M_OF(S_OF(ST.sid).metal).name[1]+', '+em.ref.toFixed(2)+' eV), this gives ΔV<sub>t</sub> = <b>'+(dv>=0?'+':'')+dv.toFixed(3)+' V</b>.'+
-      '<br>This structure\'s nMOS target is about '+tgt.n+' eV, pMOS about '+tgt.p+' eV ('+tgt.sep+' eV off midgap).'+
-      (em.useEwf?'<br><br><b>Why not use the vacuum work function?</b> Because Fermi-level pinning occurs at high-k stacks — '+
-        'the very same ALD Pt measures 5.52 eV on SiO₂ but only 4.76 eV on ZrO₂, a 0.76 eV difference. '+
-        'The vacuum work function is only a rough ranking reference; a design must use the measured EWF for its actual stack.':'')
+      '. Relative to the default metal ('+M_OF(S_OF(ST.sid).metal).name[1]+', '+em.ref.toFixed(2)+' eV), this gives ΔV<sub>t</sub> = <b>'+(dv>=0?'+':'')+dv.toFixed(3)+' V</b>.'+
+      '<br>nMOS target is about '+tgt.n+' eV, pMOS about '+tgt.p+' eV ('+tgt.sep+' eV off midgap).'+
+      (em.useEwf?'<br><br><b>Why not the vacuum work function?</b> Fermi-level pinning occurs at high-k stacks — '+
+        'the same ALD Pt measures 5.52 eV on SiO₂ but only 4.76 eV on ZrO₂. '+
+        'Vacuum work function is only a rough ranking reference; use the measured EWF for the actual stack.':'')
   );
   $('eqDop').innerHTML = L(
     'l₀ = √(3·EOT·x<sub>j</sub>) = <span class="num">'+fmtEng(M.l0*1e-2,'m',2)+'</span><br>'+
@@ -1556,11 +1542,11 @@ function drawPanels(M,LC){
   $('vF').innerHTML=(Math.pow(10,SS.F)*1e6).toPrecision(3)+' ppm　('+(Math.pow(10,SS.F)*100).toPrecision(2)+'%)';
   $('nHint').innerHTML = L(
     '文獻：純電荷注入 n ≈ 0.1，純界面態生成 n ≈ 0.6；'+
-      '室溫平面元件實測常在 0.55–0.78，短通道 FinFET 只有 0.19–0.20，低溫（4.2 K）約 0.30。'+
+      '室溫平面元件常見 0.55–0.78，短通道 FinFET 僅 0.19–0.20，低溫（4.2 K）約 0.30。'+
       '<b>n 越小代表主宰的是既有缺陷的電荷捕捉，不是新界面態生成。</b>',
     'Literature: n ≈ 0.1 for pure charge injection, n ≈ 0.6 for pure interface-trap generation; '+
-      'room-temperature planar devices are commonly measured at 0.55–0.78, short-channel FinFETs only 0.19–0.20, and low temperature (4.2 K) about 0.30. '+
-      '<b>A smaller n means the dominant process is charge trapping at pre-existing defects, not new interface-trap generation.</b>'
+      'room-temperature planar devices commonly measure 0.55–0.78, short-channel FinFETs only 0.19–0.20, low temperature (4.2 K) about 0.30. '+
+      '<b>Smaller n means charge trapping at pre-existing defects dominates, not new interface-trap generation.</b>'
   );
   $('eqCal').innerHTML = L(
     '在分頁 ③ 的應力偏壓（V<sub>D</sub> = '+P.VD.toFixed(2)+' V、V<sub>G</sub> = '+
@@ -1609,22 +1595,22 @@ function drawPanels(M,LC){
   $('critKey').innerHTML = L(
     (LC.off?
       '<b style="color:var(--crit)">⚠ 應力或使用偏壓下 V<sub>G</sub> 已低於 V<sub>t</sub>，元件是關的。</b>'+
-      '此時的損傷走的是 off-state / GIDL 機制，本模型（通道熱載子）<b>不適用</b>，'+
-      '下表數字沒有意義 —— 請把 V<sub>G</sub> 拉到 V<sub>t</sub> 以上。<br><br>':'')+'<b>看第一列與第三列的差距。</b>同一顆元件、同樣的損傷，'+
+      '此時損傷走 off-state / GIDL 機制，本模型（通道熱載子）<b>不適用</b>，'+
+      '下表數字沒有意義——請把 V<sub>G</sub> 拉到 V<sub>t</sub> 以上。<br><br>':'')+'<b>看第一列與第三列的差距。</b>同一顆元件、同樣的損傷，'+
       'I<sub>dlin</sub> 10% 的壽命是 <b>'+fmtYears(tLin)+'</b>，I<sub>dsat</sub> 10% 卻是 <b>'+fmtYears(tSat)+
-      '</b> —— 差 <b>'+(tSat/Math.max(tLin,1e-30)).toPrecision(3)+' 倍</b>，'+
+      '</b>——差 <b>'+(tSat/Math.max(tLin,1e-30)).toPrecision(3)+' 倍</b>，'+
       '完全由「敏感度比 '+SS.ratio.toFixed(1)+'×」與「時間指數 n = '+SS.n.toFixed(2)+'」決定（差距 = 比值<sup>1/n</sup>）。'+
-      '<br><b>所以「卡哪一個參數」本身就是一個工程決定，不是物理事實。</b>'+
-      '判準應該回到元件在電路裡實際工作在哪一區：飽和區用 I<sub>dsat</sub> / g<sub>m</sub>，線性區（開關、傳輸閘）才用 I<sub>dlin</sub>。',
+      '<br><b>所以「卡哪一個參數」本身是工程決定，不是物理事實。</b>'+
+      '判準應回到元件實際工作在哪一區：飽和區用 I<sub>dsat</sub> / g<sub>m</sub>，線性區（開關、傳輸閘）才用 I<sub>dlin</sub>。',
     (LC.off?
       '<b style="color:var(--crit)">⚠ Under the stress or use bias, V<sub>G</sub> is already below V<sub>t</sub> — the device is off.</b>'+
-      'Damage in this regime goes through off-state / GIDL mechanisms, which this model (channel hot carriers) <b>does not apply to</b>; '+
+      'Damage here goes through off-state / GIDL mechanisms, which this model (channel hot carriers) <b>does not apply to</b>; '+
       'the numbers below are meaningless — pull V<sub>G</sub> above V<sub>t</sub>.<br><br>':'')+'<b>Look at the gap between the first and third rows.</b> Same device, same damage:'+
       ' the lifetime at I<sub>dlin</sub> 10% is <b>'+fmtYears(tLin)+'</b>, while at I<sub>dsat</sub> 10% it\'s <b>'+fmtYears(tSat)+
       '</b> — a <b>'+(tSat/Math.max(tLin,1e-30)).toPrecision(3)+'×</b> difference, '+
-      'set entirely by the "sensitivity ratio '+SS.ratio.toFixed(1)+'×" and the "time exponent n = '+SS.n.toFixed(2)+'" (the gap = ratio<sup>1/n</sup>).'+
-      '<br><b>So "which parameter to gate on" is itself an engineering decision, not a physical fact.</b>'+
-      'The criterion should come back to which region the device actually operates in: saturation-region → I<sub>dsat</sub> / g<sub>m</sub>; linear-region (switches, transmission gates) → I<sub>dlin</sub>.'
+      'set entirely by the "sensitivity ratio '+SS.ratio.toFixed(1)+'×" and "time exponent n = '+SS.n.toFixed(2)+'" (gap = ratio<sup>1/n</sup>).'+
+      '<br><b>So "which parameter to gate on" is itself an engineering decision, not a physical fact</b> —'+
+      ' the criterion should match which region the device actually operates in: saturation → I<sub>dsat</sub> / g<sub>m</sub>; linear (switches, transmission gates) → I<sub>dlin</sub>.'
   );
 }
 /* ================= 主更新 ================= */

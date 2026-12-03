@@ -28,11 +28,10 @@ button:hover{border-color:var(--e);color:var(--e)}
 <div lang="zh-Hant">
 <p class="eyebrow">階段 3 / 7</p>
 <h1>陷阱尺寸與 Weibull 斜率：<br>β 裡面藏了兩個你沒看到的參數</h1>
-<p class="lede">階段 2 的模擬給了一個漂亮的結果：<b>β ≈ t<sub>ox</sub>/a₀</b>，而我們把 a₀ 設成 1 nm。
-但那個 1 nm 是<b>怎麼來的</b>？翻開文獻你會發現一件不太舒服的事：
-同樣是用滲流模型去擬合崩潰分布，不同論文萃取出來的陷阱尺寸 a₀ 從 <b>0.4 nm 到 3 nm</b> 都有 —— 差了將近一個數量級。
+<p class="lede">階段 2 的模擬給了漂亮的結果：<b>β ≈ t<sub>ox</sub>/a₀</b>，a₀ 設成 1 nm。
+但那個 1 nm 是<b>怎麼來的</b>？翻開文獻會發現：同樣用滲流模型擬合崩潰分布，不同論文萃取出的陷阱尺寸 a₀ 從 <b>0.4 nm 到 3 nm</b> 都有——差了將近一個數量級。
 而 β 跟 a₀ 成反比，所以<b>光是這個參數的分歧，就能讓同一批資料外推出的 ppm 壽命差好幾個數量級</b>。
-這一頁把 a₀ 攤開來講：它到底是什麼尺寸、為什麼每篇論文量到的都不一樣、以及這件事在規格上的代價。</p>
+這頁把 a₀ 攤開來講：它到底是什麼尺寸、為什麼每篇論文量到的都不一樣、以及這件事在規格上的代價。</p>
 
 <div class="tldr"><div class="t">本頁大綱</div>
 <ol class="outline" style="margin:0;padding-left:20px">
@@ -47,10 +46,10 @@ button:hover{border-color:var(--e);color:var(--e)}
 <div lang="en">
 <p class="eyebrow">Stage 3 / 7</p>
 <h1>Trap size and the Weibull slope:<br>β hides two parameters you never saw</h1>
-<p class="lede">Stage 2 produced a beautiful result — <b>β ≈ t<sub>ox</sub>/a₀</b> — and we set a₀ to 1 nm.
+<p class="lede">Stage 2 produced a beautiful result — <b>β ≈ t<sub>ox</sub>/a₀</b> — with a₀ set to 1 nm.
 But where did that 1 nm <b>come from</b>? Open the literature and you find something uncomfortable:
 fitting the same percolation model to breakdown distributions, different papers extract trap sizes a₀ anywhere from <b>0.4 nm to 3 nm</b> — nearly an order of magnitude apart.
-And since β is inversely proportional to a₀, <b>that one disagreement alone can shift the ppm lifetime extrapolated from the same data by orders of magnitude</b>.
+Since β is inversely proportional to a₀, <b>that one disagreement alone can shift the ppm lifetime extrapolated from the same data by orders of magnitude</b>.
 This page opens a₀ up: what size it actually is, why every paper measures a different one, and what that costs you in a spec.</p>
 
 <div class="tldr"><div class="t">Page outline</div>
@@ -67,8 +66,8 @@ This page opens a₀ up: what size it actually is, why every paper measures a di
 <div lang="zh-Hant">
 <h2>① β 不是一個數，是兩個數的乘積</h2>
 <p>階段 2 用「缺陷一顆顆隨機長出來，連成一條路就崩潰」導出 Weibull 分布，形狀參數等於路徑上的缺陷數 N。
-那個推導其實偷偷用了一個假設：<b>缺陷密度隨時間線性增加</b>。
-真實的陷阱生成不是線性的，而是冪次律：N<sub>trap</sub> ∝ t<sup>m</sup>。把這個 m 放回去，關係式變成：</p>
+那個推導偷偷用了一個假設：<b>缺陷密度隨時間線性增加</b>。
+真實的陷阱生成不是線性的，而是冪次律：N<sub>trap</sub> ∝ t<sup>m</sup>。把 m 放回去，關係式變成：</p>
 
 <div class="eq"><span class="lbl">cell-based 滲流模型的 Weibull 斜率</span>
 β = m · N = m · t<sub>ox</sub> / a₀
@@ -83,25 +82,24 @@ This page opens a₀ up: what size it actually is, why every paper measures a di
 </tbody></table>
 
 <div class="key"><div class="t">階段 2 偷偷做了什麼</div>
-階段 2 的蒙地卡羅假設缺陷密度隨時間線性增加，<b>等於設定 m = 1</b>。
+階段 2 的蒙地卡羅假設缺陷密度隨時間線性增加，<b>等於設定 m = 1</b>，
 所以那一頁量到的 β 其實就是 N，看起來 β = t<sub>ox</sub>/a₀ 乾淨得不像話。
 一旦 m 回到實測的 0.26–0.6，<b>同樣的 t<sub>ox</sub> 與 a₀ 會給出只有一半甚至四分之一的 β</b>。
-這也是為什麼先進製程量到的 β 常常低於 1 —— 不一定是製程不好，而是 m 與 a₀ 兩個因子一起把它壓下來。</div>
+這也是為什麼先進製程量到的 β 常常低於 1——不一定是製程不好，而是 m 與 a₀ 兩個因子一起把它壓下來。</div>
 
-<p>這條關係式的原始出處是 Suñé 在 2001 年提出的解析 cell-based 模型。
-它的賣點正是「不用跑蒙地卡羅也能得到正確的厚度縮放」：摘要原文寫的是
+<p>這條關係式原始出處是 Suñé 2001 年提出的解析 cell-based 模型，賣點是「不用跑蒙地卡羅也能得到正確的厚度縮放」：摘要原文寫
 <i>“The scaling with oxide thickness of the Weibull slope and the mean critical density of defects at breakdown are accounted for correctly.”</i></p>
 
-<p>同一條式子在高介電常數材料的文獻裡常寫成 β = m·β<sub>ot</sub>，其中 β<sub>ot</sub> 就是路徑上的陷阱數。
-O'Connor 等人 2010 年的 IRPS 論文把它的意涵講得最直白：
+<p>同一條式子在高介電常數材料文獻裡常寫成 β = m·β<sub>ot</sub>，β<sub>ot</sub> 即路徑上的陷阱數。
+O'Connor 等人 2010 年的 IRPS 論文把意涵講得最直白：
 <i>“a high Weibull slope is caused either by more traps being required to trigger the breakdown or a higher trap generation rate.”</i>
-—— <b>β 高只有兩種可能：路徑需要更多顆陷阱（a₀ 小），或者陷阱生成得更快（m 大）。單看 β 分不出是哪一個。</b></p>
+——<b>β 高只有兩種可能：路徑需要更多顆陷阱（a₀ 小），或陷阱生成得更快（m 大）。單看 β 分不出是哪一個。</b></p>
 </div>
 <div lang="en">
 <h2>① β isn't one number, it's a product of two</h2>
 <p>Stage 2 derived the Weibull distribution from "defects appear one at a time at random, and a connected path means breakdown," with the shape parameter equal to the number of defects N in the path.
-That derivation quietly used one assumption: <b>defect density grows linearly with time</b>.
-Real trap generation isn't linear — it's a power law: N<sub>trap</sub> ∝ t<sup>m</sup>. Put that m back in and the relation becomes:</p>
+That derivation quietly assumed <b>defect density grows linearly with time</b>.
+Real trap generation isn't linear — it's a power law: N<sub>trap</sub> ∝ t<sup>m</sup>. Put m back in and the relation becomes:</p>
 
 <div class="eq"><span class="lbl">Weibull slope in the cell-based percolation model</span>
 β = m · N = m · t<sub>ox</sub> / a₀
@@ -116,13 +114,12 @@ What sits between them is m — the exchange rate that converts "how many defect
 </tbody></table>
 
 <div class="key"><div class="t">What Stage 2 quietly did</div>
-Stage 2's Monte Carlo assumed defect density grows linearly with time, which <b>is the same as setting m = 1</b>.
-So the β measured on that page really was N, which is why β = t<sub>ox</sub>/a₀ came out implausibly clean.
+Stage 2's Monte Carlo assumed defect density grows linearly with time, which <b>is the same as setting m = 1</b>,
+so the β measured on that page really was N, which is why β = t<sub>ox</sub>/a₀ came out implausibly clean.
 Restore m to a measured 0.26–0.6 and <b>the same t<sub>ox</sub> and a₀ give a β half or even a quarter as large</b>.
 That is also why advanced processes routinely measure β below 1 — not necessarily a bad process, but m and a₀ pushing it down together.</div>
 
-<p>The relation originates in the analytic cell-based model Suñé published in 2001.
-Its whole selling point is getting the thickness scaling right without running a Monte Carlo; the abstract reads
+<p>The relation originates in the analytic cell-based model Suñé published in 2001, whose whole selling point is getting the thickness scaling right without running a Monte Carlo; the abstract reads
 <i>“The scaling with oxide thickness of the Weibull slope and the mean critical density of defects at breakdown are accounted for correctly.”</i></p>
 
 <p>The same equation is usually written β = m·β<sub>ot</sub> in the high-k literature, where β<sub>ot</sub> is the number of traps in the path.
@@ -133,8 +130,8 @@ O'Connor et al.'s 2010 IRPS paper states the implication most bluntly:
 
 <div lang="zh-Hant">
 <h2>② a₀ 到底是什麼尺寸</h2>
-<p>最容易犯的錯是把 a₀ 當成「一個氧空缺有多大」。它不是。
-a₀ 是<b>一個缺陷在電性上能搭上下一個缺陷的距離</b> —— 決定它的是捕獲截面與陷阱輔助穿隧的重疊範圍，不是原子半徑。
+<p>最容易犯的錯是把 a₀ 當成「一個氧空缺有多大」，它不是。
+a₀ 是<b>一個缺陷在電性上能搭上下一個缺陷的距離</b>——決定它的是捕獲截面與陷阱輔助穿隧的重疊範圍，不是原子半徑。
 所以同樣的物理缺陷，換一種介電質、換一個陷阱能階，a₀ 就會變。</p>
 
 <div class="key"><div class="t">這就是「陷阱尺寸會改變 Weibull 分布」的物理槓桿</div>
@@ -144,12 +141,12 @@ a₀ 是<b>一個缺陷在電性上能搭上下一個缺陷的距離</b> —— 
 <p>high-k 材料正是這個效應的典型案例。O'Connor 等人的說法是：
 <i>“it is commonly accepted that due the reduced barrier height of the high-k compared with SiO<sub>2</sub> the effective capture cross section of a high-k defect is larger than that of an SiO<sub>2</sub> defect,
 meaning that the percolation distance is more likely to be reduced in the high-k.”</i>
-翻成人話：<b>high-k 的缺陷「比較大顆」，所以兩三顆就能把路連起來，而同樣厚度的 SiO₂ 需要三顆以上。</b></p>
+翻成人話：<b>high-k 的缺陷「比較大顆」，兩三顆就能把路連起來，同樣厚度的 SiO₂ 卻需要三顆以上。</b></p>
 
-<p>而這個「缺陷有尺寸」的觀點本身也有極限。Suñé、Wu 與 Tous 在 2007 年直接點名這件事：
+<p>而這個「缺陷有尺寸」的觀點本身也有極限。Suñé、Wu 與 Tous 2007 年直接點名：
 <i>“this simple geometric picture reaches its limit when the oxide thickness is scaled down and becomes comparable to the ‘size’ of the involved defects.”</i>
-他們的做法是把純幾何的格點模型換掉，改用陷阱輔助穿隧耦合缺陷位置的統計分布，
-於是分布形狀會隨<b>你用多大的漏電跳階當崩潰判準（I<sub>BD</sub>）</b>而改變 —— a₀ 不再是一個固定長度，而是一個跟量測條件綁在一起的量。</p>
+他們把純幾何的格點模型換掉，改用陷阱輔助穿隧耦合缺陷位置的統計分布，
+分布形狀於是隨<b>你用多大的漏電跳階當崩潰判準（I<sub>BD</sub>）</b>而改變——a₀ 不再是固定長度，而是跟量測條件綁在一起的量。</p>
 </div>
 <div lang="en">
 <h2>② What size a₀ actually is</h2>
@@ -164,18 +161,18 @@ Conversely, deep traps have a small capture cross section and thus a small a₀,
 <p>High-k dielectrics are the textbook case. O'Connor et al. put it this way:
 <i>“it is commonly accepted that due the reduced barrier height of the high-k compared with SiO<sub>2</sub> the effective capture cross section of a high-k defect is larger than that of an SiO<sub>2</sub> defect,
 meaning that the percolation distance is more likely to be reduced in the high-k.”</i>
-In plain terms: <b>high-k defects are "bigger," so two or three of them bridge the layer, where the same thickness of SiO₂ needs three or more.</b></p>
+In plain terms: <b>high-k defects are "bigger," so two or three bridge the layer, where the same thickness of SiO₂ needs three or more.</b></p>
 
-<p>The "defects have a size" picture has its own limit, and Suñé, Wu and Tous named it directly in 2007:
+<p>The "defects have a size" picture has its own limit — Suñé, Wu and Tous named it directly in 2007:
 <i>“this simple geometric picture reaches its limit when the oxide thickness is scaled down and becomes comparable to the ‘size’ of the involved defects.”</i>
-Their fix was to drop the purely geometric lattice and couple a trap-assisted-tunneling model to the statistics of defect positions,
+Their fix dropped the purely geometric lattice for a trap-assisted-tunneling model coupled to the statistics of defect positions,
 so the distribution shape then depends on <b>how large a leakage jump you call breakdown (I<sub>BD</sub>)</b> — a₀ stops being a fixed length and becomes a quantity tied to your measurement condition.</p>
 </div>
 
 <div lang="zh-Hant">
 <h2>③ 文獻萃取出的 a₀ 差了 7 倍</h2>
 <p>下表是同一個現象（Weibull 斜率隨厚度縮放）在六篇論文裡的處理方式。
-重點不是誰對誰錯，而是<b>a₀ 的數值跟你用哪一種滲流幾何綁在一起</b> —— 換了幾何，a₀ 的意思就變了，數字自然不能互相搬用。</p>
+重點不是誰對誰錯，而是<b>a₀ 的數值跟你用哪一種滲流幾何綁在一起</b>——換了幾何，a₀ 的意思就變了，數字自然不能互相搬用。</p>
 
 <table class="litab"><thead><tr><th class="nw">文獻</th><th>滲流幾何</th><th class="nw">a₀ 的萃取值</th><th>對 β 的意涵</th></tr></thead><tbody>
 <tr><td class="nw">Degraeve et al.<span class="cite">IEDM 1995, p. 863<br>IEEE TED 45, 904 (1998)</span></td>
@@ -208,7 +205,7 @@ so the distribution shape then depends on <b>how large a leakage jump you call b
 因為 a₀ <b>不是一個可以獨立量測的物理長度</b>，而是某個特定滲流幾何的擬合參數。
 球體重疊模型的「半徑」、立方格點的「有效缺陷尺寸」、cell 模型的「格子邊長」三者定義都不同；
 再加上 β = m·t<sub>ox</sub>/a₀ 裡 m 與 a₀ 乘在一起，<b>只量 β 對 t<sub>ox</sub> 的斜率，本質上無法把 m 和 a₀ 分開</b>。
-所以引用任何一個 a₀ 數值時，<b>必須同時引用它搭配的幾何與 m</b>，否則數字沒有意義。</div>
+所以引用任何一個 a₀ 數值時，<b>必須同時引用它搭配的幾何與 m</b>，否則數字沒意義。</div>
 
 <div class="eq" style="text-align:left"><span class="lbl">一個具體的工程案例：用 β = m·N 反推，結論會隨 a₀ 假設翻轉</span>
 <p style="font-size:16px;margin:0 0 8px;text-align:left;line-height:1.75">O'Connor 等人在 8 Å EOT 的 HfO₂ nMOSFET 上量到 β = <b>1.54</b>（7.8 Å）與 <b>1.82</b>（8.1 Å），
@@ -222,14 +219,14 @@ so the distribution shape then depends on <b>how large a leakage jump you call b
 同一個 β，換個 a₀ 假設，你會把它歸因到完全不同的物理。</span></div>
 
 <h2>④ 互動：同一個中位數壽命，三種陷阱尺寸</h2>
-<p>下面兩張圖用的都是 β = m·t<sub>ox</sub>/a₀。左圖是 Weibull 機率圖，三條彩色線是文獻中三個代表性的 a₀ 取值，
-<b>它們的 t<sub>63</sub> 完全相同</b>（都通過同一個黑點）—— 唯一的差別是斜率。
-請注意要外推到 1 ppm 時，三條線在橫軸上分開了多遠。右圖是同樣三個 a₀ 下 β 隨厚度的變化。</p>
+<p>下面兩張圖都用 β = m·t<sub>ox</sub>/a₀。左圖是 Weibull 機率圖，三條彩色線是文獻中三個代表性的 a₀ 取值，
+<b>它們的 t<sub>63</sub> 完全相同</b>（都通過同一個黑點）——唯一的差別是斜率。
+注意外推到 1 ppm 時三條線在橫軸上分開了多遠。右圖是同樣三個 a₀ 下 β 隨厚度的變化。</p>
 </div>
 <div lang="en">
 <h2>③ Extracted a₀ values differ by 7×</h2>
 <p>The table below shows how six papers handled the same phenomenon — the Weibull slope scaling with thickness.
-The point isn't who's right; it's that <b>the value of a₀ is bound to whichever percolation geometry you used</b>. Change the geometry and a₀ means something else, so the numbers can't be swapped between models.</p>
+The point isn't who's right; it's that <b>the value of a₀ is bound to whichever percolation geometry you used</b> — change the geometry and a₀ means something else, so the numbers can't be swapped between models.</p>
 
 <table class="litab"><thead><tr><th class="nw">Reference</th><th>Percolation geometry</th><th class="nw">Extracted a₀</th><th>What it implies for β</th></tr></thead><tbody>
 <tr><td class="nw">Degraeve et al.<span class="cite">IEDM 1995, p. 863<br>IEEE TED 45, 904 (1998)</span></td>
@@ -278,7 +275,7 @@ Same β, different a₀ assumption, and you attribute it to entirely different p
 <h2>④ Interactive: one median lifetime, three trap sizes</h2>
 <p>Both plots below use β = m·t<sub>ox</sub>/a₀. The left one is a Weibull probability plot; the three colored lines are three representative a₀ values from the literature,
 and <b>all three share exactly the same t<sub>63</sub></b> (they pass through the same black dot) — the only difference is the slope.
-Watch how far apart they spread along the horizontal axis by the time you extrapolate to 1 ppm. The right plot shows β vs thickness for the same three a₀ values.</p>
+Watch how far apart they spread along the horizontal axis once extrapolated to 1 ppm. The right plot shows β vs thickness for the same three a₀ values.</p>
 </div>
 
 <div class="card">
@@ -322,7 +319,7 @@ For t<sub>ox</sub> &lt; a₀, N is clamped at 1 (a single defect suffices to bri
 
 <h3>(a) ppm 外推：a₀ 加倍，外推距離也加倍</h3>
 <p>從 t<sub>63</sub> 外推到失效率 F，用的是 t<sub>F</sub> = t<sub>63</sub>·[−ln(1−F)]<sup>1/β</sup>。
-指數是 <b>1/β</b>，而 β ∝ 1/a₀，所以指數 ∝ a₀ —— <b>a₀ 加倍，外推的對數距離就加倍</b>。</p>
+指數是 <b>1/β</b>，β ∝ 1/a₀，所以指數 ∝ a₀——<b>a₀ 加倍，外推的對數距離就加倍</b>。</p>
 <table><thead><tr><th class="nw">a₀ 假設</th><th class="nw">β（t<sub>ox</sub> = 3 nm、m = 0.5）</th><th class="nw">t<sub>1ppm</sub> / t<sub>63</sub></th><th class="nw">外推距離</th><th>意思</th></tr></thead><tbody>
 <tr><td class="nw">0.4 nm</td><td class="nw">3.75</td><td class="nw">2.5 × 10<sup>−2</sup></td><td class="nw">1.6 個十進位</td><td>1 ppm 壽命約是中位數壽命的 2.5% —— 還能接受</td></tr>
 <tr><td class="nw">1.0 nm</td><td class="nw">1.50</td><td class="nw">1.0 × 10<sup>−4</sup></td><td class="nw">4.0 個十進位</td><td>再掉 2.4 個數量級</td></tr>
@@ -333,30 +330,28 @@ For t<sub>ox</sub> &lt; a₀, N is clamped at 1 (a single defect suffices to bri
 
 <h3>(b) 面積縮放：同一個指數，同一個懲罰</h3>
 <p>面積縮放律 t<sub>63</sub>(A₂) = t<sub>63</sub>(A₁)·(A₁/A₂)<sup>1/β</sup> 用的也是 1/β。
-所以 a₀ 的分歧會<b>同時</b>放大兩次外推的誤差：從 63% 到 ppm 一次，從測試電容到整顆晶片又一次。
-兩者相乘，才是最終的保證值。</p>
+所以 a₀ 的分歧會<b>同時</b>放大兩次外推的誤差：從 63% 到 ppm 一次，從測試電容到整顆晶片又一次，兩者相乘才是最終保證值。</p>
 
 <h3>(c) t<sub>ox</sub> &lt; a₀：滲流圖像自己崩掉</h3>
 <p>這是 Stathis 1999 最有意思的預測，原文是：
 <i>“The model predicts a singular behavior when the oxide thickness becomes less than the defect size,
 because in this limit a single defect near the center of the oxide is sufficient to create a continuous path across the sample.”</i></p>
 <div class="key"><div class="t">N 不可能小於 1</div>
-當 t<sub>ox</sub> &lt; a₀ 時，<b>一顆缺陷就能把上下電極連起來</b>，「路徑長度」這個概念消失，β 不再隨厚度下降，而是停在 m。
+當 t<sub>ox</sub> &lt; a₀ 時，<b>一顆缺陷就能把上下電極連起來</b>，「路徑長度」這概念消失，β 不再隨厚度下降，而是停在 m。
 這意味著 β 對厚度的縮放<b>有一個地板</b>：再薄下去，Weibull 斜率不會無限變小，而是被陷阱生成動力學接管。
-Nicollian 等人在 SiON 上量到的現象與此一致 —— EOT 低於 2.2 nm 之後厚度依存性明顯變弱，但到 1.0 nm 仍未消失，
+Nicollian 等人在 SiON 上量到的現象與此一致——EOT 低於 2.2 nm 後厚度依存性明顯變弱，但到 1.0 nm 仍未消失，
 他們的解釋是路徑至少還需要兩顆陷阱（一顆 bulk、一顆界面）。</div>
 
 <h2>⑥ high-k 疊層：兩層不同的 a₀ 與 m</h2>
 <p>實際的 high-k/metal-gate 閘極是<b>疊層</b>：靠矽那一側有一層 SiO₂ 類的界面層（IL），上面才是 HfO₂。
-兩層的陷阱種類不同 → 捕獲截面不同 → <b>a₀ 不同</b>；缺陷生成機制不同 → <b>m 也不同</b>。
+兩層陷阱種類不同 → 捕獲截面不同 → <b>a₀ 不同</b>；缺陷生成機制不同 → <b>m 也不同</b>。
 把兩層放進同一個 β = m·t/a₀，會得到兩個不同的斜率。文獻報告的後果是：崩潰分成兩個階段
-（先在 IL 形成滲流路徑，再往 high-k 層傳播），而 Weibull 圖上可能出現<b>從平緩轉到陡峭的兩段斜率</b>，
-在大面積元件上尤其明顯。</p>
-<p class="note"><b>查證狀態：</b>「IL 主導、兩階段崩潰、雙斜率」這一段是本頁引用的二手整理，
+（先在 IL 形成滲流路徑，再往 high-k 層傳播），Weibull 圖上可能出現<b>從平緩轉到陡峭的兩段斜率</b>，在大面積元件上尤其明顯。</p>
+<p class="note"><b>查證狀態：</b>「IL 主導、兩階段崩潰、雙斜率」這段是本頁引用的二手整理，
 <b>本教材未取得這些論文全文逐字核對</b>（見下方來源表）。可追的原始文獻為
 Degraeve et al., IEDM 2005, p. 408（0.9 nm EOT SiO₂/ALD HfO₂ 疊層）與
 Kerber et al., IRPS 2009, p. 505（metal gate/high-k 的 TDDB 失效分布）。
-本頁逐字核對過的 high-k 內容只有 O'Connor et al., IRPS 2010 那一篇（捕獲截面與滲流距離的論證、β = 1.54 / 1.82）。</p>
+本頁逐字核對過的 high-k 內容只有 O'Connor et al., IRPS 2010 那篇（捕獲截面與滲流距離的論證、β = 1.54 / 1.82）。</p>
 
 <div class="quiz"><h3>檢查你懂了嗎</h3>
 <details><summary>某製程量到 β = 1.2，t<sub>ox</sub> = 4 nm。這一定代表混進了外質失效嗎？</summary><div class="a">不一定 —— 這是階段 2 那個問題的修正版。若用 a₀ = 1 nm 且 m = 1，β 應該是 4，1.2 看起來確實異常低，容易歸因到外質失效。<b>但把 m 放回實測的 0.3，β = 0.3 × 4 = 1.2，剛好就是量到的值</b>。也就是說同一個數字可以是「本質 TDDB + 低 m」或「本質 TDDB + 外質尾巴」。要分辨必須看<b>分布形狀</b>（外質失效會在左下角翹出一條尾巴，單一 Weibull 擬不動），而不是只看擬合出來的 β 值。</div></details>
@@ -438,8 +433,7 @@ This is the least-discussed yet highest-leverage single assumption in TDDB extra
 
 <h3>(b) Area scaling: same exponent, same penalty</h3>
 <p>The area-scaling law t<sub>63</sub>(A₂) = t<sub>63</sub>(A₁)·(A₁/A₂)<sup>1/β</sup> uses 1/β as well.
-So the a₀ disagreement amplifies <b>both</b> extrapolations: once from 63% down to ppm, and again from test capacitor up to full chip.
-It's the product of the two that sets your final guarantee.</p>
+So the a₀ disagreement amplifies <b>both</b> extrapolations — once from 63% down to ppm, and again from test capacitor up to full chip — and it's the product of the two that sets your final guarantee.</p>
 
 <h3>(c) t<sub>ox</sub> &lt; a₀: the percolation picture collapses on itself</h3>
 <p>This is Stathis's most interesting 1999 prediction, in his own words:
@@ -454,9 +448,8 @@ which they explain by the path still needing at least two traps (one bulk, one i
 <h2>⑥ High-k stacks: two layers, two different a₀ and m</h2>
 <p>A real high-k/metal-gate stack is exactly that — a <b>stack</b>: an SiO₂-like interfacial layer (IL) on the silicon side, with HfO₂ above it.
 The two layers host different trap species → different capture cross sections → <b>different a₀</b>; and different defect-generation mechanisms → <b>different m</b>.
-Feed both into β = m·t/a₀ and you get two different slopes. The reported consequence is that breakdown proceeds in two phases
-(percolation paths form in the IL first, then propagate into the high-k), and the Weibull plot can show <b>a transition from a shallow to a steep slope</b>,
-most visibly on large-area devices.</p>
+Feed both into β = m·t/a₀ and you get two different slopes. The reported consequence: breakdown proceeds in two phases
+(percolation paths form in the IL first, then propagate into the high-k), and the Weibull plot can show <b>a transition from a shallow to a steep slope</b>, most visibly on large-area devices.</p>
 <p class="note"><b>Verification status:</b> the "IL-controlled, two-phase breakdown, dual slope" passage is a secondary summary cited here;
 <b>this coursework has not obtained those papers' full text for verbatim checking</b> (see the source table below). The traceable primary references are
 Degraeve et al., IEDM 2005, p. 408 (0.9 nm EOT SiO₂/ALD HfO₂ stacks) and

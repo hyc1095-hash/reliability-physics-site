@@ -19,18 +19,18 @@
 <div lang="zh-Hant">
 <p class="eyebrow">階段 6 / 7 · 如何防治</p>
 <h1>怎麼把 HCI 壓下去</h1>
-<p class="lede">前面五頁在解釋「為什麼會壞」。這一頁講「怎麼不讓它壞」——
-分成<b>製程、元件、電路</b>三個層級，每一項都附上代價。
-<b>所有 HCI 對策都是取捨，沒有免費的。</b></p>
+<p class="lede">前面在講「為什麼會壞」；這頁講「怎麼不讓它壞」——
+按<b>製程、元件、電路</b>三層級列出對策，每項都附代價。
+<b>所有對策都是取捨，沒有免費的。</b></p>
 
 <div class="tldr"><div class="t">一分鐘版</div>
 <ul>
-<li>所有對策最終都在做同一件事：<b>把 E<sub>m</sub> = (V<sub>D</sub>−V<sub>dsat</sub>)/l 壓下去</b>，
-不是把分子變小，就是把分母變大。</li>
-<li>製程端最有效的是 <b>LDD（n⁻ 延伸）</b> —— 拉長 l，本模型下改善約 700 倍，Idsat 只損失幾 %。</li>
-<li><b>pocket / halo 會惡化 HCI</b>（縮短 l、抬高 E<sub>m</sub>），但它是治短通道效應必要的手段 —— 這是最典型的兩難。</li>
+<li>所有對策最終都在做同一件事：<b>把 E<sub>m</sub> = (V<sub>D</sub>−V<sub>dsat</sub>)/l 壓下去</b> ——
+縮小分子或放大分母。</li>
+<li>製程端最有效的是 <b>LDD（n⁻ 延伸）</b>：拉長 l，本模型下改善約 700 倍，I<sub>dsat</sub> 只損失幾 %。</li>
+<li><b>pocket / halo 會惡化 HCI</b>（縮短 l、抬高 E<sub>m</sub>），卻是治短通道效應的必要手段——典型兩難。</li>
 <li>電路端最有效的是<b>降低汲極擺幅</b>（指數效益）與 <b>cascode 分壓</b>。</li>
-<li>界面本身也能改：<b>氮化</b>用 Si–N 取代 Si–H、<b>氘退火</b>用 D 取代 H，都是直接提高 φ<sub>it</sub>。</li>
+<li>界面也能改：<b>氮化</b>用 Si–N 取代 Si–H、<b>氘退火</b>用 D 取代 H，直接提高 φ<sub>it</sub>。</li>
 </ul></div>
 
 <h2>先看全貌：每個對策動的是哪一項</h2>
@@ -41,9 +41,9 @@ E<sub>m</sub> <span style="color:var(--ink2)">≈</span>
 <span style="display:block;padding:0 10px;color:var(--e)">l</span></span>
 &nbsp;&nbsp;<span style="color:var(--ink2)">，</span>&nbsp;&nbsp;
 損傷率 ∝ (I<sub>D</sub>/W) · e<sup>−φ<sub>it</sub> / (qλE<sub>m</sub>)</sup>
-<span class="say">只有四個地方可以下手：<b style="color:var(--h)">壓低分子</b>（降 V<sub>D</sub>、抬 V<sub>dsat</sub>）、
+<span class="say">只有四處可下手：<b style="color:var(--h)">壓低分子</b>（降 V<sub>D</sub>、抬 V<sub>dsat</sub>）、
 <b style="color:var(--e)">拉大分母</b>（增大 l）、<b>提高 φ<sub>it</sub></b>（換更強的鍵）、
-或<b>縮短暴露時間</b>（duty、轉態時間）。下面每一個對策都可以歸到這四類之一。</span></div>
+或<b>縮短暴露時間</b>（duty、轉態時間）。以下每個對策都屬於這四類之一。</span></div>
 
 <h2>動手比較：LDD 與 halo 各做了什麼</h2>
 <p>這是本頁的核心互動。開關兩個 implant，看結構、電場與壽命同時變化。</p>
@@ -52,18 +52,18 @@ E<sub>m</sub> <span style="color:var(--ink2)">≈</span>
 <div lang="en">
 <p class="eyebrow">Stage 6 / 7 · Mitigation</p>
 <h1>Pushing HCI down</h1>
-<p class="lede">The last five pages explained "why it breaks." This page covers "how to stop it from breaking" —
-split into three levels, <b>process, device, and circuit</b>, each countermeasure with its cost attached.
-<b>Every HCI countermeasure is a trade-off; none of them are free.</b></p>
+<p class="lede">The last five pages explained "why it breaks." This page covers "how to stop it" —
+three levels, <b>process, device, and circuit</b>, each fix with its cost attached.
+<b>Every HCI countermeasure is a trade-off; none are free.</b></p>
 
 <div class="tldr"><div class="t">The 1-minute version</div>
 <ul>
-<li>Every countermeasure ultimately does the same thing: <b>push down E<sub>m</sub> = (V<sub>D</sub>−V<sub>dsat</sub>)/l</b>,
-either by shrinking the numerator or growing the denominator.</li>
-<li>The most effective process-side lever is <b>LDD (n⁻ extension)</b> — it lengthens l; in this model it's roughly a 700× improvement, at a cost of just a few percent of I<sub>dsat</sub>.</li>
-<li><b>Pocket / halo implants make HCI worse</b> (they shorten l and raise E<sub>m</sub>), yet they're necessary to control short-channel effects — the textbook dilemma.</li>
-<li>The most effective circuit-side levers are <b>lowering the drain swing</b> (exponential payoff) and <b>cascode voltage division</b>.</li>
-<li>The interface itself can also be engineered: <b>nitridation</b> replaces Si–H with Si–N, <b>deuterium anneal</b> replaces H with D — both directly raise φ<sub>it</sub>.</li>
+<li>Every countermeasure does the same thing: <b>push down E<sub>m</sub> = (V<sub>D</sub>−V<sub>dsat</sub>)/l</b> —
+shrink the numerator or grow the denominator.</li>
+<li>The most effective process lever is <b>LDD (n⁻ extension)</b>: it lengthens l; in this model, roughly a 700× improvement for just a few percent of I<sub>dsat</sub>.</li>
+<li><b>Pocket / halo implants worsen HCI</b> (shorten l, raise E<sub>m</sub>), yet are necessary for short-channel control — the textbook dilemma.</li>
+<li>The most effective circuit levers are <b>lowering the drain swing</b> (exponential payoff) and <b>cascode voltage division</b>.</li>
+<li>The interface itself can be engineered: <b>nitridation</b> swaps Si–N for Si–H, <b>deuterium anneal</b> swaps D for H — both raise φ<sub>it</sub> directly.</li>
 </ul></div>
 
 <h2>The big picture first: which term does each fix move?</h2>
@@ -74,9 +74,9 @@ E<sub>m</sub> <span style="color:var(--ink2)">≈</span>
 <span style="display:block;padding:0 10px;color:var(--e)">l</span></span>
 &nbsp;&nbsp;<span style="color:var(--ink2)">,</span>&nbsp;&nbsp;
 damage rate ∝ (I<sub>D</sub>/W) · e<sup>−φ<sub>it</sub> / (qλE<sub>m</sub>)</sup>
-<span class="say">There are only four places to intervene: <b style="color:var(--h)">shrink the numerator</b> (lower V<sub>D</sub>, raise V<sub>dsat</sub>),
-<b style="color:var(--e)">grow the denominator</b> (increase l), <b>raise φ<sub>it</sub></b> (swap in a stronger bond),
-or <b>shorten the exposure time</b> (duty cycle, transition time). Every fix below falls into one of these four categories.</span></div>
+<span class="say">Only four places to intervene: <b style="color:var(--h)">shrink the numerator</b> (lower V<sub>D</sub>, raise V<sub>dsat</sub>),
+<b style="color:var(--e)">grow the denominator</b> (increase l), <b>raise φ<sub>it</sub></b> (a stronger bond),
+or <b>shorten the exposure time</b> (duty cycle, transition time). Every fix below falls into one of these four.</span></div>
 
 <h2>Try it: what LDD and halo each actually do</h2>
 <p>This is the page's core interactive. Toggle the two implants and watch the structure, field, and lifetime change together.</p>
@@ -127,120 +127,119 @@ or <b>shorten the exposure time</b> (duty cycle, transition time). Every fix bel
 <div class="fixcard proc"><div class="lv">製程 · 動分母 l</div>
 <h4>1. LDD / n⁻ 延伸（Lightly Doped Drain）</h4>
 <p>在側壁間隔物底下做一段<b>輕摻雜的 n⁻ 延伸區</b>，把重摻雜的 n⁺ 推遠。
-汲極電壓的一部分改由這段延伸區的空乏區承擔，<b>高場區被拉長、峰值電場被攤平</b>。
+汲極電壓改由延伸區的空乏區分擔，<b>高場區被拉長、峰值電場被攤平</b>。
 數學上就是 l → l + W<sub>dep,LDD</sub>。</p>
-<div class="tradeoff"><b>代價：</b>n⁻ 區電阻率高 → 串聯電阻 R<sub>ext</sub> 上升 → I<sub>dsat</sub> 與 R<sub>on</sub> 都變差。
-摻雜越輕、延伸越長，HCI 越好但電阻越大。<b>這就是 LDD 劑量調校的全部內容。</b>
-另外側壁間隔物寬度直接決定 L<sub>ext</sub>，所以 spacer 製程的變異會直接反映到 HCI 上。</div></div>
+<div class="tradeoff"><b>代價：</b>n⁻ 區電阻率高 → R<sub>ext</sub> 上升 → I<sub>dsat</sub>、R<sub>on</sub> 變差。
+摻雜越輕、延伸越長，HCI 越好但電阻越大——<b>這就是 LDD 劑量調校的全部內容</b>。
+側壁間隔物寬度直接決定 L<sub>ext</sub>，spacer 製程的變異會直接反映到 HCI 上。</div></div>
 
 <div class="fixcard proc"><div class="lv">製程 · 動分母 l（反向）</div>
 <h4>2. pocket / halo implant —— 治短通道，但惡化 HCI</h4>
-<p>在源汲接面周圍打入<b>局部的 p 型摻雜</b>（傾角佈植），用來抑制 punchthrough、減少 V<sub>t</sub> roll-off 與 DIBL。
-但高摻雜讓空乏區縮短，<b>電力線更快被終結 → 有效 l 變小 → E<sub>m</sub> 上升 → HCI 惡化</b>。</p>
-<div class="tradeoff"><b>取捨：</b>短通道效應與 HCI 直接對打，沒有兩全解。實務上的折衷：
-<b>降低 halo 劑量</b>（犧牲一點 SCE）、<b>只在源極側做 halo</b>（非對稱 halo，汲極側維持低摻雜）、
-或<b>調整傾角讓 halo 遠離汲極端的高場點</b>。<br>
-用上面的互動可以直接看到這個兩難：打開 halo，V<sub>t</sub> 上升（SCE 改善的代價）但損傷率跳好幾十倍。</div></div>
+<p>在源汲接面周圍打入<b>局部的 p 型摻雜</b>（傾角佈植），抑制 punchthrough、減少 V<sub>t</sub> roll-off 與 DIBL。
+但高摻雜讓空乏區縮短，<b>電力線更快終結 → 有效 l 變小 → E<sub>m</sub> 上升 → HCI 惡化</b>。</p>
+<div class="tradeoff"><b>取捨：</b>短通道效應與 HCI 直接對打，沒有兩全解。常見折衷：
+<b>降低 halo 劑量</b>（犧牲一點 SCE）、<b>只在源極側做 halo</b>（非對稱 halo）、
+或<b>調整傾角讓 halo 遠離汲極端高場點</b>。<br>
+用上面的互動可直接看到這個兩難：打開 halo，V<sub>t</sub> 上升（SCE 改善的代價）但損傷率跳好幾十倍。</div></div>
 
 <div class="fixcard proc"><div class="lv">製程 · 動 φ<sub>it</sub></div>
 <h4>3. 界面工程：氮化與氘退火</h4>
-<p>階段 1 講過，HCI 的永久損傷來自<b>打斷 Si–H 鍵</b>。既然如此，把鍵換強一點就好：</p>
+<p>HCI 的永久損傷來自<b>打斷 Si–H 鍵</b>（階段 1）。把鍵換強一點即可：</p>
 <ul style="margin:0 0 8px;padding-left:20px;font-size:16px">
-<li><b>氮化（nitridation）</b>：在界面引入氮，形成鍵能更高的 <b>Si–N</b> 取代部分 Si–H。
-同時氮化層也能阻擋硼穿透、提高介電常數。</li>
+<li><b>氮化（nitridation）</b>：在界面引入氮，形成鍵能更高的 <b>Si–N</b> 取代部分 Si–H，
+同時阻擋硼穿透、提高介電常數。</li>
 <li><b>氘退火（deuterium anneal）</b>：用氘（D）取代氫（H）封懸鍵。D 質量是 H 的兩倍，
-振動模式與矽晶格的耦合不同，<b>多聲子激發的解離機率大幅降低</b>。文獻報告可有一個數量級以上的改善。</li>
-<li><b>降低製程誘發損傷</b>：電漿製程的天線效應（antenna）會在閘極累積電荷、先行破壞界面。
-遵守 antenna rule、加保護二極體，是「不要在出廠前就先傷一次」。</li>
+振動耦合不同，<b>多聲子激發的解離機率大幅降低</b>，文獻報告可有一個數量級以上的改善。</li>
+<li><b>降低製程誘發損傷</b>：電漿製程的天線效應會在閘極累積電荷、先行破壞界面；
+遵守 antenna rule、加保護二極體，避免出廠前就先傷一次。</li>
 </ul>
-<div class="tradeoff"><b>代價：</b>氮化過量會降低遷移率、增加 NBTI（氮與硼、與 PMOS 的交互作用）。
-氘退火需要製程整合與氣體成本，且效果依製程整合方式差異很大。</div></div>
+<div class="tradeoff"><b>代價：</b>氮化過量降低遷移率、增加 NBTI（與 PMOS 的交互作用）。
+氘退火需要製程整合與氣體成本，效果依整合方式差異很大。</div></div>
 
 <div class="fixcard proc"><div class="lv">製程 · 動分子</div>
 <h4>4. 接面工程：漸變接面與 DDD</h4>
-<p>比 LDD 更早的做法是 <b>DDD（Double-Diffused Drain）</b>：用兩次不同深度與濃度的佈植做出漸變接面，
-讓摻雜濃度從通道到 n⁺ 平滑上升，避免陡峭的接面造成場的尖峰。
-現代製程多半以 LDD + spacer 取代，但概念是一樣的：<b>不要讓摻雜濃度突然跳變</b>。</p>
-<div class="tradeoff"><b>代價：</b>橫向擴散大 → 有效通道長度縮短 → 短通道效應變嚴重、面積效率變差。</div></div>
+<p>比 LDD 更早的做法是 <b>DDD（Double-Diffused Drain）</b>：兩次不同深度與濃度的佈植做出漸變接面，
+讓摻雜濃度從通道到 n⁺ 平滑上升，避免陡峭接面造成場尖峰。
+現代製程多以 LDD + spacer 取代，概念相同：<b>不讓摻雜濃度突然跳變</b>。</p>
+<div class="tradeoff"><b>代價：</b>橫向擴散大 → 有效通道長度縮短 → 短通道效應與面積效率變差。</div></div>
 
 <div class="fixcard proc"><div class="lv">製程 · 注意副作用</div>
 <h4>5. 小心：有些「效能優化」會反過來惡化 HCI</h4>
-<p><b>應變矽（strained Si）</b>提高遷移率 µ。但 E<sub>sat</sub> = 2v<sub>sat</sub>/µ，µ 上升代表 E<sub>sat</sub> 下降、
+<p><b>應變矽（strained Si）</b>提高遷移率 µ。但 E<sub>sat</sub> = 2v<sub>sat</sub>/µ，µ 上升則 E<sub>sat</sub>、
 V<sub>dsat</sub> 下降 → <b>V<sub>D</sub> − V<sub>dsat</sub> 變大 → E<sub>m</sub> 上升</b>。
-同樣地，<b>減薄 t<sub>ox</sub></b> 提高驅動能力，但 l = √(3t<sub>ox</sub>x<sub>j</sub>) 跟著變小，HCI 惡化。</p>
-<div class="tradeoff"><b>心法：</b>任何讓元件「更快」的手段，幾乎都會讓 HCI 更差。
-<b>效能與 HCI 幾乎總是對立的</b> —— 這不是巧合，兩者都由同一個電場決定。</div></div>
+同樣，<b>減薄 t<sub>ox</sub></b> 提高驅動力，但 l = √(3t<sub>ox</sub>x<sub>j</sub>) 跟著變小，HCI 惡化。</p>
+<div class="tradeoff"><b>心法：</b>任何讓元件「更快」的手段幾乎都讓 HCI 更差——
+<b>效能與 HCI 幾乎總是對立</b>，因為兩者由同一個電場決定。</div></div>
 
 <h2>元件層級</h2>
 
 <div class="fixcard dev"><div class="lv">元件 · 動分子與分母</div>
 <h4>6. 加長通道 L（最直接，但不是最有效）</h4>
-<p>加長 L 會抬高 V<sub>dsat</sub>（因為 E<sub>sat</sub>L 變大），把分子壓小。
-但要記得階段 3 的重點：<b>l 的式子裡沒有 L</b>，所以加長 L 的效果<b>比一般人以為的弱</b>。</p>
-<div class="tradeoff"><b>代價：</b>面積、電容、速度全部變差，而且 I<sub>D</sub> ∝ 1/L 直接掉。
-實務做法是<b>只對 reliability simulator 標出來的那幾顆熱點元件</b>放大 L，不要全域加長。</div></div>
+<p>加長 L 抬高 V<sub>dsat</sub>（E<sub>sat</sub>L 變大），壓小分子。
+但<b>l 的式子裡沒有 L</b>（階段 3 的重點），所以效果<b>比一般人以為的弱</b>。</p>
+<div class="tradeoff"><b>代價：</b>面積、電容、速度變差，I<sub>D</sub> ∝ 1/L 直接掉。
+實務上<b>只對 reliability simulator 標出的熱點元件</b>放大 L，不全域加長。</div></div>
 
 <div class="fixcard dev"><div class="lv">元件 · 換一種元件</div>
 <h4>7. 高壓節點改用厚氧元件</h4>
-<p>大部分製程都提供 <b>I/O device（厚氧、長通道、高 V<sub>t</sub>）</b>。
+<p>大部分製程提供 <b>I/O device（厚氧、長通道、高 V<sub>t</sub>）</b>。
 厚 t<sub>ox</sub> 讓 l 變大、長 L 讓 V<sub>dsat</sub> 變大，兩邊都往好的方向走。
-凡是要承受接近或超過核心電壓的節點，直接換元件比在核心元件上想辦法有效得多。</p>
+要承受接近或超過核心電壓的節點，換元件比在核心元件上想辦法有效得多。</p>
 <div class="tradeoff"><b>代價：</b>速度慢、面積大、V<sub>t</sub> 高（低壓下驅動力不足）。</div></div>
 
 <div class="fixcard dev"><div class="lv">元件 · 高壓專用結構</div>
 <h4>8. 汲極延伸元件、RESURF、場板</h4>
-<p>高壓應用（LDMOS、DEMOS）用更徹底的手段把電場攤開：
-<b>汲極延伸區（drift region）</b>把高場區拉到很長、
+<p>高壓應用（LDMOS、DEMOS）用更徹底的手段攤開電場：
+<b>汲極延伸區（drift region）</b>把高場區拉長、
 <b>RESURF</b>（降低表面電場）用縱向空乏抵銷橫向電場、
-<b>場板（field plate）</b>用金屬或多晶矽電極在表面上方重新塑形電場分布。</p>
+<b>場板（field plate）</b>用金屬或多晶矽電極在表面上方重塑電場分布。</p>
 <div class="tradeoff"><b>代價：</b>面積大幅增加、R<sub>on</sub>·A 變差。
-高壓元件的設計核心就是 <b>R<sub>on</sub> 與崩潰電壓 / HCI 的三角取捨</b>。</div></div>
+高壓元件設計核心就是 <b>R<sub>on</sub> 與崩潰電壓 / HCI 的三角取捨</b>。</div></div>
 
 <div class="fixcard dev"><div class="lv">元件 · 佈局</div>
 <h4>9. 非對稱設計與版圖手法</h4>
-<p><b>非對稱 LDD</b>：只在汲極側做輕摻雜延伸，源極側維持 n⁺ —— 拿到 HCI 的好處，
-又不用付源極串聯電阻（R<sub>s</sub> 直接吃 g<sub>m</sub>）的代價。適用於電流方向固定的元件。<br>
+<p><b>非對稱 LDD</b>：只在汲極側做輕摻雜延伸、源極側維持 n⁺ —— 拿到 HCI 好處，
+不付源極串聯電阻（R<sub>s</sub> 直接吃 g<sub>m</sub>）的代價，適用於電流方向固定的元件。<br>
 <b>多指佈局</b>：把大 W 拆成多指，降低單指電流密度與自熱。</p>
-<div class="tradeoff"><b>限制：</b>非對稱元件<b>不能雙向使用</b>，也不能用在源汲會對調的類比開關上。
-而且 PDK 未必提供，可能要走客製元件流程。</div></div>
+<div class="tradeoff"><b>限制：</b>非對稱元件<b>不能雙向使用</b>，不能用在源汲會對調的類比開關上，
+且 PDK 未必提供，可能要走客製元件流程。</div></div>
 
 <h2>電路與系統層級</h2>
 
 <div class="fixcard ckt"><div class="lv">電路 · 動分子（效益最大）</div>
 <h4>10. 降低汲極擺幅 —— 指數級的效益</h4>
 <p>損傷率對 E<sub>m</sub> 是指數敏感，而 E<sub>m</sub> 直接正比於 V<sub>D</sub> − V<sub>dsat</sub>。
-<b>降 10% 的 V<sub>D</sub>，損傷率往往掉一個數量級。</b>這是所有手段裡投報率最高的，前提是規格允許。</p>
-<div class="tradeoff"><b>代價：</b>擺幅小 → 訊噪比、動態範圍、驅動能力都變差。
+<b>降 10% 的 V<sub>D</sub>，損傷率往往掉一個數量級。</b>規格允許的話，這是投報率最高的手段。</p>
+<div class="tradeoff"><b>代價：</b>擺幅小 → 訊噪比、動態範圍、驅動能力都變差，
 通常是系統架構層級的決定，不是後期能改的。</div></div>
 
 <div class="fixcard ckt"><div class="lv">電路 · 分壓</div>
 <h4>11. Cascode 疊接</h4>
-<p>把一顆要承受全電壓的元件，換成兩顆疊接。每顆只承受一半左右的 V<sub>DS</sub>。
-因為損傷率是指數函數，<b>電壓減半的效果遠大於「元件數加倍」的懲罰</b>。
-這是類比與 I/O 電路裡最常用的 HCI（與 TDDB）對策。</p>
-<div class="tradeoff"><b>代價：</b>voltage headroom 少一個 V<sub>dsat</sub>、面積增加、需要額外的偏壓電路，
+<p>把一顆要承受全電壓的元件換成兩顆疊接，每顆只承受一半左右的 V<sub>DS</sub>。
+損傷率是指數函數，<b>電壓減半的效果遠大於「元件數加倍」的懲罰</b>，
+是類比與 I/O 電路裡最常用的 HCI（與 TDDB）對策。</p>
+<div class="tradeoff"><b>代價：</b>voltage headroom 少一個 V<sub>dsat</sub>、面積增加、需要額外偏壓電路，
 且上下管的偏壓分配要在所有製程角落與暫態下都成立（上電瞬間最容易出事）。</div></div>
 
 <div class="fixcard ckt"><div class="lv">電路 · 動暴露時間</div>
 <h4>12. 控制轉態時間與避免中間偏壓</h4>
-<p>階段 5 的工具算過：<b>90% 的損傷集中在週期的 1% 以內</b>，而那個窗口的寬度由 t<sub>r</sub>/t<sub>f</sub> 決定。
-所以：</p>
+<p>階段 5 算過：<b>90% 的損傷集中在週期的 1% 以內</b>，窗口寬度由 t<sub>r</sub>/t<sub>f</sub> 決定。所以：</p>
 <ul style="margin:0 0 8px;padding-left:20px;font-size:16px">
 <li><b>邊緣越慢，每次轉態的損傷越多</b>（窗口變寬）。避免不必要的慢 slew。</li>
-<li><b>避免節點長時間停在中間電位</b>：浮接節點、緩慢的上電時序、類比訊號緩慢掃過中間值 ——
-這些都會讓元件長時間停在「高 V<sub>D</sub> + 有電流」的最糟組合。</li>
-<li><b>Power gating</b>：不用的區塊直接斷電，等效 duty 直接歸零。</li>
+<li><b>避免節點長時間停在中間電位</b>：浮接節點、緩慢上電時序、類比訊號緩慢掃過中間值，
+都讓元件長時間停在「高 V<sub>D</sub> + 有電流」的最糟組合。</li>
+<li><b>Power gating</b>：不用的區塊直接斷電，等效 duty 歸零。</li>
 </ul>
-<div class="tradeoff"><b>代價：</b>快邊緣意味著更大的瞬時電流、更差的 EMI 與 supply bounce。
-這是 HCI 與電源完整性之間的取捨。</div></div>
+<div class="tradeoff"><b>代價：</b>快邊緣意味著更大的瞬時電流、更差的 EMI 與 supply bounce——
+HCI 與電源完整性的取捨。</div></div>
 
 <div class="fixcard ckt"><div class="lv">方法論</div>
 <h4>13. Reliability-aware 設計流程</h4>
-<p>與其猜哪顆元件危險，不如讓工具告訴你。用 foundry PDK 提供的老化模型
+<p>與其猜哪顆元件危險，不如讓工具告訴你：用 foundry PDK 的老化模型
 （RelXpert / MOSRA / TMI 之類）跑 aging simulation，
 沿真實波形積分出每顆元件十年後的退化量，<b>只針對熱點元件補強</b>。</p>
-<div class="tradeoff"><b>前提：</b>模型要對。foundry 提供的參數有適用範圍，
-超出範圍（例如遠低於應力電壓、或極端溫度）的外推，誤差可以是數量級的。
+<div class="tradeoff"><b>前提：</b>模型要對。foundry 參數有適用範圍，
+超出範圍（遠低於應力電壓、極端溫度）外推，誤差可達數量級。
 <b>模擬給的是排序，不是保證。</b></div></div>
 
 <h2>對策速查表</h2>
@@ -273,13 +272,13 @@ V<sub>dsat</sub> 下降 → <b>V<sub>D</sub> − V<sub>dsat</sub> 變大 → E<s
 </table>
 
 <div class="key"><div class="t">選擇的順序</div>
-<p style="margin:0">如果只能做一件事，順序是：
+<p style="margin:0">只能做一件事時，順序是：
 <b>① 降電壓</b>（指數效益，但通常規格綁死）→
 <b>② 換厚氧元件或 cascode</b>（架構層級，早期決定成本最低）→
 <b>③ LDD 劑量調校</b>（製程層級，影響全廠所有產品）→
 <b>④ 針對熱點元件加長 L</b>（後期補救，代價可控）。
 <br><br><b>越早做，代價越小。</b>等到 qual 才發現 HCI 過不了，能動的只剩最後一項。</p></div>
-<div class="quiz"><h3>檢查你懂了嗎</h3><details><summary>為什麼 LDD 對 HCI 這麼有效，卻要付串聯電阻的代價？兩者是同一件事嗎？</summary><div class="a"><b>是同一件事的兩面。</b>LDD 有效是因為 n⁻ 區摻雜低 → 容易被空乏 → 能承擔一部分電壓 → 高場區被拉長。但摻雜低同時代表<b>載子少、電阻率高</b> —— 這正是串聯電阻的來源。<br><br>所以 N<sub>LDD</sub> 這一個參數同時控制了兩件事，你不可能只要好處。用上面的三檔劑量切切看：往「淡」走，HCI 變好但 I<sub>dsat</sub> 掉；往「濃」走，反之。<b>LDD 劑量的最佳點就是這條取捨曲線上的一個工程決定。</b></div></details><details><summary>halo 明明惡化 HCI，為什麼還是每個先進製程都在用？</summary><div class="a">因為它解決的是<b>更致命的問題</b>。沒有 halo，短通道元件會有嚴重的 punchthrough、V<sub>t</sub> roll-off 與 DIBL —— 元件根本關不掉、關態漏電失控、V<sub>t</sub> 隨 L 變異劇烈。<br><br>相較之下 HCI 是「十年後慢慢退化」，SCE 是「現在就不能用」。<b>可靠度永遠要跟功能競爭，而功能通常贏。</b>可靠度工程師的工作不是消滅 halo，是在 SCE 可接受的前提下把劑量壓到最低、或改用非對稱 halo。</div></details><details><summary>為什麼「加快轉態」可以減少 HCI？直覺上不是電壓變化快比較傷嗎？</summary><div class="a">因為損傷是<b>對時間積分</b>的。傷害發生在「V<sub>D</sub> 還很高、通道卻已經開始導通」的那個窗口裡，而窗口的寬度正比於轉態時間 t<sub>r</sub>。<b>邊緣越慢，元件待在那個窗口裡越久，累積的損傷越多。</b><br><br>電壓變化率本身（dV/dt）不會直接造成傷害 —— HCI 是準靜態的，只看瞬時的 (V<sub>G</sub>, V<sub>D</sub>) 組合。<br><br>不過要注意：快邊緣會帶來更大的瞬時電流與 EMI，這是另一個層面的代價。</div></details><details><summary>同樣是降低電場，為什麼「降 V<sub>D</sub>」比「加長 L」有效這麼多？</summary><div class="a">因為兩者作用在式子的不同位置。降 V<sub>D</sub> 是<b>直接</b>減少分子 V<sub>D</sub>−V<sub>dsat</sub>；加長 L 只是透過 V<sub>dsat</sub> = V<sub>gt</sub>E<sub>sat</sub>L/(V<sub>gt</sub>+E<sub>sat</sub>L) <b>間接</b>抬高 V<sub>dsat</sub>，而且這個抬升會飽和（L 很長時 V<sub>dsat</sub> → V<sub>gt</sub>，再長也沒用）。<br><br>更關鍵的是：<b>l 的式子裡沒有 L</b>（階段 3 的重點）。加長 L 完全沒有動到分母。</div></details><details><summary>氘退火為什麼有效？氘和氫化學性質不是幾乎一樣嗎？</summary><div class="a">化學上幾乎一樣，但<b>質量差兩倍</b>，而 Si–H 的解離走的是<b>多聲子激發</b>路徑 —— 熱載子一次次撞擊，把能量一階一階泵進鍵的振動模式，直到累積超過解離能。<br><br>Si–D 的彎曲振動模式頻率與矽晶格的聲子模式接近，<b>激發的能量很快就漏回晶格</b>，不容易一路往上爬。所以同樣的撞擊次數下，D 被打斷的機率低得多。<b>這是一個「動力學」而非「熱力學」的效應</b> —— 鍵能幾乎一樣，但爬梯子的難度差很多。</div></details><details><summary>身為 foundry，客戶抱怨 HCI 過不了，你的處理順序應該是什麼？</summary><div class="a"><b>先確認是不是真的問題，再談對策。</b>順序建議：<br>① <b>確認判定參數對不對</b>：元件工作在飽和區還是線性區？如果是飽和區用法卻在卡 I<sub>DLIN</sub>，那是 criterion 選錯，不是元件問題（階段 5）。<br>② <b>確認應力條件與使用條件的落差</b>：mission profile 是什麼？外推假設站不站得住？<br>③ <b>檢查 halo 劑量</b>：這是 foundry 端最可能有調整空間、又不用改光罩的旋鈕。<br>④ <b>建議客戶換元件或改架構</b>：厚氧元件、cascode —— 這通常比改製程快也便宜。<br>⑤ 最後才是改 LDD / spacer 製程 —— 影響全廠所有產品，代價最高。</div></details></div>
+<div class="quiz"><h3>檢查你懂了嗎</h3><details><summary>為什麼 LDD 對 HCI 這麼有效，卻要付串聯電阻的代價？兩者是同一件事嗎？</summary><div class="a"><b>是同一件事的兩面。</b>n⁻ 區摻雜低 → 容易被空乏 → 能分擔電壓 → 高場區被拉長；但摻雜低同時代表<b>載子少、電阻率高</b>，正是串聯電阻的來源。<br><br>N<sub>LDD</sub> 一個參數同時控制兩件事，不可能只要好處。往「淡」走 HCI 變好但 I<sub>dsat</sub> 掉，往「濃」走反之。<b>LDD 劑量的最佳點就是這條取捨曲線上的工程決定。</b></div></details><details><summary>halo 明明惡化 HCI，為什麼還是每個先進製程都在用？</summary><div class="a">因為它解決<b>更致命的問題</b>。沒有 halo，短通道元件會有嚴重的 punchthrough、V<sub>t</sub> roll-off 與 DIBL——元件關不掉、關態漏電失控。<br><br>HCI 是「十年後慢慢退化」，SCE 是「現在就不能用」。<b>可靠度永遠要跟功能競爭，而功能通常贏。</b>工程師的工作不是消滅 halo，是在 SCE 可接受下把劑量壓到最低、或改用非對稱 halo。</div></details><details><summary>為什麼「加快轉態」可以減少 HCI？直覺上不是電壓變化快比較傷嗎？</summary><div class="a">因為損傷是<b>對時間積分</b>的。傷害發生在「V<sub>D</sub> 還很高、通道已開始導通」的窗口裡，窗口寬度正比於轉態時間 t<sub>r</sub>。<b>邊緣越慢，待在窗口裡越久，累積損傷越多。</b><br><br>電壓變化率本身（dV/dt）不直接造成傷害——HCI 是準靜態的，只看瞬時 (V<sub>G</sub>, V<sub>D</sub>) 組合。但快邊緣會帶來更大瞬時電流與 EMI，是另一層面的代價。</div></details><details><summary>同樣是降低電場，為什麼「降 V<sub>D</sub>」比「加長 L」有效這麼多？</summary><div class="a">兩者作用在式子不同位置。降 V<sub>D</sub> <b>直接</b>減少分子 V<sub>D</sub>−V<sub>dsat</sub>；加長 L 只透過 V<sub>dsat</sub> = V<sub>gt</sub>E<sub>sat</sub>L/(V<sub>gt</sub>+E<sub>sat</sub>L) <b>間接</b>抬高 V<sub>dsat</sub>，且會飽和（L 很長時 V<sub>dsat</sub> → V<sub>gt</sub>，再長也沒用）。<br><br>更關鍵：<b>l 的式子裡沒有 L</b>（階段 3）。加長 L 完全沒動到分母。</div></details><details><summary>氘退火為什麼有效？氘和氫化學性質不是幾乎一樣嗎？</summary><div class="a">化學上幾乎一樣，但<b>質量差兩倍</b>，而 Si–H 解離走<b>多聲子激發</b>路徑——熱載子反覆撞擊，把能量一階一階泵進振動模式，直到超過解離能。<br><br>Si–D 的彎曲振動頻率接近矽晶格聲子模式，<b>激發能量很快漏回晶格</b>，不容易一路往上爬，同樣撞擊次數下被打斷的機率低得多。<b>這是「動力學」而非「熱力學」效應</b>——鍵能幾乎一樣，但爬梯子的難度差很多。</div></details><details><summary>身為 foundry，客戶抱怨 HCI 過不了，你的處理順序應該是什麼？</summary><div class="a"><b>先確認是不是真的問題，再談對策：</b><br>① <b>確認判定參數對不對</b>：飽和區用法卻卡 I<sub>DLIN</sub>，是 criterion 選錯，不是元件問題（階段 5）。<br>② <b>確認應力與使用條件的落差</b>：mission profile 是什麼？外推假設站得住嗎？<br>③ <b>檢查 halo 劑量</b>：foundry 端最可能調整、又不用改光罩的旋鈕。<br>④ <b>建議客戶換元件或改架構</b>：厚氧元件、cascode 通常比改製程快也便宜。<br>⑤ 最後才改 LDD / spacer 製程——影響全廠所有產品，代價最高。</div></details></div>
 <div class="pager"><a class="prev" href="hci-5-spec.html"><div class="d">← 上一課 · 階段 5</div><div class="t">HCI 規格</div></a><a class="next" href="hci-7-playground.html"><div class="d">下一課 · 階段 7 →</div><div class="t">可調模型</div></a></div>
 <div class="foot"><b>模型範圍</b>：橫向電場採 Ko / Hu 的 pseudo-2D 解，游離係數採 Chynoweth 形式，λ(T) 採 Crowell–Sze 的聲子散射修正。目的是把因果鏈可視化，<b>不是校準過的元件模型，也不能取代 TCAD</b>；GIDL、基板偏壓、self-heating、2D 摻雜分布、以及先進節點的冷載子（MVE）機制均未納入。<br><b>隱私</b>：純靜態頁面，全部運算在你的瀏覽器本機執行 —— 無後端、無 cookie、無追蹤，你輸入的參數不會離開這台裝置。教育用途，使用者自負驗證責任。</div>
 </div>
@@ -290,121 +289,120 @@ V<sub>dsat</sub> 下降 → <b>V<sub>D</sub> − V<sub>dsat</sub> 變大 → E<s
 
 <div class="fixcard proc"><div class="lv">Process · moves the denominator l</div>
 <h4>1. LDD / n⁻ extension (Lightly Doped Drain)</h4>
-<p>A <b>lightly-doped n⁻ extension</b> is placed under the sidewall spacer, pushing the heavily-doped n⁺ farther away.
-Part of the drain voltage is now carried by this extension's depletion region, so <b>the high-field region gets stretched out and the peak field gets flattened</b>.
-Mathematically it's l → l + W<sub>dep,LDD</sub>.</p>
-<div class="tradeoff"><b>Cost:</b> the n⁻ region's higher resistivity raises the series resistance R<sub>ext</sub>, hurting both I<sub>dsat</sub> and R<sub>on</sub>.
-Lighter doping and a longer extension help HCI more but cost more resistance. <b>That trade-off is the entirety of LDD dose tuning.</b>
-Also, the sidewall spacer width directly sets L<sub>ext</sub>, so variation in the spacer process shows up directly in HCI.</div></div>
+<p>A <b>lightly-doped n⁻ extension</b> under the sidewall spacer pushes the heavily-doped n⁺ farther away.
+Part of the drain voltage is now carried by the extension's depletion region, so <b>the high-field region stretches out and the peak field flattens</b>.
+Mathematically: l → l + W<sub>dep,LDD</sub>.</p>
+<div class="tradeoff"><b>Cost:</b> the n⁻ region's higher resistivity raises R<sub>ext</sub>, hurting I<sub>dsat</sub> and R<sub>on</sub>.
+Lighter doping, longer extension: better HCI, more resistance. <b>That trade-off is the entirety of LDD dose tuning.</b>
+The spacer width directly sets L<sub>ext</sub>, so spacer-process variation shows up directly in HCI.</div></div>
 
 <div class="fixcard proc"><div class="lv">Process · moves the denominator l (in reverse)</div>
 <h4>2. Pocket / halo implants — fixes short-channel effects, but worsens HCI</h4>
-<p>A <b>localized p-type implant</b> (angled implantation) around the source/drain junctions suppresses punchthrough and reduces V<sub>t</sub> roll-off and DIBL.
-But the heavier doping shortens the depletion region, so <b>field lines terminate faster → effective l shrinks → E<sub>m</sub> rises → HCI worsens</b>.</p>
-<div class="tradeoff"><b>The trade-off:</b> short-channel effects and HCI pull directly against each other, with no clean solution. Practical compromises:
-<b>lower the halo dose</b> (sacrificing a bit of SCE control), <b>halo only on the source side</b> (asymmetric halo, keeping the drain side lightly doped),
-or <b>angle the implant so the halo stays away from the drain's high-field point</b>.<br>
-Try the interactive above to see this dilemma directly: turn halo on, and V<sub>t</sub> rises (the price of better SCE) while the damage rate jumps by tens of times.</div></div>
+<p>A <b>localized p-type implant</b> (angled) around the source/drain junctions suppresses punchthrough and reduces V<sub>t</sub> roll-off and DIBL.
+But heavier doping shortens the depletion region: <b>field lines terminate faster → effective l shrinks → E<sub>m</sub> rises → HCI worsens</b>.</p>
+<div class="tradeoff"><b>The trade-off:</b> short-channel effects and HCI pull directly against each other, no clean solution. Practical compromises:
+<b>lower the halo dose</b> (sacrificing some SCE control), <b>halo only on the source side</b> (asymmetric halo),
+or <b>angle the implant away from the drain's high-field point</b>.<br>
+Try the interactive above: turn halo on, V<sub>t</sub> rises (the price of better SCE) while the damage rate jumps tens of times.</div></div>
 
 <div class="fixcard proc"><div class="lv">Process · moves φ<sub>it</sub></div>
 <h4>3. Interface engineering: nitridation and deuterium anneal</h4>
-<p>Stage 1 covered how HCI's permanent damage comes from <b>breaking Si–H bonds</b>. So one fix is simply a stronger bond:</p>
+<p>HCI's permanent damage comes from <b>breaking Si–H bonds</b> (Stage 1). The fix: a stronger bond.</p>
 <ul style="margin:0 0 8px;padding-left:20px;font-size:16px">
-<li><b>Nitridation</b>: introduces nitrogen at the interface, forming higher-bond-energy <b>Si–N</b> in place of some Si–H.
-Nitridation also blocks boron penetration and raises the dielectric constant.</li>
-<li><b>Deuterium anneal</b>: uses deuterium (D) instead of hydrogen (H) to cap dangling bonds. D is twice the mass of H,
-so its vibrational coupling to the silicon lattice is different, and <b>the probability of multi-phonon dissociation drops sharply</b>. The literature reports improvements of an order of magnitude or more.</li>
-<li><b>Reducing process-induced damage</b>: the antenna effect in plasma processing can accumulate charge on the gate and damage the interface before the device ever ships.
-Following antenna rules and adding protection diodes means "don't damage it once before it even leaves the fab."</li>
+<li><b>Nitridation</b>: introduces nitrogen at the interface, forming higher-energy <b>Si–N</b> in place of some Si–H,
+also blocking boron penetration and raising the dielectric constant.</li>
+<li><b>Deuterium anneal</b>: deuterium (D) instead of hydrogen (H) caps dangling bonds. D is twice the mass of H,
+so its vibrational coupling differs and <b>multi-phonon dissociation probability drops sharply</b> — an order of magnitude or more in the literature.</li>
+<li><b>Reducing process-induced damage</b>: the antenna effect in plasma processing can charge the gate and damage the interface before shipping.
+Antenna rules and protection diodes avoid damaging it before it leaves the fab.</li>
 </ul>
-<div class="tradeoff"><b>Cost:</b> over-nitridation lowers mobility and worsens NBTI (nitrogen interacts with boron and with PMOS).
-Deuterium anneal needs process integration and gas costs, and its effectiveness varies a lot depending on how it's integrated.</div></div>
+<div class="tradeoff"><b>Cost:</b> over-nitridation lowers mobility and worsens NBTI (interaction with boron/PMOS).
+Deuterium anneal needs process integration and gas cost, and effectiveness varies by integration.</div></div>
 
 <div class="fixcard proc"><div class="lv">Process · moves the numerator</div>
 <h4>4. Junction engineering: graded junctions and DDD</h4>
-<p>Predating LDD is <b>DDD (Double-Diffused Drain)</b>: two implants at different depths and concentrations create a graded junction,
-letting doping concentration rise smoothly from channel to n⁺ instead of a sharp junction that spikes the field.
-Modern processes mostly use LDD + spacer instead, but the concept is the same: <b>don't let doping concentration jump abruptly</b>.</p>
-<div class="tradeoff"><b>Cost:</b> more lateral diffusion shortens the effective channel length, worsening short-channel effects and area efficiency.</div></div>
+<p>Predating LDD: <b>DDD (Double-Diffused Drain)</b> — two implants at different depths/concentrations create a graded junction,
+letting doping rise smoothly from channel to n⁺ instead of spiking the field. Modern processes mostly use LDD + spacer instead,
+but the concept is the same: <b>don't let doping jump abruptly</b>.</p>
+<div class="tradeoff"><b>Cost:</b> more lateral diffusion shortens the effective channel, worsening short-channel effects and area efficiency.</div></div>
 
 <div class="fixcard proc"><div class="lv">Process · watch for side effects</div>
 <h4>5. Careful: some "performance optimizations" backfire on HCI</h4>
-<p><b>Strained silicon</b> raises mobility µ. But since E<sub>sat</sub> = 2v<sub>sat</sub>/µ, a higher µ means a lower E<sub>sat</sub>, and a lower
+<p><b>Strained silicon</b> raises mobility µ. But E<sub>sat</sub> = 2v<sub>sat</sub>/µ, so higher µ means lower E<sub>sat</sub> and
 V<sub>dsat</sub> → <b>V<sub>D</sub> − V<sub>dsat</sub> grows → E<sub>m</sub> rises</b>.
-Likewise, <b>thinning t<sub>ox</sub></b> raises drive strength, but l = √(3t<sub>ox</sub>x<sub>j</sub>) shrinks along with it, worsening HCI.</p>
-<div class="tradeoff"><b>The mental model:</b> almost any change that makes a device "faster" tends to make HCI worse.
-<b>Performance and HCI are nearly always in tension</b> — that's not a coincidence, since both are governed by the same field.</div></div>
+Likewise, <b>thinning t<sub>ox</sub></b> raises drive strength, but l = √(3t<sub>ox</sub>x<sub>j</sub>) shrinks with it, worsening HCI.</p>
+<div class="tradeoff"><b>The mental model:</b> almost anything that makes a device "faster" tends to make HCI worse.
+<b>Performance and HCI are nearly always in tension</b> — not a coincidence, since both are governed by the same field.</div></div>
 
 <h2>Device level</h2>
 
 <div class="fixcard dev"><div class="lv">Device · moves both numerator and denominator</div>
 <h4>6. Lengthen the channel L (most direct, but not the most effective)</h4>
-<p>Lengthening L raises V<sub>dsat</sub> (since E<sub>sat</sub>L grows), shrinking the numerator.
-But remember Stage 3's key point: <b>there's no L in the equation for l</b>, so lengthening L helps <b>less than most people assume</b>.</p>
-<div class="tradeoff"><b>Cost:</b> area, capacitance, and speed all get worse, and I<sub>D</sub> ∝ 1/L falls directly.
-In practice, only lengthen L on <b>the specific hotspot devices flagged by a reliability simulator</b> — not globally.</div></div>
+<p>Lengthening L raises V<sub>dsat</sub> (E<sub>sat</sub>L grows), shrinking the numerator.
+But <b>there's no L in the equation for l</b> (Stage 3), so it helps <b>less than most people assume</b>.</p>
+<div class="tradeoff"><b>Cost:</b> area, capacitance, and speed all worsen, and I<sub>D</sub> ∝ 1/L falls directly.
+In practice, only lengthen L on <b>hotspot devices flagged by a reliability simulator</b> — not globally.</div></div>
 
 <div class="fixcard dev"><div class="lv">Device · switch device types</div>
 <h4>7. Use thick-oxide devices at high-voltage nodes</h4>
 <p>Most processes offer an <b>I/O device (thick oxide, long channel, high V<sub>t</sub>)</b>.
-Thick t<sub>ox</sub> grows l, and a long L grows V<sub>dsat</sub> — both move in the right direction.
-For any node that has to withstand near or above core voltage, swapping devices is far more effective than trying to fix a core device.</p>
-<div class="tradeoff"><b>Cost:</b> slower, larger, and higher V<sub>t</sub> (weaker drive at low voltage).</div></div>
+Thick t<sub>ox</sub> grows l, a long L grows V<sub>dsat</sub> — both move the right way.
+For any node near or above core voltage, swapping devices beats trying to fix a core device.</p>
+<div class="tradeoff"><b>Cost:</b> slower, larger, higher V<sub>t</sub> (weaker drive at low voltage).</div></div>
 
 <div class="fixcard dev"><div class="lv">Device · dedicated high-voltage structures</div>
 <h4>8. Drain-extended devices, RESURF, field plates</h4>
-<p>High-voltage applications (LDMOS, DEMOS) go further to spread out the field:
-a <b>drain extension (drift region)</b> stretches the high-field region out over a long distance,
+<p>High-voltage applications (LDMOS, DEMOS) spread the field further:
+a <b>drain extension (drift region)</b> stretches the high-field region out,
 <b>RESURF</b> (reduced surface field) uses vertical depletion to offset the lateral field,
-and <b>field plates</b> use a metal or polysilicon electrode above the surface to reshape the field distribution.</p>
-<div class="tradeoff"><b>Cost:</b> much larger area and worse R<sub>on</sub>·A.
-The core design problem for high-voltage devices is exactly this three-way trade-off between <b>R<sub>on</sub>, breakdown voltage, and HCI</b>.</div></div>
+and <b>field plates</b> use a metal or polysilicon electrode to reshape the field distribution.</p>
+<div class="tradeoff"><b>Cost:</b> much larger area and worse R<sub>on</sub>·A —
+the core trade-off for high-voltage devices is <b>R<sub>on</sub>, breakdown voltage, and HCI</b>, all three at once.</div></div>
 
 <div class="fixcard dev"><div class="lv">Device · layout</div>
 <h4>9. Asymmetric design and layout techniques</h4>
-<p><b>Asymmetric LDD</b>: a light-doped extension only on the drain side, keeping n⁺ on the source side — gets HCI's benefit
-without paying the source-side series-resistance cost (R<sub>s</sub> directly eats into g<sub>m</sub>). Works for devices whose current direction is fixed.<br>
-<b>Multi-finger layout</b>: splitting a large W into multiple fingers lowers per-finger current density and self-heating.</p>
-<div class="tradeoff"><b>Limitation:</b> asymmetric devices <b>can't be used bidirectionally</b>, and can't be used in analog switches where source and drain swap.
-And a PDK may not offer them, requiring a custom device flow.</div></div>
+<p><b>Asymmetric LDD</b>: light-doped extension only on the drain side, n⁺ on the source side — gets HCI's benefit
+without the source-side series-resistance cost (R<sub>s</sub> eats into g<sub>m</sub>). Works when current direction is fixed.<br>
+<b>Multi-finger layout</b>: splitting a large W into fingers lowers per-finger current density and self-heating.</p>
+<div class="tradeoff"><b>Limitation:</b> asymmetric devices <b>can't be used bidirectionally</b> or in analog switches where source/drain swap,
+and a PDK may not offer them, requiring a custom flow.</div></div>
 
 <h2>Circuit and system level</h2>
 
 <div class="fixcard ckt"><div class="lv">Circuit · moves the numerator (biggest payoff)</div>
 <h4>10. Lower the drain swing — an exponential payoff</h4>
-<p>The damage rate is exponentially sensitive to E<sub>m</sub>, and E<sub>m</sub> is directly proportional to V<sub>D</sub> − V<sub>dsat</sub>.
-<b>A 10% cut in V<sub>D</sub> often drops the damage rate by an order of magnitude.</b> This has the best ROI of any option, as long as the spec allows it.</p>
-<div class="tradeoff"><b>Cost:</b> a smaller swing hurts SNR, dynamic range, and drive strength.
-It's usually a system-architecture-level decision, not something you can fix late.</div></div>
+<p>The damage rate is exponentially sensitive to E<sub>m</sub>, directly proportional to V<sub>D</sub> − V<sub>dsat</sub>.
+<b>A 10% cut in V<sub>D</sub> often drops the damage rate by an order of magnitude</b> — the best ROI of any option, if the spec allows it.</p>
+<div class="tradeoff"><b>Cost:</b> a smaller swing hurts SNR, dynamic range, and drive strength —
+usually a system-architecture decision, not a late-stage fix.</div></div>
 
 <div class="fixcard ckt"><div class="lv">Circuit · voltage division</div>
 <h4>11. Cascode stacking</h4>
-<p>Replace one device that has to withstand the full voltage with two stacked devices, each carrying roughly half the V<sub>DS</sub>.
-Because the damage rate is exponential, <b>halving the voltage helps far more than the penalty of doubling the device count</b>.
-This is the most common HCI (and TDDB) countermeasure in analog and I/O circuits.</p>
-<div class="tradeoff"><b>Cost:</b> one V<sub>dsat</sub> less of voltage headroom, more area, extra bias circuitry needed,
-and the bias split between the top and bottom devices has to hold across every process corner and transient (power-up is where it's most likely to go wrong).</div></div>
+<p>Replace one device withstanding the full voltage with two stacked devices, each carrying roughly half V<sub>DS</sub>.
+Since the damage rate is exponential, <b>halving the voltage helps far more than doubling the device count hurts</b> —
+the most common HCI (and TDDB) countermeasure in analog and I/O circuits.</p>
+<div class="tradeoff"><b>Cost:</b> one V<sub>dsat</sub> less headroom, more area, extra bias circuitry,
+and the top/bottom bias split must hold across every process corner and transient (power-up is riskiest).</div></div>
 
 <div class="fixcard ckt"><div class="lv">Circuit · moves the exposure time</div>
 <h4>12. Control transition time and avoid mid-rail bias</h4>
-<p>Stage 5's tool showed it: <b>90% of the damage is packed into 1% of the cycle</b>, and the width of that window is set by t<sub>r</sub>/t<sub>f</sub>.
-So:</p>
+<p>Stage 5's tool showed it: <b>90% of the damage packs into 1% of the cycle</b>, and that window's width is set by t<sub>r</sub>/t<sub>f</sub>. So:</p>
 <ul style="margin:0 0 8px;padding-left:20px;font-size:16px">
-<li><b>The slower the edge, the more damage per transition</b> (the window widens). Avoid unnecessarily slow slew.</li>
-<li><b>Avoid leaving a node sitting at mid-rail for a long time</b>: a floating node, a slow power-up sequence, an analog signal that crawls slowly through mid-swing —
-all of these leave the device sitting in the worst combination, "high V<sub>D</sub> plus current flowing," for a long time.</li>
-<li><b>Power gating</b>: cutting power to unused blocks sends the effective duty cycle straight to zero.</li>
+<li><b>Slower edges mean more damage per transition</b> (the window widens). Avoid unnecessarily slow slew.</li>
+<li><b>Avoid leaving a node at mid-rail</b>: a floating node, a slow power-up sequence, a signal crawling through mid-swing —
+all leave the device in the worst combination, "high V<sub>D</sub> plus current," for longer.</li>
+<li><b>Power gating</b>: cutting power to unused blocks sends the effective duty cycle to zero.</li>
 </ul>
-<div class="tradeoff"><b>Cost:</b> faster edges mean larger instantaneous currents, worse EMI, and more supply bounce.
-This is a trade-off between HCI and power integrity.</div></div>
+<div class="tradeoff"><b>Cost:</b> faster edges mean larger instantaneous currents, worse EMI, more supply bounce —
+a trade-off between HCI and power integrity.</div></div>
 
 <div class="fixcard ckt"><div class="lv">Methodology</div>
 <h4>13. Reliability-aware design flow</h4>
-<p>Instead of guessing which device is at risk, let a tool tell you. Use the foundry PDK's aging models
-(things like RelXpert / MOSRA / TMI) to run an aging simulation,
-integrating each device's ten-year degradation along its real waveform, and <b>reinforce only the hotspot devices</b>.</p>
-<div class="tradeoff"><b>Precondition:</b> the model has to be right. Foundry-supplied parameters have a valid range,
-and extrapolating outside it (e.g. far below the stress voltage, or extreme temperatures) can introduce order-of-magnitude errors.
+<p>Instead of guessing which device is at risk, let a tool tell you: run the foundry PDK's aging models
+(RelXpert / MOSRA / TMI) along the real waveform, integrate each device's ten-year degradation,
+and <b>reinforce only the hotspot devices</b>.</p>
+<div class="tradeoff"><b>Precondition:</b> the model has to be right. Foundry parameters have a valid range;
+extrapolating beyond it (far below stress voltage, extreme temperatures) can introduce order-of-magnitude errors.
 <b>Simulation gives you a ranking, not a guarantee.</b></div></div>
 
 <h2>Quick-reference table of countermeasures</h2>
@@ -438,12 +436,12 @@ and extrapolating outside it (e.g. far below the stress voltage, or extreme temp
 
 <div class="key"><div class="t">Priority order</div>
 <p style="margin:0">If you can only do one thing, the order is:
-<b>① Lower the voltage</b> (exponential payoff, but usually spec-locked) →
-<b>② Switch to a thick-oxide device or add cascode</b> (architecture-level, cheapest when decided early) →
+<b>① Lower the voltage</b> (exponential payoff, usually spec-locked) →
+<b>② Switch to a thick-oxide device or add cascode</b> (architecture-level, cheapest decided early) →
 <b>③ Tune the LDD dose</b> (process-level, affects every product in the fab) →
-<b>④ Lengthen L on the hotspot devices</b> (a late-stage fix, but with controllable cost).
-<br><br><b>The earlier you act, the cheaper it is.</b> Discover an HCI failure at qual, and the only lever left is the last one.</p></div>
-<div class="quiz"><h3>Check your understanding</h3><details><summary>Why is LDD so effective for HCI, yet costs series resistance? Are the two the same thing?</summary><div class="a"><b>Two sides of the same coin.</b> LDD works because the n⁻ region's low doping is easily depleted → it can absorb part of the voltage → the high-field region gets stretched out. But that same low doping also means <b>fewer carriers and higher resistivity</b> — exactly the source of series resistance.<br><br>So the single parameter N<sub>LDD</sub> controls both things at once — you can't have the benefit without the cost. Try the three dose levels above: go "light" and HCI improves but I<sub>dsat</sub> falls; go "heavy" and it's the reverse. <b>The optimal LDD dose is an engineering decision on this one trade-off curve.</b></div></details><details><summary>Halo implants clearly make HCI worse — so why does every advanced process still use them?</summary><div class="a">Because they solve a <b>more fatal problem</b>. Without halo, short-channel devices suffer severe punchthrough, V<sub>t</sub> roll-off, and DIBL — the device can't turn off properly, off-state leakage runs away, and V<sub>t</sub> varies wildly with L.<br><br>By comparison, HCI is "slow degradation over ten years," while SCE is "doesn't work right now." <b>Reliability always competes with functionality, and functionality usually wins.</b> A reliability engineer's job isn't to eliminate halo — it's to push the dose as low as SCE allows, or switch to an asymmetric halo.</div></details><details><summary>Why does "speeding up transitions" reduce HCI? Intuitively, shouldn't a faster voltage change be more damaging?</summary><div class="a">Because the damage is <b>integrated over time</b>. The damage happens in the window where "V<sub>D</sub> is still high but the channel has already started conducting," and that window's width is proportional to the transition time t<sub>r</sub>. <b>The slower the edge, the longer the device sits in that window, and the more damage accumulates.</b><br><br>The rate of voltage change itself (dV/dt) doesn't directly cause damage — HCI is quasi-static and only depends on the instantaneous (V<sub>G</sub>, V<sub>D</sub>) pair.<br><br>One caveat: fast edges bring larger instantaneous currents and worse EMI — a cost at a different level.</div></details><details><summary>Both lower the field, so why is "lowering V<sub>D</sub>" so much more effective than "lengthening L"?</summary><div class="a">Because they act on different parts of the equation. Lowering V<sub>D</sub> <b>directly</b> shrinks the numerator V<sub>D</sub>−V<sub>dsat</sub>; lengthening L only <b>indirectly</b> raises V<sub>dsat</sub>, through V<sub>dsat</sub> = V<sub>gt</sub>E<sub>sat</sub>L/(V<sub>gt</sub>+E<sub>sat</sub>L), and that rise saturates (for a long L, V<sub>dsat</sub> → V<sub>gt</sub>, and going longer stops helping).<br><br>More critically: <b>there's no L in the equation for l</b> (Stage 3's key point). Lengthening L doesn't touch the denominator at all.</div></details><details><summary>Why does deuterium anneal work? Aren't deuterium and hydrogen chemically almost identical?</summary><div class="a">Chemically, almost identical — but they differ <b>2× in mass</b>, and Si–H dissociation proceeds via <b>multi-phonon excitation</b> — repeated hits from hot carriers pump energy step by step into the bond's vibrational mode until it exceeds the dissociation energy.<br><br>Si–D's bending-mode frequency sits closer to the silicon lattice's phonon modes, so <b>the excitation energy leaks back into the lattice quickly</b>, making it hard to climb the ladder all the way up. So for the same number of hits, D is far less likely to break loose. <b>This is a "kinetic," not a "thermodynamic," effect</b> — the bond energy is almost the same, but the difficulty of climbing the ladder is very different.</div></details><details><summary>As a foundry, a customer complains HCI doesn't pass. What order should you work through this in?</summary><div class="a"><b>First confirm it's a real problem, then talk countermeasures.</b> Suggested order: <br>① <b>Confirm the criterion is the right one</b>: does the device operate in saturation or linear region? If it's used in saturation but is failing on I<sub>DLIN</sub>, that's the wrong criterion, not a device problem (Stage 5).<br>② <b>Confirm the gap between stress condition and use condition</b>: what's the mission profile? Do the extrapolation assumptions hold up?<br>③ <b>Check the halo dose</b>: this is the knob most likely to have room to adjust on the foundry side without changing the reticle.<br>④ <b>Suggest the customer switch devices or change architecture</b>: thick-oxide devices, cascode — usually faster and cheaper than a process change.<br>⑤ Only as a last resort, change the LDD / spacer process — that affects every product in the fab, and is the most expensive option.</div></details></div>
+<b>④ Lengthen L on hotspot devices</b> (late-stage, but controllable cost).
+<br><br><b>The earlier you act, the cheaper it is.</b> Discover an HCI failure at qual, and only the last lever is left.</p></div>
+<div class="quiz"><h3>Check your understanding</h3><details><summary>Why is LDD so effective for HCI, yet costs series resistance? Are the two the same thing?</summary><div class="a"><b>Two sides of the same coin.</b> The n⁻ region's low doping is easily depleted → absorbs part of the voltage → stretches the high-field region. But that same low doping means <b>fewer carriers, higher resistivity</b> — exactly the source of series resistance.<br><br>One parameter, N<sub>LDD</sub>, controls both — no benefit without cost. Go "light" and HCI improves but I<sub>dsat</sub> falls; go "heavy" and it's the reverse. <b>The optimal dose is an engineering decision on this one trade-off curve.</b></div></details><details><summary>Halo implants clearly make HCI worse — so why does every advanced process still use them?</summary><div class="a">Because they solve a <b>more fatal problem</b>. Without halo, short-channel devices suffer severe punchthrough, V<sub>t</sub> roll-off, and DIBL — the device can't turn off, off-state leakage runs away.<br><br>HCI is "slow degradation over ten years"; SCE is "doesn't work right now." <b>Reliability always competes with functionality, and functionality usually wins.</b> The job isn't to eliminate halo — it's to push the dose as low as SCE allows, or use an asymmetric halo.</div></details><details><summary>Why does "speeding up transitions" reduce HCI? Shouldn't a faster voltage change be more damaging?</summary><div class="a">Because damage is <b>integrated over time</b>. It happens in the window where V<sub>D</sub> is still high but the channel has started conducting, and that window's width is proportional to the transition time t<sub>r</sub>. <b>Slower edges mean longer in that window, more accumulated damage.</b><br><br>The rate of change itself (dV/dt) doesn't directly cause damage — HCI is quasi-static, depending only on the instantaneous (V<sub>G</sub>, V<sub>D</sub>) pair. Caveat: fast edges bring larger instantaneous currents and worse EMI — a different-level cost.</div></details><details><summary>Both lower the field, so why is "lowering V<sub>D</sub>" so much more effective than "lengthening L"?</summary><div class="a">They act on different parts of the equation. Lowering V<sub>D</sub> <b>directly</b> shrinks the numerator V<sub>D</sub>−V<sub>dsat</sub>; lengthening L only <b>indirectly</b> raises V<sub>dsat</sub> via V<sub>dsat</sub> = V<sub>gt</sub>E<sub>sat</sub>L/(V<sub>gt</sub>+E<sub>sat</sub>L), and that saturates (long L: V<sub>dsat</sub> → V<sub>gt</sub>, no further help).<br><br>More critically: <b>there's no L in the equation for l</b> (Stage 3). Lengthening L never touches the denominator.</div></details><details><summary>Why does deuterium anneal work? Aren't deuterium and hydrogen chemically almost identical?</summary><div class="a">Chemically, yes — but they differ <b>2× in mass</b>, and Si–H dissociation proceeds via <b>multi-phonon excitation</b>: repeated hits pump energy step by step into the bond's vibrational mode until it exceeds the dissociation energy.<br><br>Si–D's bending-mode frequency sits closer to the silicon lattice's phonon modes, so <b>excitation energy leaks back into the lattice quickly</b>, making it hard to climb the ladder. Same number of hits, far lower break probability. <b>A "kinetic," not "thermodynamic," effect</b> — the bond energy is nearly the same, but the climb is much harder.</div></details><details><summary>As a foundry, a customer complains HCI doesn't pass. What order should you work through this in?</summary><div class="a"><b>First confirm it's a real problem, then talk fixes:</b><br>① <b>Confirm the criterion is right</b>: saturation or linear use? Failing on I<sub>DLIN</sub> while used in saturation is a wrong criterion, not a device problem (Stage 5).<br>② <b>Confirm the gap between stress and use conditions</b>: what's the mission profile? Do the extrapolation assumptions hold?<br>③ <b>Check the halo dose</b>: the knob most likely adjustable on the foundry side without a reticle change.<br>④ <b>Suggest switching devices or architecture</b>: thick-oxide, cascode — usually faster and cheaper than a process change.<br>⑤ Last resort: change the LDD / spacer process — affects every product in the fab, the most expensive option.</div></details></div>
 <div class="pager"><a class="prev" href="hci-5-spec.html"><div class="d">← Previous · Stage 5</div><div class="t">HCI Specs</div></a><a class="next" href="hci-7-playground.html"><div class="d">Next · Stage 7 →</div><div class="t">Tunable Model</div></a></div>
 <div class="foot"><b>Model scope</b>: the lateral field uses the Ko/Hu pseudo-2D solution, the ionization coefficient uses the Chynoweth form, and λ(T) uses the Crowell–Sze phonon-scattering correction. The goal is to visualize the causal chain — <b>this is not a calibrated device model and cannot substitute for TCAD</b>; GIDL, substrate bias, self-heating, 2D doping profiles, and advanced-node cold-carrier (MVE) mechanisms are not included.<br><b>Privacy</b>: a purely static page — everything runs locally in your browser. No backend, no cookies, no tracking; parameters you enter never leave this device. For education only, verify independently before relying on it.</div>
 </div>
@@ -823,16 +821,16 @@ function drawB6(){
   $('note6').innerHTML = L(
     '目前參數下：<b>LDD 讓壽命變成 '+(Ld.life<1000?Ld.life.toFixed(0):Ld.life.toExponential(1))+
       ' 倍</b>，I<sub>dsat</sub> 只剩 '+(Ld.id*100).toFixed(1)+'%；'+
-      '<b>halo 讓壽命變成 '+Hh.life.toFixed(3)+' 倍</b>（也就是惡化 '+(1/Hh.life).toFixed(0)+' 倍）。'+
-      '<br>把劑量從「濃」切到「淡」，會看到壽命上升但 I<sub>dsat</sub> 下降、短通道控制變差 —— '+
+      '<b>halo 讓壽命變成 '+Hh.life.toFixed(3)+' 倍</b>（惡化 '+(1/Hh.life).toFixed(0)+' 倍）。'+
+      '<br>把劑量從「濃」切到「淡」，壽命上升但 I<sub>dsat</sub> 下降、短通道控制變差——'+
       '<b>這條取捨曲線就是 implant 劑量調校的全部內容</b>。'+
-      '<br><span style="color:var(--muted)">數值來自本教材的簡化模型，用於呈現趨勢與取捨方向；絕對倍率不可直接引用。</span>',
+      '<br><span style="color:var(--muted)">數值來自簡化模型，用於呈現趨勢；絕對倍率不可直接引用。</span>',
     'With the current parameters: <b>LDD takes lifetime to '+(Ld.life<1000?Ld.life.toFixed(0):Ld.life.toExponential(1))+
       '×</b>, at a cost of I<sub>dsat</sub> dropping to '+(Ld.id*100).toFixed(1)+'%; '+
-      '<b>halo takes lifetime to '+Hh.life.toFixed(3)+'×</b> (in other words, '+(1/Hh.life).toFixed(0)+'× worse).'+
-      '<br>Switch the dose from "heavy" to "light" and you\'ll see lifetime rise while I<sub>dsat</sub> falls and short-channel control worsens — '+
+      '<b>halo takes lifetime to '+Hh.life.toFixed(3)+'×</b> ('+(1/Hh.life).toFixed(0)+'× worse).'+
+      '<br>Switch the dose from "heavy" to "light" and lifetime rises while I<sub>dsat</sub> falls and short-channel control worsens — '+
       '<b>that trade-off curve is the entirety of implant dose tuning</b>.'+
-      '<br><span style="color:var(--muted)">Values come from this course\'s simplified model, meant to show trends and the direction of the trade-off; don\'t cite the absolute ratios directly.</span>'
+      '<br><span style="color:var(--muted)">Values come from a simplified model, meant to show trends; don\'t cite the absolute ratios directly.</span>'
   );
 }
 

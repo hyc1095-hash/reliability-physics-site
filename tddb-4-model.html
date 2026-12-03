@@ -27,8 +27,8 @@ button:hover{border-color:var(--e);color:var(--e)}
 <p class="eyebrow">階段 4 / 7</p>
 <h1>統計與外推：從量到的 100 顆，講一億顆的話</h1>
 <p class="lede">TDDB 的殘酷之處在於：你只能在<b>高電壓、小面積、幾小時</b>的條件下量到資料，
-但你必須保證<b>使用電壓、整顆晶片、十年</b>的失效率低於 ppm。
-中間隔了三次外推，每一次都會放大不確定性。這一頁把三次外推拆開講。</p>
+卻必須保證<b>使用電壓、整顆晶片、十年</b>的失效率低於 ppm。
+中間隔了三次外推，每一次都放大不確定性。這頁把三次外推拆開講。</p>
 
 <div class="rungs">
 <div class="rung"><div class="n" style="color:var(--e)">外推 ①</div><div class="t">從 63% 到 1 ppm</div>
@@ -45,8 +45,8 @@ button:hover{border-color:var(--e);color:var(--e)}
 <p class="eyebrow">Stage 4 / 7</p>
 <h1>Statistics & extrapolation: from 100 measured devices to a statement about a hundred million</h1>
 <p class="lede">TDDB is brutal because you can only gather data under <b>high voltage, small area, a few hours</b>,
-yet you must guarantee a failure rate below ppm at <b>use voltage, the whole chip, ten years</b>.
-Three separate extrapolations sit in between, and each one amplifies uncertainty. This page pulls the three apart.</p>
+yet must guarantee a failure rate below ppm at <b>use voltage, the whole chip, ten years</b>.
+Three separate extrapolations sit in between, each amplifying uncertainty. This page pulls them apart.</p>
 
 <div class="rungs">
 <div class="rung"><div class="n" style="color:var(--e)">Extrapolation ①</div><div class="t">From 63% to 1 ppm</div>
@@ -117,15 +117,14 @@ Notice that the term <b>[−ln(1−F)]<sup>1/β</sup></b> is a very small number
 
 <div lang="zh-Hant">
 <div class="key"><b>看清楚這個數字。</b>β = 5（5 nm 厚氧）時，1 ppm 壽命還有 t<sub>63</sub> 的 6% 左右；
-β = 1.5（薄氧）時只剩下萬分之幾。<b>同樣的中位數壽命，薄氧化層根本交不出 ppm 級的保證</b> ——
+β = 1.5（薄氧）時只剩萬分之幾。<b>同樣的中位數壽命，薄氧化層根本交不出 ppm 級保證</b>——
 這就是為什麼先進製程一定要靠面積管理、電壓管理，而不是靠材料更耐一點。</div>
 
 <h2>外推 ②　面積縮放</h2>
 </div>
 <div lang="en">
 <div class="key"><b>Look closely at this number.</b> At β = 5 (a 5 nm thick oxide), the 1-ppm lifetime is still about 6% of t<sub>63</sub>;
-at β = 1.5 (thin oxide) it drops to a few parts in ten thousand. <b>For the same median lifetime, a thin oxide simply cannot deliver a ppm-level guarantee</b> —
-which is exactly why advanced processes have to rely on area management and voltage management, not just a tougher material.</div>
+at β = 1.5 (thin oxide) it drops to a few parts in ten thousand. <b>For the same median lifetime, a thin oxide simply cannot deliver a ppm-level guarantee</b> — exactly why advanced processes have to rely on area and voltage management, not just a tougher material.</div>
 
 <h2>Extrapolation ②　Area scaling</h2>
 </div>
@@ -134,15 +133,13 @@ which is exactly why advanced processes have to rely on area management and volt
 <div lang="zh-Hant">
 <div class="lvl l2">最弱環節</div>
 <div class="big">t<sub>63</sub>(A₂) <span class="op">=</span> t<sub>63</sub>(A₁) <span class="op">·</span> ( A₁ / A₂ )<sup>1/β</sup></div>
-<p class="why">上一頁的蒙地卡羅已經直接驗證過這條式子。
-物理意義：面積放大就是同時擲更多骰子，只要<b>任何一處</b>先貫穿，整顆就死。
+<p class="why">上一頁的蒙地卡羅已經直接驗證過這條式子：面積放大就是同時擲更多骰子，只要<b>任何一處</b>先貫穿，整顆就死。
 數學上，Weibull 隨機變數取最小值仍是 Weibull，β 不變、η 被壓小。</p>
 </div>
 <div lang="en">
 <div class="lvl l2">Weakest link</div>
 <div class="big">t<sub>63</sub>(A₂) <span class="op">=</span> t<sub>63</sub>(A₁) <span class="op">·</span> ( A₁ / A₂ )<sup>1/β</sup></div>
-<p class="why">The previous page's Monte Carlo simulation already verified this formula directly.
-Physically: scaling up the area is the same as rolling more dice at once — the instant <b>any single spot</b> percolates through, the whole device is dead.
+<p class="why">The previous page's Monte Carlo simulation already verified this formula directly: scaling up the area is the same as rolling more dice at once — the instant <b>any single spot</b> percolates through, the whole device is dead.
 Mathematically, the minimum of Weibull random variables is still Weibull — β stays the same, η just gets compressed.</p>
 </div>
 <div class="plug" id="pg2"></div>
@@ -151,14 +148,14 @@ Mathematically, the minimum of Weibull random variables is still Weibull — β 
 <div lang="zh-Hant">
 <h2>外推 ③　加速模型 —— TDDB 最大的爭議</h2>
 <p>你在 3.6 V 量到壽命，要外推到 1.8 V。問題是：<b>壽命隨電壓怎麼變？</b>
-文獻上有三套主流模型，它們在應力區間<b>幾乎重疊、都能 fit 你的資料</b>，
+文獻上有三套主流模型，在應力區間<b>幾乎重疊、都能 fit 你的資料</b>，
 但外推到使用電壓時<b>會分家好幾個數量級</b>。</p>
 </div>
 <div lang="en">
 <h2>Extrapolation ③　Acceleration models — TDDB's biggest controversy</h2>
 <p>You measure a lifetime at 3.6 V and need to extrapolate to 1.8 V. The question is: <b>how does lifetime scale with voltage?</b>
 The literature has three mainstream models. Within the stress range they <b>nearly overlap and all fit your data equally well</b>,
-but once extrapolated to use voltage, <b>they part ways by orders of magnitude</b>.</p>
+but extrapolated to use voltage, <b>they part ways by orders of magnitude</b>.</p>
 </div>
 
 <div lang="zh-Hant">
@@ -216,15 +213,15 @@ with a large n (larger for thinner oxides, roughly 20–45; this page uses 30). 
 
 <div lang="zh-Hant">
 <div class="key"><b>這個倍數就是 TDDB 最誠實的不確定度。</b>
-它不是量測誤差，是<b>物理模型的分歧</b>。所以業界的作法是：
+它不是量測誤差，是<b>物理模型的分歧</b>。業界的作法是：
 在盡可能<b>接近使用條件</b>的低電壓做長時間應力（縮短外推距離），
-並且在報告裡<b>明講用了哪個模型</b>。看到一份 TDDB 報告沒寫模型，那份數字沒有意義。</div>
+並在報告裡<b>明講用了哪個模型</b>。一份沒寫模型的 TDDB 報告，數字沒有意義。</div>
 
 <h2>溫度：TDDB 的 E<sub>a</sub> 是正的</h2>
 </div>
 <div lang="en">
 <div class="key"><b>That multiplier is TDDB's most honest measure of uncertainty.</b>
-It isn't measurement error — it's <b>disagreement between physical models</b>. So the industry's practice is to:
+It isn't measurement error — it's <b>disagreement between physical models</b>. Industry practice:
 run long-duration stress at a low voltage as <b>close to the use condition</b> as practical (shortening the extrapolation distance),
 and <b>state explicitly which model was used</b> in the report. A TDDB report that never names its model is a number with no meaning.</div>
 
@@ -235,14 +232,13 @@ and <b>state explicitly which model was used</b> in the report. A TDDB report th
 <div lang="zh-Hant">
 <div class="lvl l1">Arrhenius</div>
 <div class="big">t<sub>63</sub> <span class="op">∝</span> exp( E<sub>a</sub> / k<sub>B</sub>T )　，　E<sub>a</sub> ≈ 0.6 – 0.9 eV</div>
-<p class="why">缺陷生成是一個<b>需要越過能障的鍵斷裂反應</b>，溫度越高越容易發生 —— 所以<b>越熱越短命</b>。
-E<sub>a</sub> 為正，正負號合乎直覺。</p>
+<p class="why">缺陷生成是<b>需要越過能障的鍵斷裂反應</b>，溫度越高越容易發生——所以<b>越熱越短命</b>，
+E<sub>a</sub> 為正，符合直覺。</p>
 </div>
 <div lang="en">
 <div class="lvl l1">Arrhenius</div>
 <div class="big">t<sub>63</sub> <span class="op">∝</span> exp( E<sub>a</sub> / k<sub>B</sub>T )　,　E<sub>a</sub> ≈ 0.6 – 0.9 eV</div>
-<p class="why">Defect generation is a <b>bond-breaking reaction that has to cross an energy barrier</b> — the hotter it is, the more readily it happens, so <b>hotter means shorter-lived</b>.
-E<sub>a</sub> is positive, and the sign matches intuition.</p>
+<p class="why">Defect generation is a <b>bond-breaking reaction that has to cross an energy barrier</b> — the hotter it is, the more readily it happens, so <b>hotter means shorter-lived</b>, and E<sub>a</sub> comes out positive, matching intuition.</p>
 </div>
 <div class="plug" id="pg3"></div>
 </div>
@@ -256,7 +252,7 @@ E<sub>a</sub> is positive, and the sign matches intuition.</p>
 <div style="font-size:15.5px;line-height:1.8">高溫更嚴重。
 <b>所以高溫 HTOL 對 TDDB 是有效的加速測試</b>，溫度與電壓可以同時加速，實驗時間才做得完。</div></div>
 </div>
-<p class="note">同一顆晶片上兩個機制的溫度方向相反 —— 這正是為什麼可靠度驗證不能只做一個溫度點。</p>
+<p class="note">同一顆晶片上兩個機制的溫度方向相反——這正是為什麼可靠度驗證不能只做一個溫度點。</p>
 <div class="quiz"><h3>檢查你懂了嗎</h3><details><summary>為什麼 TDDB 規格寫「10 年 1 ppm」，而 HCI 規格寫「10 年 Idsat 退化 10%」？</summary><div class="a">因為兩者的失效型態不同。HCI 是<b>連續參數漂移</b>，每顆元件的退化曲線幾乎重疊，所以定一個參數門檻就夠。TDDB 是<b>一次性崩潰</b>，元件之間的壽命散布好幾個數量級，講「中位數壽命 10 年」等於承認有一半的產品在保固內會壞 —— 只能用失效率語言。</div></details><details><summary>同一批資料，用 1/E model 報告出來的壽命比 E-model 長 10⁵ 倍。誰對？</summary><div class="a">在應力區間內兩者都對（都 fit 得很好），差別只出現在<b>外推區</b>，那裡沒有資料可以裁決。工程上的正確作法不是選一個相信，而是：(1) 降低應力電壓、拉長測試時間，把外推距離縮短；(2) 用<b>最保守的模型</b>做規格判定；(3) 報告中明確寫出模型與參數。看到沒寫模型的 TDDB 壽命數字，等於沒有數字。</div></details><details><summary>把測試電容面積做大一點，可以讓 TDDB 資料更有代表性嗎？</summary><div class="a">可以，而且是好習慣。大面積電容一次涵蓋更多獨立區塊，(a) 縮短到產品面積的外推距離，(b) 更容易抓到外質缺陷（小電容常常剛好避開），(c) 在同樣的測試時間內就會失效，不必加那麼高的電壓。代價是每顆的壽命變短、量到的分布偏向早夭端，需要足夠樣本數才能同時定出 β 與 η。</div></details><details><summary>溫度從 125 °C 降到 105 °C，TDDB 壽命大約增加幾倍？跟降電壓比呢？</summary><div class="a">E<sub>a</sub> ≈ 0.75 eV 時大約 1.8 倍。相較之下，在 E-model γ = 2 cm/MV、t<sub>ox</sub> = 3 nm 下，電壓只要降 0.3 V 就是 exp(2×1) ≈ 7.4 倍。<b>電壓的槓桿遠大於溫度</b> —— 這就是為什麼 TDDB 的第一對策永遠是降電場，而不是散熱。</div></details></div>
 <div class="pager"><a class="prev" href="tddb-3-trapsize.html"><div class="d">← 上一課 · 階段 3</div><div class="t">陷阱尺寸與 Weibull 斜率</div></a><a class="next" href="tddb-5-spec.html"><div class="d">下一課 · 階段 5 →</div><div class="t">TDDB 規格</div></a></div>
 <div class="foot"><b>模型範圍</b>：滲流以簡化的立方格點模型模擬，Weibull 斜率由模擬本身湧現；加速模型（E-model / 1-E model / 冪次律）採文獻常見形式與參數量級。<b>本教材用於呈現物理因果與統計行為，不是校準過的製程模型，也不能取代實測與 TCAD。</b><br><b>隱私</b>：純靜態頁面，全部運算在你的瀏覽器本機執行 —— 無後端、無 cookie、無追蹤。教育用途，使用者自負驗證責任。</div>
@@ -270,7 +266,7 @@ E<sub>a</sub> is positive, and the sign matches intuition.</p>
 <div style="font-size:15.5px;line-height:1.8">Worse at high temperature.
 <b>So high-temperature HTOL is an effective accelerated test for TDDB</b> — temperature and voltage can accelerate it together, which is what makes the test finish in reasonable time.</div></div>
 </div>
-<p class="note">The two mechanisms on the same chip point in opposite temperature directions — which is exactly why reliability qualification can never rely on a single temperature point.</p>
+<p class="note">The two mechanisms on the same chip point in opposite temperature directions — exactly why reliability qualification can never rely on a single temperature point.</p>
 <div class="quiz"><h3>Check your understanding</h3><details><summary>Why does a TDDB spec say "10 years at 1 ppm," while an HCI spec says "10 years, 10% I<sub>dsat</sub> degradation"?</summary><div class="a">Because the two failure modes differ. HCI is <b>continuous parameter drift</b> — every device's degradation curve nearly overlaps, so setting one parameter threshold is enough. TDDB is <b>one-shot breakdown</b> — lifetimes scatter across orders of magnitude between devices, so saying "10-year median lifetime" would be admitting that half the product fails within warranty. Only failure-rate language works.</div></details><details><summary>Using the same dataset, the 1/E model reports a lifetime 10⁵× longer than the E-model. Who's right?</summary><div class="a">Both are right within the stress range (both fit well) — the difference only shows up in the <b>extrapolated region</b>, where there's no data to settle it. The correct engineering approach isn't to pick one to believe, but to: (1) lower the stress voltage and lengthen the test to shorten the extrapolation distance; (2) use the <b>most conservative model</b> for spec decisions; (3) state the model and parameters explicitly in the report. A TDDB lifetime number with no stated model is effectively no number at all.</div></details><details><summary>Does making the test capacitor's area bigger make TDDB data more representative?</summary><div class="a">Yes, and it's good practice. A larger capacitor covers more independent blocks at once: (a) it shortens the extrapolation distance to product area, (b) it more reliably catches extrinsic defects (small capacitors often just happen to miss them), (c) it fails within the same test duration without needing as high a voltage. The cost is a shorter lifetime per device and a distribution skewed toward early failures, so you need enough samples to pin down both β and η.</div></details><details><summary>If temperature drops from 125 °C to 105 °C, roughly how much does TDDB lifetime increase? How does that compare to lowering voltage?</summary><div class="a">At E<sub>a</sub> ≈ 0.75 eV, about 1.8×. By comparison, under the E-model with γ = 2 cm/MV and t<sub>ox</sub> = 3 nm, dropping voltage by just 0.3 V gives exp(2×1) ≈ 7.4×. <b>Voltage's leverage is far greater than temperature's</b> — which is exactly why the first countermeasure for TDDB is always lowering the field, not improving heat dissipation.</div></details></div>
 <div class="pager"><a class="prev" href="tddb-3-trapsize.html"><div class="d">← Previous · Stage 3</div><div class="t">Trap Size & Weibull Slope</div></a><a class="next" href="tddb-5-spec.html"><div class="d">Next · Stage 5 →</div><div class="t">TDDB Specs</div></a></div>
 <div class="foot"><b>Model scope</b>: percolation is simulated with a simplified cubic lattice model, and the Weibull slope emerges from the simulation itself; acceleration models (E-model / 1/E-model / power law) use commonly cited literature forms and parameter magnitudes. <b>This coursework is meant to show physical cause-and-effect and statistical behavior — it is not a calibrated process model and cannot substitute for measurement or TCAD.</b><br><b>Privacy</b>: a purely static page — everything runs locally in your browser. No backend, no cookies, no tracking. For education only; verify independently before relying on it.</div>
