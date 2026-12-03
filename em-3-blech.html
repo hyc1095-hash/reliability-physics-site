@@ -20,7 +20,7 @@
 <div lang="zh-Hant">
 <p class="eyebrow">階段 3 / 4 · Blech 長度</p>
 <h1>短導線可以「免疫」</h1>
-<p class="lede">原子被電子風吹走的同時，會在陽極端堆出應力、在陰極端拉出張應力 ——
+<p class="lede">原子被電子風吹走的同時，會在陽極端堆出應力、在陰極端拉出張應力——
 這個應力梯度本身會推動原子往回流。線夠短時，回流剛好抵銷電子風，淨通量趨近於零。</p>
 
 <div class="eq"><span class="lbl">Blech 免疫條件</span>
@@ -30,12 +30,12 @@ j · L &lt; (j · L)<sub>threshold</sub>　→　永生（immortal）
 
 <h2>為什麼是「背向擴散」擋住了電子風</h2>
 <p>電子風把原子往陽極端推，陽極端原子堆積、產生壓應力；陰極端原子被掏空、產生張應力。
-這個應力梯度本身會驅動原子從高應力（陽極）往低應力（陰極）擴散 —— 方向剛好跟電子風相反。
+這個應力梯度本身會驅動原子從高應力（陽極）往低應力（陰極）擴散——方向剛好跟電子風相反。
 線越短，同樣的原子通量造成的應力梯度越陡（應力集中在更短的距離裡），背向擴散就越強，
 直到兩者打平，淨通量歸零。</p>
 
 <div class="key"><div class="t">關鍵直覺</div>
-<p style="margin:0">這不是「線短所以電流密度低」的錯覺 —— j 可以一樣高。
+<p style="margin:0">這不是「線短所以電流密度低」的錯覺——j 可以一樣高。
 真正在保護短線的是<b>應力梯度能不能在給定長度裡建立起足夠的背向通量</b>，這件事只跟 j·L 有關。</p></div>
 
 <h2>互動：這條線會不會免疫</h2>
@@ -60,7 +60,7 @@ until the two exactly balance and net flux goes to zero.</p>
 
 <div class="key"><div class="t">The key intuition</div>
 <p style="margin:0">This isn't the illusion of "the wire is short, so current density is low" — j can stay just as high.
-What actually protects a short wire is <b>whether the stress gradient can build enough back-flux within the given length</b>, and that depends only on j·L.</p></div>
+What actually protects a short wire is <b>whether the stress gradient can build enough back-flux within the given length</b>, which depends only on j·L.</p></div>
 
 <h2>Interactive: will this wire be immune?</h2>
 </div>
@@ -84,17 +84,17 @@ What actually protects a short wire is <b>whether the stress gradient can build 
 <div class="warn" style="border-left:3px solid var(--h);background:var(--surface);border-radius:0 10px 10px 0;padding:13px 17px;margin:14px 0">
 <div style="font-size:13.5px;font-weight:750;letter-spacing:.05em;color:var(--h);margin-bottom:3px">誠實邊界</div>
 <p style="margin:0;font-size:16px">上面的 threshold 滑桿只是示意用的假設值，<b>不是任何製程的實測 Blech threshold</b>。
-真實 threshold 需要在特定材料、特定阻擋層結構下實測，不同文獻報告的量級可以差好幾倍。
-本頁刻意不給一個「預設 threshold」讓你套用 —— 這比 HCI／TDDB 章節的參數風險更高，
+真實 threshold 需要在特定材料、特定阻擋層結構下實測，不同文獻報告的量級可差好幾倍。
+本頁刻意不給一個「預設 threshold」讓你套用——這比 HCI／TDDB 章節的參數風險更高，
 因為 Blech 免疫是一個「用了就不用再管」的假設，一旦 threshold 抓錯，等於完全誤判某段線的風險。</p></div>
 
 <div class="quiz"><h3>檢查你懂了嗎</h3>
 <details><summary>Blech 效應在版圖上最常被用在哪裡？</summary>
 <div class="a">大量短的 via 到下一層金屬的跳接、或是短的局部連接。這些線段如果落在 j·L 免疫區內，
-理論上可以豁免傳統的 EM 電流密度上限檢查 —— 但實務上仍需搭配製程校準的 threshold，
+理論上可豁免傳統的 EM 電流密度上限檢查——但實務上仍需搭配製程校準的 threshold，
 且不同金屬層、不同阻擋層材料的 threshold 都要分開驗證，不能整片版圖套同一個數字。</div></details>
 <details><summary>如果一條線一半長度符合免疫條件、一半不符合，算不算免疫？</summary>
-<div class="a">不算。Blech 免疫條件是針對<b>兩個阻擋層之間連續的一段導線</b>而言 ——
+<div class="a">不算。Blech 免疫條件是針對<b>兩個阻擋層之間連續的一段導線</b>而言——
 如果中間被 via 或阻擋層打斷，等效長度 L 要用打斷後的那一段，而不是整條走線的總長。
 這也是為什麼版圖上刻意加短 via 分段有時能讓長線的每一小段各自落入免疫區。</div></details>
 </div>
@@ -106,9 +106,9 @@ What actually protects a short wire is <b>whether the stress gradient can build 
 <div class="warn" style="border-left:3px solid var(--h);background:var(--surface);border-radius:0 10px 10px 0;padding:13px 17px;margin:14px 0">
 <div style="font-size:13.5px;font-weight:750;letter-spacing:.05em;color:var(--h);margin-bottom:3px">Honesty note</div>
 <p style="margin:0;font-size:16px">The threshold slider above is only an illustrative assumed value — <b>not a measured Blech threshold from any real process</b>.
-A real threshold requires measurement under specific materials and specific blocking-layer structures, and the scale reported across the literature can differ by several times.
+A real threshold requires measurement under specific materials and blocking-layer structures, and the scale reported across the literature can differ by several times.
 This page deliberately doesn't hand you a "default threshold" to apply — this parameter carries more risk than the HCI/TDDB chapters' parameters do,
-because Blech immunity is a "set it and forget it" assumption: get the threshold wrong once, and you've completely misjudged that segment's risk.</p></div>
+since Blech immunity is a "set it and forget it" assumption: get the threshold wrong once, and you've completely misjudged that segment's risk.</p></div>
 
 <div class="quiz"><h3>Check your understanding</h3>
 <details><summary>Where is the Blech effect most commonly exploited in layout?</summary>

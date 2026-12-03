@@ -21,8 +21,8 @@
 <p class="eyebrow">階段 2 / 4 · Black 方程式與材料活化能</p>
 <h1>業界標準壽命模型，以及「材料到底怎麼選」</h1>
 <p class="lede">Black 方程式把電流密度與溫度兩個應力參數整理成一個壽命式。
-但式子裡的 E<sub>a</sub> 高度材料與製程相依 —— 這一頁把常見金屬系統的晶界擴散與介面擴散活化能整理成表，
-這也是你在製程選擇（Al vs Cu、介電質 cap vs 金屬 cap）時真正在動的那個參數。</p>
+但式子裡的 E<sub>a</sub> 高度材料與製程相依——這頁把常見金屬系統的晶界擴散與介面擴散活化能整理成表，
+這也是製程選擇（Al vs Cu、介電質 cap vs 金屬 cap）時真正在動的那個參數。</p>
 
 <div class="eq"><span class="lbl">Black 方程式</span>
 MTF = A · J<sup>−n</sup> · exp( E<sub>a</sub> / kT )
@@ -40,7 +40,7 @@ E<sub>a</sub>：主導擴散路徑的活化能 —— <b>這是材料選擇真�
 <h1>The industry-standard lifetime model, and "how to actually pick a material"</h1>
 <p class="lede">The Black equation folds two stress parameters — current density and temperature — into a single lifetime formula.
 But the E<sub>a</sub> inside it is highly material- and process-dependent — this page tables the grain-boundary and interface diffusion activation energies for common metal systems,
-which is also the exact parameter you're actually moving when you choose a process (Al vs. Cu, dielectric cap vs. metal cap).</p>
+the exact parameter you're actually moving when you choose a process (Al vs. Cu, dielectric cap vs. metal cap).</p>
 
 <div class="eq"><span class="lbl">The Black equation</span>
 MTF = A · J<sup>−n</sup> · exp( E<sub>a</sub> / kT )
@@ -112,8 +112,8 @@ Following this site's standard convention for material tables: list both values 
 <div lang="zh-Hant">
 <div class="key"><div class="t">這張表在說什麼</div>
 <p style="margin:0">Al→Al-Cu 是「堵住晶界」；Cu 的介電質 cap→金屬 cap 是「堵住介面」——
-兩次製程演進都是同一個邏輯：<b>把 E<sub>a</sub> 最低的那條擴散路徑升級成次低的路徑</b>。
-Black 方程式裡 E<sub>a</sub> 每提升約 0.1 eV，在 105°C 下 MTF 大約提升 30–50%（指數項的量級感）。</p></div>
+兩次製程演進是同一個邏輯：<b>把 E<sub>a</sub> 最低的那條擴散路徑升級成次低的路徑</b>。
+Black 方程式裡 E<sub>a</sub> 每提升約 0.1 eV，105°C 下 MTF 大約提升 30–50%（指數項的量級感）。</p></div>
 
 <h2>互動：Black 方程式計算器</h2>
 </div>
@@ -121,7 +121,7 @@ Black 方程式裡 E<sub>a</sub> 每提升約 0.1 eV，在 105°C 下 MTF 大約
 <div class="key"><div class="t">What this table is really saying</div>
 <p style="margin:0">Al→Al-Cu is "plug the grain boundary"; Cu's dielectric cap→metal cap is "plug the interface" —
 both process advances follow the exact same logic: <b>upgrade whichever diffusion path currently has the lowest E<sub>a</sub> to the next-lowest one</b>.
-For a sense of scale: in the Black equation, each roughly 0.1 eV increase in E<sub>a</sub> raises MTF at 105°C by about 30–50% (the exponential term's order of magnitude).</p></div>
+For scale: in the Black equation, each roughly 0.1 eV increase in E<sub>a</sub> raises MTF at 105°C by about 30–50% (the exponential term's order of magnitude).</p></div>
 
 <h2>Interactive: Black-equation calculator</h2>
 </div>
@@ -151,17 +151,17 @@ it doesn't mean the slider is actually switching the material model (the prefact
 <div class="quiz"><h3>檢查你懂了嗎</h3>
 <details><summary>為什麼設計上常保守取 n = 2，即使有些文獻報告 n ≈ 1？</summary>
 <div class="a">n = 1 通常對應「空洞已經存在、只是在成核」的階段，n = 2 對應經典的空洞穩態成長模型。
-保守取 n = 2 代表<b>假設對電流密度更敏感</b>，在同樣的良率目標下算出來的允許電流密度上限會更嚴（更保守）。
-用較小的 n 去外推等於假設系統對電流密度不那麼敏感，容易高估允許的電流密度。</div></details>
+保守取 n = 2 代表<b>假設對電流密度更敏感</b>，同樣良率目標下算出來的允許電流密度上限會更嚴（更保守）。
+用較小的 n 外推等於假設系統對電流密度不那麼敏感，容易高估允許的電流密度。</div></details>
 <details><summary>Cu 明明活化能比 Al 高，為什麼還要加金屬 cap？不是已經比 Al 好了嗎？</summary>
 <div class="a">「比 Al 好」是相對於 Al 的晶界擴散（0.4–0.5 eV）而言。但 Cu 用<b>介電質 cap</b> 時的介面擴散
-（0.8–1.06 eV）其實沒有比 Al-Cu 合金的晶界擴散（0.6–0.95 eV）好太多 —— Cu 真正的優勢要靠金屬 cap
-把介面路徑堵住之後才充分發揮出來（可以到 1.5–2.2 eV 量級）。這也是為什麼業界會為了 EM
-額外多做一道 CoWP／CoSnP 電鍍製程，即使它會犧牲一些 RC。</div></details>
+（0.8–1.06 eV）其實沒有比 Al-Cu 合金的晶界擴散（0.6–0.95 eV）好太多——Cu 真正的優勢要靠金屬 cap
+把介面路徑堵住後才充分發揮（可以到 1.5–2.2 eV 量級）。這也是為什麼業界會為了 EM
+額外多做一道 CoWP／CoSnP 電鍍製程，即使會犧牲一些 RC。</div></details>
 <details><summary>同樣是「金屬 cap」，為什麼活化能可以從 0.72 到 2.2 eV 差這麼多？</summary>
 <div class="a">因為表格裡那組數據刻意控制了晶粒結構這個變因：同一種 cap 材料，晶粒結構從近竹狀（每個晶粒橫跨整個線寬，
-幾乎沒有晶界可以當擴散路徑）到純多晶（晶界密集）之間，量到的活化能差了 3 倍。
-<b>金屬 cap 只解決介面路徑；晶界路徑的強弱仍然由晶粒結構決定</b> —— 兩者是獨立的變因，要一起控制才有效。</div></details>
+幾乎沒有晶界可當擴散路徑）到純多晶（晶界密集）之間，量到的活化能差了 3 倍。
+<b>金屬 cap 只解決介面路徑；晶界路徑的強弱仍由晶粒結構決定</b>——兩者是獨立的變因，要一起控制才有效。</div></details>
 </div>
 
 <div class="pager"><a class="prev" href="em-1-intuition.html"><div class="d">← 上一課 · 階段 1</div><div class="t">直覺</div></a><a class="next" href="em-3-blech.html"><div class="d">下一課 · 階段 3 →</div><div class="t">Blech 長度</div></a></div>
@@ -176,7 +176,7 @@ Extrapolating with a smaller n implicitly assumes the system is less sensitive t
 <details><summary>Cu already has a higher activation energy than Al — why bother adding a metal cap? Isn't it already better than Al?</summary>
 <div class="a">"Better than Al" is relative to Al's grain-boundary diffusion (0.4–0.5 eV). But Cu's interface diffusion under a <b>dielectric cap</b>
 (0.8–1.06 eV) isn't actually much better than an Al-Cu alloy's grain-boundary diffusion (0.6–0.95 eV) — Cu's real advantage only comes out fully once a metal cap
-plugs the interface path (reaching the 1.5–2.2 eV range). That's exactly why industry adds an extra CoWP/CoSnP plating step purely for EM, even though it costs some RC.</div></details>
+plugs the interface path (reaching the 1.5–2.2 eV range), which is exactly why industry adds an extra CoWP/CoSnP plating step purely for EM, even though it costs some RC.</div></details>
 <details><summary>Both are called "metal cap" — why does the activation energy swing all the way from 0.72 to 2.2 eV?</summary>
 <div class="a">Because that dataset deliberately controls for grain structure as a variable: with the same cap material, as grain structure moves from near-bamboo (each grain spans the full line width,
 leaving almost no grain boundary to serve as a diffusion path) to pure polycrystalline (dense grain boundaries), the measured activation energy differs by 3×.
