@@ -96,7 +96,7 @@ body [lang="en"]{display:none}
 <div lang="zh-Hant">
 <h2>這份工具在解什麼</h2>
 <p>HCI 應力量測若要反映真實電路，汲極必須串一顆負載電阻，讓 <b>高 V<sub>D</sub> 和高 I<sub>D</sub> 不能同時發生</b>。
-這兩個互動工具就是在算「該掛多少」以及「掛了之後元件實際看到什麼」。</p>
+這兩個工具算的就是「該掛多少」以及「掛了之後元件實際看到什麼」。</p>
 
 <h3>核心公式</h3>
 <div class="box">
@@ -116,7 +116,7 @@ body [lang="en"]{display:none}
     <td>負載線正好通過實測的 HCI worst-case 偏壓點。</td></tr>
 </tbody>
 </table>
-<p class="note">(A) 的 conservatism 有明確機制：掛 R<sub>A</sub> 之後，在 worst-case 閘壓下元件拉的電流遠小於 I<sub>D,max</sub>，
+<p class="note">(A) 的 conservatism 有明確機制：掛 R<sub>A</sub> 之後，worst-case 閘壓下元件拉的電流遠小於 I<sub>D,max</sub>，
 IR drop 很小，<b>汲極會停在遠高於 4 V 的位置</b>。I<sub>sub</sub> 對 V<sub>D</sub> 是指數敏感，所以 (A) 不只是「電阻小」。</p>
 
 <h3>三個必查的檢查</h3>
@@ -147,7 +147,7 @@ IR drop 很小，<b>汲極會停在遠高於 4 V 的位置</b>。I<sub>sub</sub>
 </table>
 <p class="note"><b>ΔI<sub>dlin</sub> ≫ ΔI<sub>dsat</sub> 是 HCI 局部損傷的必然結果，不是元件異常。</b>
 HCI 損傷集中在汲極端：線性區量測時整條通道反轉，損傷區直接落在電流路徑上（等效串聯電阻 + 局部 V<sub>t</sub> shift）→ 極敏感；
-飽和區量測時電流由源極端位障 / 速度飽和決定，汲極端本來就在 pinch-off、載子濃度低 → 不敏感。典型比值 3–10 倍。</p>
+飽和區量測時電流由源極端位障／速度飽和決定，汲極端本來就在 pinch-off、載子濃度低 → 不敏感。典型比值 3–10 倍。</p>
 
 <h3>兩個工具</h3>
 <table>
@@ -171,16 +171,16 @@ HCI 損傷集中在汲極端：線性區量測時整條通道反轉，損傷區�
 
 <h3>模型說明與免責</h3>
 <p class="note">兩個工具內建的是簡化 compact model（平滑次臨界 + 速度飽和 + DIBL + CLM），
-搭配 I<sub>sub</sub> = I<sub>D</sub>·A<sub>i</sub>(V<sub>D</sub>−V<sub>dsat</sub>)·exp[−B<sub>i</sub>/(V<sub>D</sub>−V<sub>dsat</sub>)]，
-損傷率取 I<sub>D</sub>(I<sub>sub</sub>/I<sub>D</sub>)<sup>m</sup>。<b>目的是呈現幾何關係與趨勢，不是校準過的元件模型。</b>
-絕對數值請以實測的 I–V、I<sub>sub</sub>–V<sub>G</sub> 及自行萃取的 m 為準。
+搭配 I<sub>sub</sub> = I<sub>D</sub>·A<sub>i</sub>(V<sub>D</sub>−V<sub>dsat</sub>)·exp[−B<sub>i</sub>/(V<sub>D</sub>−V<sub>dsat</sub>)]，損傷率取 I<sub>D</sub>(I<sub>sub</sub>/I<sub>D</sub>)<sup>m</sup>。
+<b>目的是呈現幾何關係與趨勢，不是校準過的元件模型。</b>絕對數值請以實測的 I–V、I<sub>sub</sub>–V<sub>G</sub> 及自行萃取的 m 為準；
 R<sub>L</sub> = (V<sub>DD</sub>−V<sub>D</sub>)/I<sub>D</sub> 這條關係本身不依賴模型。</p>
 </div>
 
 <div lang="en">
 <h2>What this tool solves</h2>
-<p>For an HCI stress measurement to reflect a real circuit, the drain has to be in series with a load resistor, so that <b>high V<sub>D</sub> and high I<sub>D</sub> can never happen at the same time</b>.
-These two interactive tools calculate "how big should it be" and "what does the device actually see once it's there."</p>
+<p>For an HCI stress measurement to reflect a real circuit, the drain has to be in series with a load resistor,
+so that <b>high V<sub>D</sub> and high I<sub>D</sub> can never happen at the same time</b>. These two tools calculate
+"how big should it be" and "what does the device actually see once it's there."</p>
 
 <h3>The core formula</h3>
 <div class="box">
@@ -200,8 +200,9 @@ These two interactive tools calculate "how big should it be" and "what does the 
     <td>The load line passes exactly through the measured HCI worst-case bias point.</td></tr>
 </tbody>
 </table>
-<p class="note">(A)'s conservatism has a clear mechanism: once R<sub>A</sub> is in place, the current the device draws at the worst-case gate voltage is far below I<sub>D,max</sub>,
-so the IR drop is small and <b>the drain settles at a value far above 4 V</b>. I<sub>sub</sub> is exponentially sensitive to V<sub>D</sub>, so (A) isn't just "a smaller resistor."</p>
+<p class="note">(A)'s conservatism has a clear mechanism: once R<sub>A</sub> is in place, the current the device draws at the
+worst-case gate voltage is far below I<sub>D,max</sub>, so the IR drop is small and <b>the drain settles at a value
+far above 4 V</b>. I<sub>sub</sub> is exponentially sensitive to V<sub>D</sub>, so (A) isn't just "a smaller resistor."</p>
 
 <h3>Three checks you must run</h3>
 <table>
@@ -230,8 +231,11 @@ so the IR drop is small and <b>the drain settles at a value far above 4 V</b>. I
 </tbody>
 </table>
 <p class="note"><b>ΔI<sub>dlin</sub> ≫ ΔI<sub>dsat</sub> is an inevitable consequence of HCI's localized damage, not a device anomaly.</b>
-HCI damage concentrates at the drain end: in a linear-region measurement, the whole channel is inverted, and the damaged region sits directly in the current path (as an equivalent series resistance + local V<sub>t</sub> shift) → extremely sensitive;
-in a saturation-region measurement, current is set by the source-side barrier / velocity saturation, and the drain end is already pinched off with a low carrier concentration anyway → insensitive. Typical ratio: 3–10×.</p>
+HCI damage concentrates at the drain end: in a linear-region measurement, the whole channel is inverted, and the
+damaged region sits directly in the current path (an equivalent series resistance + local V<sub>t</sub> shift) →
+extremely sensitive; in a saturation-region measurement, current is set by the source-side barrier / velocity
+saturation, and the drain end is already pinched off with a low carrier concentration anyway → insensitive.
+Typical ratio: 3–10×.</p>
 
 <h3>The two tools</h3>
 <table>
@@ -256,9 +260,10 @@ in a saturation-region measurement, current is set by the source-side barrier / 
 <h3>Model notes & disclaimer</h3>
 <p class="note">Both tools use a simplified compact model built in (smoothed subthreshold + velocity saturation + DIBL + CLM),
 paired with I<sub>sub</sub> = I<sub>D</sub>·A<sub>i</sub>(V<sub>D</sub>−V<sub>dsat</sub>)·exp[−B<sub>i</sub>/(V<sub>D</sub>−V<sub>dsat</sub>)],
-with the damage rate taken as I<sub>D</sub>(I<sub>sub</sub>/I<sub>D</sub>)<sup>m</sup>. <b>The goal is to make the geometric relationships and trends clear — this is not a calibrated device model.</b>
-For absolute numbers, substitute your own measured I–V, I<sub>sub</sub>–V<sub>G</sub>, and your own extracted m.
-The relationship R<sub>L</sub> = (V<sub>DD</sub>−V<sub>D</sub>)/I<sub>D</sub> itself doesn't depend on any model.</p>
+with the damage rate taken as I<sub>D</sub>(I<sub>sub</sub>/I<sub>D</sub>)<sup>m</sup>.
+<b>The goal is to make the geometric relationships and trends clear — this is not a calibrated device model.</b>
+For absolute numbers, substitute your own measured I–V, I<sub>sub</sub>–V<sub>G</sub>, and your own extracted m;
+the relationship R<sub>L</sub> = (V<sub>DD</sub>−V<sub>D</sub>)/I<sub>D</sub> itself doesn't depend on any model.</p>
 </div>
 
   </div></div>

@@ -50,7 +50,7 @@
 <h1>半導體可靠度物理</h1>
 <p class="lede">每一個機制都從<b>不用公式的直覺</b>開始，走到<b>物理模型</b>、<b>可以動手推的公式</b>、
 <b>業界真正在用的規格</b>，最後是<b>怎麼防治</b>與一個放手玩的可調模型。<br>
-所有圖表都是即時計算的 —— 經典結論（V<sub>G</sub> ≈ V<sub>D</sub>/2 的 I<sub>sub</sub> 峰值、
+所有圖表都是即時計算的——經典結論（V<sub>G</sub> ≈ V<sub>D</sub>/2 的 I<sub>sub</sub> 峰值、
 HCI 的負活化能、Weibull 的 β ≈ t<sub>ox</sub>/a₀）是從模型<b>長出來</b>的，不是寫死的數字。</p>
 </div>
 
@@ -61,8 +61,8 @@ HCI 的負活化能、Weibull 的 β ≈ t<sub>ox</sub>/a₀）是從模型<b>�
 <div class="ab">通道 · 熱載子效應</div>
 <h3>熱載子注入</h3>
 <div class="en">Hot Carrier Injection（HCI）</div>
-<div class="d">高電場把載子加速成「熱」載子，撞出電子－電洞對，
-再注入閘極氧化層留下界面態。元件參數<b>連續漂移</b>：V<sub>t</sub> 偏移、I<sub>d</sub> 掉、g<sub>m</sub> 掉。</div>
+<div class="d">高電場把載子加速成「熱」載子，撞出電子－電洞對，再注入閘極氧化層留下界面態。
+元件參數<b>連續漂移</b>：V<sub>t</sub> 偏移、I<sub>d</sub> 掉、g<sub>m</sub> 掉。</div>
 <div class="facts"><span><b>7</b> 個階段</span><span>失效型態：<b>連續漂移</b></span><span>E<sub>a</sub>：<b>負的</b></span>
 <span>最糟溫度：<b>低溫</b></span></div>
 <div class="go">開始 →</div></a>
@@ -71,7 +71,7 @@ HCI 的負活化能、Weibull 的 β ≈ t<sub>ox</sub>/a₀）是從模型<b>�
 <div class="ab">閘極介電層 · 隨機崩潰</div>
 <h3>介電層時效崩潰</h3>
 <div class="en">Time-Dependent Dielectric Breakdown（TDDB）</div>
-<div class="d">缺陷在氧化層裡隨機累積，直到剛好連成一條貫穿路徑 —— 然後<b>突然短路</b>。
+<div class="d">缺陷在氧化層裡隨機累積，直到連成一條貫穿路徑——然後<b>突然短路</b>。
 沒有徵兆、只有機率。整套處理方式（Weibull、面積縮放、ppm）都跟 HCI 不一樣。</div>
 <div class="facts"><span><b>7</b> 個階段</span><span>失效型態：<b>一次性崩潰</b></span><span>E<sub>a</sub>：<b>正的</b></span>
 <span>最糟溫度：<b>高溫</b></span></div>
@@ -81,7 +81,7 @@ HCI 的負活化能、Weibull 的 β ≈ t<sub>ox</sub>/a₀）是從模型<b>�
 <div class="ab">通道 · 偏壓溫度漂移</div>
 <h3>偏壓溫度不穩定性</h3>
 <div class="en">NBTI / PBTI</div>
-<div class="d">PMOS 在負閘壓與高溫下 V<sub>t</sub> 持續漂移，移除偏壓後又部分回復 ——
+<div class="d">PMOS 在負閘壓與高溫下 V<sub>t</sub> 持續漂移，移除偏壓後又部分回復——
 「量測時它已經在復原」是這個機制最麻煩的地方。與 TDDB 的氮化對策直接衝突。</div>
 <div class="facts"><span><b>5</b> 個階段</span><span>失效型態：<b>連續漂移 + 回復</b></span><span>E<sub>a</sub>：<b>正的</b></span>
 <span>與 HCI、TDDB 都有耦合</span></div>
@@ -91,8 +91,8 @@ HCI 的負活化能、Weibull 的 β ≈ t<sub>ox</sub>/a₀）是從模型<b>�
 <div class="ab">金屬導線 · 質量傳輸</div>
 <h3>電遷移</h3>
 <div class="en">Electromigration（EM）</div>
-<div class="d">電子動量把金屬原子推著跑，久了在陰極端形成空洞、陽極端擠出小丘。
-Black 方程式、材料活化能對照表、Blech length、統計是對數常態而不是 Weibull。</div>
+<div class="d">電子動量把金屬原子推著跑，久了在陰極端形成空洞、陽極端擠出小丘——
+Black 方程式、材料活化能對照表、Blech length，統計用對數常態而不是 Weibull。</div>
 <div class="facts"><span><b>4</b> 個階段</span><span>失效型態：<b>開路 / 短路</b></span><span>E<sub>a</sub>：<b>正的</b></span>
 <span>後段製程，不在閘極</span></div>
 <div class="go">開始 →</div></a>
@@ -101,8 +101,8 @@ Black 方程式、材料活化能對照表、Blech length、統計是對數常�
 <div class="ab">熱交互作用 · 機制耦合</div>
 <h3>自我發熱與熱載子的交互作用</h3>
 <div class="en">Self-Heating &amp; Coupled Mechanisms</div>
-<div class="d">FinFET 與 GAA 的散熱路徑變差，通道溫度遠高於封裝溫度。
-這件事同時改變 HCI（變好）、TDDB／NBTI／EM（變壞）—— 可靠度必須聯合最佳化。</div>
+<div class="d">FinFET 與 GAA 的散熱路徑變差，通道溫度遠高於封裝溫度——
+這件事同時改變 HCI（變好）、TDDB／NBTI／EM（變壞），可靠度必須聯合最佳化。</div>
 <div class="facts"><span>綜合分析</span><span>把前面所有機制串起來</span><span>溫度方向互相打架</span></div>
 <div class="go">開始 →</div></a>
 
@@ -117,7 +117,7 @@ Black 方程式、材料活化能對照表、Blech length、統計是對數常�
 <h3>材料與結構參考表</h3>
 <div class="en">Verified Materials &amp; Device Data</div>
 <div class="d">閘極介電層的 k / E<sub>g</sub> / 能帶偏移、閘極電極的真空功函數與高k 有效功函數、
-金屬導線材料活化能、五種元件結構的 HCI 差異。<b>照抄來源，不平均、不調和</b>；
+金屬導線材料活化能、五種元件結構的 HCI 差異。<b>照抄來源，不平均、不調和</b>——
 文獻分歧兩個都列，查不到就寫「未查證」。</div>
 <div class="facts"><span>Robertson · Wilk · Bersch</span><span>SEMATECH · NASA/JPL · JEDEC</span></div>
 <div class="go">打開參考表 →</div></a>
@@ -126,7 +126,7 @@ Black 方程式、材料活化能對照表、Blech length、統計是對數常�
 <div class="ab">工具 · 非教材</div>
 <h3>HCI 負載電阻計算</h3>
 <div class="en">Load-Line &amp; AC Duty Tools</div>
-<div class="d">給實際要架 HCI 應力量測的人：從 V<sub>DD</sub>、V<sub>D</sub> 與元件輸出電流反推該掛多少負載電阻，
+<div class="d">給實際架 HCI 應力量測的人：從 V<sub>DD</sub>、V<sub>D</sub> 與元件輸出電流反推該掛多少負載電阻，
 在 I<sub>D</sub>–V<sub>D</sub> 上看負載線落點，以及 AC 操作下交叉點的軌跡。</div>
 <div class="facts"><span>R<sub>L</sub> = (V<sub>DD</sub> − V<sub>D</sub>) / I<sub>D</sub></span>
 <span>AC duty ratio</span></div>
@@ -136,7 +136,7 @@ Black 方程式、材料活化能對照表、Blech length、統計是對數常�
 
 <h2>四個機制的對照 —— 這就是為什麼要分開學</h2>
 <p>很多混亂來自把不同機制的直覺互相套用。下表把 HCI、TDDB、NBTI、EM 放在同一組面向上比較，
-每一列都在課程裡有對應的頁面。<b>最左欄（面向）在橫向捲動時固定不動</b>，滑鼠滾輪／觸控板／拖曳都可以左右看。</p>
+每一列在課程裡都有對應頁面。<b>最左欄（面向）橫向捲動時固定不動</b>，滑鼠滾輪／觸控板／拖曳都可左右看。</p>
 
 <div class="cmpwrap">
 <div class="hint" data-tour="cmp-hint"><button class="hintbtn" id="cmpLeft" aria-label="往左捲動" type="button">‹</button>
@@ -229,12 +229,10 @@ Black 方程式、材料活化能對照表、Blech length、統計是對數常�
 </div>
 
 <div class="key" style="margin-top:26px"><b>這份教材能給你什麼、不能給你什麼。</b>
-它能給你<b>因果方向、量級感、以及各個參數怎麼互相牽動</b>；
-每一個互動模型都是真的在算，不是動畫。
-它<b>不能</b>給你可以直接寫進報告的數字 ——
-模型參數是文獻量級的示意值，不是任何一家製程的實測值。
-凡是引用外部標準與文件的地方，都附上了連結與逐字核對狀態；
-凡是模型輸出的地方，都標了「模型輸出」。<b>兩者請不要混用。</b></div>
+它能給你<b>因果方向、量級感、以及各個參數怎麼互相牽動</b>；每一個互動模型都是真的在算，不是動畫。
+它<b>不能</b>給你可以直接寫進報告的數字——模型參數是文獻量級的示意值，不是任何一家製程的實測值。
+凡引用外部標準與文件的地方，都附連結與逐字核對狀態；凡模型輸出的地方，都標了「模型輸出」。
+<b>兩者請不要混用。</b></div>
 
 <div class="foot"><b>教育用途</b>：本站所有互動模型皆為簡化的教學模型，參數取文獻常見量級，<b>不是任何製程的實測資料，不可作為設計或驗收依據</b>。引用外部標準之處均附連結與查證狀態。<br><b>隱私</b>：純靜態頁面，全部運算在你的瀏覽器本機執行 —— 無後端、無 cookie、無追蹤、無外部資源請求。使用者自負驗證責任。</div>
 </div>
@@ -245,10 +243,9 @@ Black 方程式、材料活化能對照表、Blech length、統計是對數常�
 <h1>Semiconductor Reliability Physics</h1>
 <p class="lede">Every mechanism starts from an <b>intuition that needs no formula</b>, moves to a <b>physical model</b>,
 a <b>formula you can derive by hand</b>, the <b>specs the industry actually uses</b>, and ends with
-<b>how to mitigate it</b> plus a tunable model you can play with.<br>
-Every chart on this site is computed live — the classic results
-(the I<sub>sub</sub> peak at V<sub>G</sub> ≈ V<sub>D</sub>/2, HCI's negative activation energy,
-Weibull's β ≈ t<sub>ox</sub>/a₀) <b>emerge from the model</b>; they aren't hard-coded numbers.</p>
+<b>how to mitigate it</b> plus a tunable model to play with.<br>
+Every chart on this site is computed live — the classic results (the I<sub>sub</sub> peak at V<sub>G</sub> ≈ V<sub>D</sub>/2,
+HCI's negative activation energy, Weibull's β ≈ t<sub>ox</sub>/a₀) <b>emerge from the model</b>; they aren't hard-coded.</p>
 </div>
 
 <h2>Pick a mechanism to start</h2>
@@ -258,9 +255,9 @@ Weibull's β ≈ t<sub>ox</sub>/a₀) <b>emerge from the model</b>; they aren't 
 <div class="ab">Channel · hot-carrier effect</div>
 <h3>Hot Carrier Injection</h3>
 <div class="en">Hot Carrier Injection（HCI）</div>
-<div class="d">A high field accelerates carriers into "hot" carriers, knocks loose electron-hole pairs,
-and injects some of them into the gate oxide, leaving interface traps. Device parameters
-<b>drift continuously</b>: V<sub>t</sub> shifts, I<sub>d</sub> drops, g<sub>m</sub> drops.</div>
+<div class="d">A high field accelerates carriers into "hot" carriers, knocks loose electron-hole pairs, and injects
+some of them into the gate oxide, leaving interface traps. Device parameters <b>drift continuously</b>:
+V<sub>t</sub> shifts, I<sub>d</sub> drops, g<sub>m</sub> drops.</div>
 <div class="facts"><span><b>7</b> stages</span><span>Failure mode: <b>continuous drift</b></span><span>E<sub>a</sub>: <b>negative</b></span>
 <span>Worst at: <b>low temperature</b></span></div>
 <div class="go">Start →</div></a>
@@ -269,9 +266,9 @@ and injects some of them into the gate oxide, leaving interface traps. Device pa
 <div class="ab">Gate dielectric · random breakdown</div>
 <h3>Time-Dependent Dielectric Breakdown</h3>
 <div class="en">Time-Dependent Dielectric Breakdown（TDDB）</div>
-<div class="d">Defects accumulate randomly inside the oxide until they happen to link into one
-percolating path — then it <b>shorts out, suddenly</b>. No warning, only probability. The entire toolkit
-(Weibull, area scaling, ppm) is unlike HCI.</div>
+<div class="d">Defects accumulate randomly inside the oxide until they link into one percolating path —
+then it <b>shorts out, suddenly</b>. No warning, only probability. The entire toolkit (Weibull, area scaling, ppm)
+is unlike HCI.</div>
 <div class="facts"><span><b>7</b> stages</span><span>Failure mode: <b>one-shot breakdown</b></span><span>E<sub>a</sub>: <b>positive</b></span>
 <span>Worst at: <b>high temperature</b></span></div>
 <div class="go">Start →</div></a>
@@ -280,9 +277,9 @@ percolating path — then it <b>shorts out, suddenly</b>. No warning, only proba
 <div class="ab">Channel · bias-temperature drift</div>
 <h3>Bias Temperature Instability</h3>
 <div class="en">NBTI / PBTI</div>
-<div class="d">Under negative gate bias and high temperature, a pMOS's V<sub>t</sub> keeps drifting —
-and partially recovers once the stress is removed. "It's already recovering while you measure it" is
-what makes this mechanism so tricky. Directly at odds with TDDB's nitridation countermeasure.</div>
+<div class="d">Under negative gate bias and high temperature, a pMOS's V<sub>t</sub> keeps drifting — and partially
+recovers once the stress is removed. "It's already recovering while you measure it" is what makes this
+mechanism so tricky. Directly at odds with TDDB's nitridation countermeasure.</div>
 <div class="facts"><span><b>5</b> stages</span><span>Failure mode: <b>continuous drift + recovery</b></span><span>E<sub>a</sub>: <b>positive</b></span>
 <span>Coupled with both HCI and TDDB</span></div>
 <div class="go">Start →</div></a>
@@ -291,9 +288,9 @@ what makes this mechanism so tricky. Directly at odds with TDDB's nitridation co
 <div class="ab">Metal interconnect · mass transport</div>
 <h3>Electromigration</h3>
 <div class="en">Electromigration（EM）</div>
-<div class="d">Electron momentum pushes metal atoms along, eventually opening a void at the cathode end
-and squeezing out a hillock at the anode end. Black's equation, a material activation-energy table,
-Blech length, and statistics that are lognormal rather than Weibull.</div>
+<div class="d">Electron momentum pushes metal atoms along, eventually opening a void at the cathode end and squeezing
+out a hillock at the anode end — Black's equation, a material activation-energy table, Blech length, and
+statistics that are lognormal rather than Weibull.</div>
 <div class="facts"><span><b>4</b> stages</span><span>Failure mode: <b>open / short</b></span><span>E<sub>a</sub>: <b>positive</b></span>
 <span>Back-end process, not the gate</span></div>
 <div class="go">Start →</div></a>
@@ -302,9 +299,9 @@ Blech length, and statistics that are lognormal rather than Weibull.</div>
 <div class="ab">Thermal interaction · mechanism coupling</div>
 <h3>Self-Heating &amp; Hot-Carrier Interaction</h3>
 <div class="en">Self-Heating &amp; Coupled Mechanisms</div>
-<div class="d">FinFETs and GAA devices have worse heat dissipation paths, so channel temperature runs well
-above package temperature. That single fact changes HCI (for the better), TDDB／NBTI／EM (for the worse) —
-reliability has to be jointly optimized.</div>
+<div class="d">FinFETs and GAA devices have worse heat dissipation paths, so channel temperature runs well above
+package temperature — that single fact changes HCI (for the better) and TDDB／NBTI／EM (for the worse),
+so reliability has to be jointly optimized.</div>
 <div class="facts"><span>Cross-mechanism synthesis</span><span>Ties every earlier mechanism together</span><span>Temperature directions fight each other</span></div>
 <div class="go">Start →</div></a>
 
@@ -318,10 +315,10 @@ reliability has to be jointly optimized.</div>
 <div class="ab">Reference · single source of truth site-wide</div>
 <h3>Materials &amp; Structure Reference</h3>
 <div class="en">Verified Materials &amp; Device Data</div>
-<div class="d">Gate dielectric k / E<sub>g</sub> / band offsets, gate electrode vacuum work functions and
-effective work functions on high-k, metal-interconnect activation energies, HCI differences across five
-device structures. <b>Copied verbatim from sources — never averaged or reconciled</b>; when sources
-disagree, both are listed; when nothing was found, it says "unverified."</div>
+<div class="d">Gate dielectric k / E<sub>g</sub> / band offsets, gate electrode vacuum work functions and effective
+work functions on high-k, metal-interconnect activation energies, HCI differences across five device
+structures. <b>Copied verbatim from sources — never averaged or reconciled</b>; disagreeing sources are
+both listed, and anything not found is marked "unverified."</div>
 <div class="facts"><span>Robertson · Wilk · Bersch</span><span>SEMATECH · NASA/JPL · JEDEC</span></div>
 <div class="go">Open reference →</div></a>
 
@@ -329,9 +326,9 @@ disagree, both are listed; when nothing was found, it says "unverified."</div>
 <div class="ab">Tool · not coursework</div>
 <h3>HCI Load-Resistor Calculator</h3>
 <div class="en">Load-Line &amp; AC Duty Tools</div>
-<div class="d">For anyone setting up an actual HCI stress measurement: back out the load resistor from
-V<sub>DD</sub>, V<sub>D</sub>, and the device's output current, see where the load line lands on
-I<sub>D</sub>–V<sub>D</sub>, and trace the crossing-point trajectory under AC operation.</div>
+<div class="d">For anyone setting up an actual HCI stress measurement: back out the load resistor from V<sub>DD</sub>,
+V<sub>D</sub>, and the device's output current, see where the load line lands on I<sub>D</sub>–V<sub>D</sub>,
+and trace the crossing-point trajectory under AC operation.</div>
 <div class="facts"><span>R<sub>L</sub> = (V<sub>DD</sub> − V<sub>D</sub>) / I<sub>D</sub></span>
 <span>AC duty ratio</span></div>
 <div class="go">Open tool →</div></a>
@@ -341,7 +338,7 @@ I<sub>D</sub>–V<sub>D</sub>, and trace the crossing-point trajectory under AC 
 <h2>Four mechanisms, side by side — why they're taught separately</h2>
 <p>Most confusion comes from applying one mechanism's intuition to another. The table below lines up
 HCI, TDDB, NBTI, and EM on the same set of aspects; every row has a matching page in the course.
-<b>The left-hand "aspect" column stays put while you scroll sideways</b> — mouse wheel, trackpad, or drag all work.</p>
+<b>The left-hand "aspect" column stays put while you scroll sideways</b> — mouse wheel, trackpad, or drag.</p>
 
 <div class="cmpwrap">
 <div class="hint" data-tour="cmp-hint"><button class="hintbtn" id="cmpLeftEn" aria-label="Scroll left" type="button">‹</button>
@@ -436,11 +433,10 @@ the four old documents were all rescinded in June 2024. Details and verbatim sou
 
 <div class="key" style="margin-top:26px"><b>What this coursework can and can't give you.</b>
 It can give you <b>the direction of cause and effect, a sense of scale, and how the parameters pull on each other</b>;
-every interactive model is actually computing something, not playing back an animation.
-It <b>cannot</b> give you numbers you can put straight into a report —
-model parameters are representative literature-level values, not measured data from any specific process.
-Anywhere an external standard or document is cited, a link and its verification status are attached;
-anywhere a number comes from the model, it's labeled "model output." <b>Please don't mix the two up.</b></div>
+every interactive model is actually computing something, not playing back an animation. It <b>cannot</b> give you
+numbers you can put straight into a report — model parameters are representative literature-level values, not
+measured data from any specific process. Anywhere an external standard is cited, a link and its verification
+status are attached; anywhere a number comes from the model, it's labeled "model output." <b>Don't mix the two up.</b></div>
 
 <div class="foot"><b>Educational use</b>: every interactive model on this site is a simplified teaching model with
 parameters drawn from common literature-level values — <b>not measured data from any process, and not a basis
