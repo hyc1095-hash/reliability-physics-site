@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="加速外推最常見的錯：Ea 誤差、加速過頭、溫度定義、小樣本、把 FIT 當壽命、應力直接相乘。附誤差計算器。">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="階段 6 · 外推的陷阱">
+<meta property="og:description" content="公式很短，錯的方式很多：每個錯誤有多大。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a78d6'/%3E%3Ccircle cx='11' cy='19' r='3' fill='%23fff'/%3E%3Cpath d='M15 17 L26 8' stroke='%23eb6834' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M4 25 L28 25' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>階段 6 · 外推的陷阱 · 半導體可靠度物理</title>
+<link rel="stylesheet" href="core.css">
+</head>
+<body>
+<div class="nav"><div class="in"><a class="brand" href="index.html"><svg width='22' height='22' viewBox='0 0 32 32' aria-hidden='true'><rect width='32' height='32' rx='7' fill='#13293f'/><rect x='10' y='10' width='12' height='12' rx='1.5' fill='none' stroke='#5ecbe6' stroke-width='1.8'/><circle cx='16' cy='16' r='1.6' fill='#eb6834'/><path d='M13 10 V6 M19 10 V6 M13 22 V26 M19 22 V26 M10 13 H6 M10 19 H6 M22 13 H26 M22 19 H26' stroke='#5ecbe6' stroke-width='1.8' stroke-linecap='round'/></svg> 可靠度物理</a><span class="modtag">外推 · 加速模型</span><div class="steps"><a href="accel.html"><span class="n">0</span>課程地圖</a><a href="accel-1-intuition.html"><span class="n">1</span>直覺</a><a href="accel-2-factors.html"><span class="n">2</span>加速因子家族</a><a href="accel-3-fit.html"><span class="n">3</span>從樣本到 FIT</a><a href="accel-4-multi.html"><span class="n">4</span>多機制合成</a><a href="accel-5-spec.html"><span class="n">5</span>規格</a><a href="accel-6-pitfalls.html" aria-current="page"><span class="n">6</span>外推的陷阱</a><a href="accel-7-playground.html"><span class="n">7</span>可調模型</a></div><button class="tg" id="themeBtn" title="切換深色 / 淺色">◐</button><button class="tg" id="langBtn" title="Switch language / 切換語言">中 / EN</button></div><div class="prog"><i style="width:86%"></i></div></div>
+<div class="wrap">
+
+<div lang="zh-Hant">
+<p class="eyebrow">階段 6 / 7 · 外推的陷阱</p>
+<h1>公式很短，錯的方式很多</h1>
+<p class="lede">加速模型本身沒什麼爭議，出錯的幾乎都是<b>假設</b>：機制有沒有變、E<sub>a</sub> 對不對、溫度是哪個溫度、樣本夠不夠、失效率是不是固定。
+這一頁一條一條列，並用數字看每個錯誤有多大。</p>
+
+<h2>1 · E<sub>a</sub> 差一點，AF 差很多</h2>
+<p>同樣 125 → 55 °C，以 0.7 eV（AF 77.7）為基準，只改 E<sub>a</sub>（模型輸出）：</p>
+<table class="tbl-sm"><thead><tr><th class="n">實際 E<sub>a</sub>（eV）</th><th class="n">實際 AF</th><th class="n">用 0.7 eV 時高估的倍數</th></tr></thead><tbody>
+<tr><td class="n">0.3</td><td class="n">6.5</td><td class="n">約 12 倍</td></tr>
+<tr><td class="n">0.5</td><td class="n">22.4</td><td class="n">約 3.5 倍</td></tr>
+<tr><td class="n">0.7</td><td class="n">77.7</td><td class="n">—</td></tr>
+<tr><td class="n">0.9</td><td class="n">269</td><td class="n">反而低估約 3.5 倍</td></tr>
+<tr><td class="n">1.0</td><td class="n">501</td><td class="n">反而低估約 6.5 倍</td></tr>
+</tbody></table>
+<p>「高估」是指等效使用時數被說多了、FIT 上限被說小了。E<sub>a</sub> 從 0.7 降到 0.5，聽起來只差 0.2，結果差 3.5 倍。</p>
+
+<h2>2 · 加速過頭，機制換人</h2>
+<p><a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr14.htm">NIST e-Handbook 8.1.4</a> 對「真正的加速」的定義是：高應力下產生的失效，跟使用條件下會發生的失效相同，只是快得多。
+溫度或電壓拉太高，可能出現使用時不會有的失效，例如封裝材料、焊點的問題，或在閘氧化層上換成另一種崩潰模式。
+這時算出來的 AF 屬於另一個機制。實務上會先做多個應力水準，確認失效模式一致、壽命與應力的關係符合模型，才外推。</p>
+
+<h2>3 · 用的是哪個溫度</h2>
+<p>Arrhenius 裡的溫度是<b>接面溫度 T<sub>J</sub></b>，不是烤箱或環境溫度。JESD47I 的 HTOL 條件寫的就是 T<sub>J</sub> ≥ 125 °C。
+晶片自己發熱時，應力與使用的 T<sub>J</sub> 都比環境高；如果使用端的 T<sub>J</sub> 比假設高，真實 AF 會變小，等效年數被高估。
+自熱怎麼跟溫度、電流互相牽動，見<a href="coupling.html">耦合模組</a>。</p>
+
+<h2>4 · 0 顆壞不是 0 FIT，小樣本 FIT 偏高</h2>
+<p>階段 3 算過：0 顆失效的上限完全由樣本量決定。ADI 也提醒小樣本會讓 FIT「人為偏高」。
+反過來說，想用 0 顆失效證明 10 FIT（60%、AF 77.7、1000 小時），需要約 <b>9.2 × 10⁷</b> 等效元件小時，也就是約 <b>1180 顆</b>（模型輸出，階段 7 可以自己算）。</p>
+
+<h2>5 · FIT 不是壽命</h2>
+<p>FIT 公式假設失效率固定（JESD85A 的範圍）。「MTTF = 1 億小時」不代表元件能用一萬年，只是固定失效率下的倒數。
+耗損型機制要看分布的尾巴，例如 0.1% 的元件在第幾年失效，這是 TDDB、EM、NBTI、HCI 各模組統計階段的方法。</p>
+
+<h2>6 · 兩種應力直接相乘</h2>
+<p>AF<sub>T</sub> × AF<sub>V</sub> 假設溫度與電壓的效應互相獨立。如果電壓係數本身隨溫度變，NIST 的 Eyring 一般式會多一個交互項，直接相乘就有偏差。
+同時加溫加壓的測試，最好有至少一組數據檢查交互作用。</p>
+
+</div>
+<div lang="en">
+<p class="eyebrow">Stage 6 / 7 · Extrapolation pitfalls</p>
+<h1>The formula is short; the ways to get it wrong are many</h1>
+<p class="lede">The acceleration models themselves are uncontroversial. What goes wrong is almost always an <b>assumption</b>: whether the mechanism changed, whether E<sub>a</sub> is right, which temperature is meant, whether the sample is big enough, whether the failure rate is constant.
+This page goes through them one by one, with numbers for how big each error is.</p>
+
+<h2>1 · A small E<sub>a</sub> error, a big AF error</h2>
+<p>Same 125 → 55 °C, with 0.7 eV (AF 77.7) as the reference, changing only E<sub>a</sub> (model output):</p>
+<table class="tbl-sm"><thead><tr><th class="n">True E<sub>a</sub> (eV)</th><th class="n">True AF</th><th class="n">Overstatement when using 0.7 eV</th></tr></thead><tbody>
+<tr><td class="n">0.3</td><td class="n">6.5</td><td class="n">about 12×</td></tr>
+<tr><td class="n">0.5</td><td class="n">22.4</td><td class="n">about 3.5×</td></tr>
+<tr><td class="n">0.7</td><td class="n">77.7</td><td class="n">—</td></tr>
+<tr><td class="n">0.9</td><td class="n">269</td><td class="n">understated by about 3.5×</td></tr>
+<tr><td class="n">1.0</td><td class="n">501</td><td class="n">understated by about 6.5×</td></tr>
+</tbody></table>
+<p>"Overstated" means the equivalent use hours are inflated and the FIT bound is too small. Dropping E<sub>a</sub> from 0.7 to 0.5 sounds like only 0.2, but it's a 3.5× difference.</p>
+
+<h2>2 · Over-acceleration: a different mechanism takes over</h2>
+<p><a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr14.htm">NIST e-Handbook 8.1.4</a> defines "true acceleration" as high stress producing the same failures that would occur at typical-use stresses, only much quicker.
+Push temperature or voltage too far and you can trigger failures that never happen in use — packaging or solder-joint problems, or a different breakdown mode in the gate oxide.
+The AF you compute then belongs to another mechanism. In practice you test at several stress levels and confirm that the failure mode is the same and that life versus stress follows the model before extrapolating.</p>
+
+<h2>3 · Which temperature?</h2>
+<p>The temperature in Arrhenius is the <b>junction temperature T<sub>J</sub></b>, not the oven or ambient temperature. JESD47I's HTOL condition is stated as T<sub>J</sub> ≥ 125 °C.
+When the chip heats itself, both stress and use T<sub>J</sub> sit above ambient; if the use-side T<sub>J</sub> is higher than assumed, the true AF is smaller and the equivalent years are overstated.
+For how self-heating interacts with temperature and current, see the <a href="coupling.html">coupling module</a>.</p>
+
+<h2>4 · Zero failures isn't zero FIT, and small samples inflate FIT</h2>
+<p>As stage 3 showed, the zero-failure bound is set entirely by sample size. ADI also warns that small samples give "artificially high" FIT.
+Turned around: demonstrating 10 FIT with zero failures (60%, AF 77.7, 1000 hours) takes about <b>9.2 × 10⁷</b> equivalent device-hours, roughly <b>1180 units</b> (model output — work it out yourself in stage 7).</p>
+
+<h2>5 · FIT is not a lifetime</h2>
+<p>The FIT formula assumes a constant failure rate (the scope of JESD85A). "MTTF = 100 million hours" doesn't mean the part lasts ten thousand years; it's just the reciprocal of a constant rate.
+Wear-out mechanisms need the tail of the distribution — say, the year by which 0.1% of parts fail — which is the method in the statistics stage of the TDDB, EM, NBTI and HCI modules.</p>
+
+<h2>6 · Multiplying two stresses</h2>
+<p>AF<sub>T</sub> × AF<sub>V</sub> assumes temperature and voltage act independently. If the voltage coefficient itself changes with temperature, NIST's general Eyring form adds an interaction term, and the plain product will be off.
+For tests that raise temperature and voltage together, it's best to have at least one data set that checks for the interaction.</p>
+
+</div>
+<div lang="zh-Hant"><h2>互動：假設和實際差一點時，等效年數差多少</h2></div><div lang="en"><h2>Interactive: how far the equivalent years move when assumptions are slightly off</h2></div>
+<div class="card">
+<div class="ctrls">
+<div class="ctrl"><label for="Ts6"><span lang="zh-Hant">應力 T<sub>J</sub>（°C）</span><span lang="en">Stress T<sub>J</sub> (°C)</span></label>
+  <div class="row"><input type="range" id="Ts6" min="85" max="175" step="1" value="125"><span class="val" id="v_Ts6">125</span></div></div>
+<div class="ctrl"><label for="Tu6"><span lang="zh-Hant">假設的使用 T<sub>J</sub>（°C）</span><span lang="en">Assumed use T<sub>J</sub> (°C)</span></label>
+  <div class="row"><input type="range" id="Tu6" min="25" max="105" step="1" value="55"><span class="val" id="v_Tu6">55</span></div></div>
+<div class="ctrl"><label for="dT6"><span lang="zh-Hant">使用端實際 T<sub>J</sub> 偏高（°C）</span><span lang="en">Use-side T<sub>J</sub> higher than assumed (°C)</span></label>
+  <div class="row"><input type="range" id="dT6" min="0" max="30" step="1" value="0"><span class="val" id="v_dT6">0</span></div></div>
+<div class="ctrl"><label for="Eaa6"><span lang="zh-Hant">假設的 E<sub>a</sub>（eV）</span><span lang="en">Assumed E<sub>a</sub> (eV)</span></label>
+  <div class="row"><input type="range" id="Eaa6" min="0.3" max="1.2" step="0.01" value="0.7"><span class="val" id="v_Eaa6">0.70</span></div></div>
+<div class="ctrl"><label for="Eat6"><span lang="zh-Hant">實際的 E<sub>a</sub>（eV）</span><span lang="en">True E<sub>a</sub> (eV)</span></label>
+  <div class="row"><input type="range" id="Eat6" min="0.3" max="1.2" step="0.01" value="0.5"><span class="val" id="v_Eat6">0.50</span></div></div>
+<div class="ctrl"><label for="H6"><span lang="zh-Hant">應力時數（小時）</span><span lang="en">Stress hours</span></label>
+  <div class="row"><input type="range" id="H6" min="168" max="3000" step="1" value="1000"><span class="val" id="v_H6">1000</span></div></div>
+</div>
+<div class="tiles" style="margin-top:14px">
+<div class="tile"><div class="k"><span lang="zh-Hant">宣稱的等效年數</span><span lang="en">Claimed equivalent years</span></div><div class="v" id="o6C">—</div></div>
+<div class="tile"><div class="k"><span lang="zh-Hant">實際的等效年數</span><span lang="en">True equivalent years</span></div><div class="v" id="o6T">—</div></div>
+<div class="tile hl"><div class="k"><span lang="zh-Hant">高估倍數（宣稱 ÷ 實際）</span><span lang="en">Overstatement (claimed ÷ true)</span></div><div class="v" id="o6R">—</div></div>
+</div>
+<p class="note" lang="zh-Hant" style="margin-top:10px">都是 Arrhenius 模型輸出；「實際」也只是你設定的另一組假設。倍數小於 1 表示反而低估。</p>
+<p class="note" lang="en" style="margin-top:10px">All Arrhenius model output; "true" is just another set of assumptions you choose. A factor below 1 means understatement.</p>
+</div>
+<div lang="zh-Hant">
+
+<div class="key"><div class="t">一句話</div>
+<p style="margin:0">每一個加速外推的結果後面，都應該跟著它的假設：機制、E<sub>a</sub>、溫度定義、信心水準、失效率模型。少了任何一個，數字就沒辦法被別人檢查。</p></div>
+
+<div class="quiz"><h3>檢查你懂了嗎</h3>
+<details><summary>使用端 T<sub>J</sub> 其實是 65 °C 而不是 55 °C，0.7 eV 下 AF 會怎樣？</summary>
+<div class="a">AF 從約 78 掉到約 37（模型輸出），等效年數少了一半以上。上面的計算器把「使用端實際 T<sub>J</sub> 偏高」設成 10 °C 就能看到。</div></details>
+<details><summary>多應力水準測試能幫你避開哪一個陷阱？</summary>
+<div class="a">主要是「加速過頭、機制換人」和「E<sub>a</sub> 用錯」。在兩到三個溫度下測，可以從壽命對溫度的斜率直接估 E<sub>a</sub>，
+同時用失效分析確認每個溫度的失效模式一樣。只有一個應力點時，這兩件事都沒辦法檢查。</div></details>
+</div>
+
+<div class="pager"><a class="prev" href="accel-5-spec.html"><div class="d">← 上一課 · 階段 5</div><div class="t">規格</div></a><a class="next" href="accel-7-playground.html"><div class="d">下一課 · 階段 7 →</div><div class="t">可調模型</div></a></div>
+<div class="foot"><b>模型範圍</b>：本模組的加速因子與 FIT 公式取自 NIST/SEMATECH e-Handbook、JEDEC JESD47I 與半導體廠公開的可靠度計算說明；E<sub>a</sub>、電壓係數、濕度與溫度循環指數都是<b>你輸入的參數或文獻示意值，不是任何製程的實測資料</b>。卡方失效率上限假設失效率固定（JESD85A 的適用範圍），不能直接拿來外推耗損型失效（TDDB、EM、NBTI、HCI）的壽命分布。標「待查證」的數字沒有找到可公開核對的原文，請勿引用。<br><b>隱私</b>：純靜態頁面，全部運算在你的瀏覽器本機執行 —— 無後端、無 cookie、無追蹤。教育用途，使用者自負驗證責任。</div>
+</div>
+<div lang="en">
+
+<div class="key"><div class="t">In one sentence</div>
+<p style="margin:0">Every accelerated extrapolation should carry its assumptions with it: mechanism, E<sub>a</sub>, temperature definition, confidence level, and failure-rate model. Drop any of them and nobody else can check the number.</p></div>
+
+<div class="quiz"><h3>Check your understanding</h3>
+<details><summary>The use-side T<sub>J</sub> is really 65 °C, not 55 °C. What happens to AF at 0.7 eV?</summary>
+<div class="a">AF falls from about 78 to about 37 (model output), cutting the equivalent years by more than half. Set "use-side T<sub>J</sub> higher than assumed" to 10 °C in the calculator above to see it.</div></details>
+<details><summary>Which pitfalls does testing at several stress levels help you avoid?</summary>
+<div class="a">Mainly over-acceleration and using the wrong E<sub>a</sub>. Testing at two or three temperatures lets you estimate E<sub>a</sub> directly from the slope of life versus temperature,
+while failure analysis confirms the failure mode is the same at each one. With a single stress point you can check neither.</div></details>
+</div>
+
+<div class="pager"><a class="prev" href="accel-5-spec.html"><div class="d">← Previous · Stage 5</div><div class="t">The specs</div></a><a class="next" href="accel-7-playground.html"><div class="d">Next · Stage 7 →</div><div class="t">Playground</div></a></div>
+<div class="foot"><b>Model scope</b>: this module's acceleration-factor and FIT formulas come from the NIST/SEMATECH e-Handbook, JEDEC JESD47I, and publicly posted reliability-calculation notes from chip vendors; E<sub>a</sub>, the voltage coefficient, and the humidity and thermal-cycling exponents are <b>parameters you enter or illustrative literature values — not measured data from any process</b>. The chi-square failure-rate bound assumes a constant failure rate (the scope of JESD85A) and cannot be used directly to extrapolate lifetime distributions of wear-out mechanisms (TDDB, EM, NBTI, HCI). Numbers marked "to be verified" could not be checked against a publicly available original — don't cite them.<br><b>Privacy</b>: a purely static page — everything runs locally in your browser. No backend, no cookies, no tracking. For education only; verify independently before relying on it.</div>
+</div>
+
+</div>
+<script src="nav_core.js"></script>
+<script src="i18n_core.js"></script>
+<script src="accel_core.js"></script>
+<script>
+(function(){
+var ids=['Ts6','Tu6','dT6','Eaa6','Eat6','H6'], el={};
+ids.forEach(function(i){el[i]=document.getElementById(i);});
+function yrs(x){ return x>=100? x.toFixed(0) : x>=10? x.toFixed(1) : x.toFixed(2); }
+function upd(){
+  var Ts=+el.Ts6.value,Tu=+el.Tu6.value,dT=+el.dT6.value,ea=+el.Eaa6.value,et=+el.Eat6.value,H=+el.H6.value;
+  document.getElementById('v_Ts6').textContent=Ts.toFixed(0);
+  document.getElementById('v_Tu6').textContent=Tu.toFixed(0);
+  document.getElementById('v_dT6').textContent=dT.toFixed(0);
+  document.getElementById('v_Eaa6').textContent=ea.toFixed(2);
+  document.getElementById('v_Eat6').textContent=et.toFixed(2);
+  document.getElementById('v_H6').textContent=H.toFixed(0);
+  var claimed=H*ACCEL.afArrhenius(ea,Tu,Ts)/8760;
+  var truth=H*ACCEL.afArrhenius(et,Tu+dT,Ts)/8760;
+  document.getElementById('o6C').textContent=yrs(claimed);
+  document.getElementById('o6T').textContent=yrs(truth);
+  var r=claimed/truth;
+  document.getElementById('o6R').textContent=(r>=10? r.toFixed(1) : r.toFixed(2))+'×';
+}
+ids.forEach(function(i){el[i].addEventListener('input',upd);});
+window.__rebuild=upd; upd();
+})();
+</script>
+<script src="numin_core.js"></script>
+</body>
+</html>
