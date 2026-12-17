@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="用卡方分布從 HTOL 樣本算失效率上限與 FIT，附 JESD47I 231 顆 × 1000 小時的手算例題與互動計算器。">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="階段 3 · 從樣本到 FIT">
+<meta property="og:description" content="0 顆壞不代表失效率是 0：卡方上限與 FIT 怎麼算。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a78d6'/%3E%3Ccircle cx='11' cy='19' r='3' fill='%23fff'/%3E%3Cpath d='M15 17 L26 8' stroke='%23eb6834' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M4 25 L28 25' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>階段 3 · 從樣本到 FIT · 半導體可靠度物理</title>
+<link rel="stylesheet" href="core.css">
+</head>
+<body>
+<div class="nav"><div class="in"><a class="brand" href="index.html"><svg width='22' height='22' viewBox='0 0 32 32' aria-hidden='true'><rect width='32' height='32' rx='7' fill='#13293f'/><rect x='10' y='10' width='12' height='12' rx='1.5' fill='none' stroke='#5ecbe6' stroke-width='1.8'/><circle cx='16' cy='16' r='1.6' fill='#eb6834'/><path d='M13 10 V6 M19 10 V6 M13 22 V26 M19 22 V26 M10 13 H6 M10 19 H6 M22 13 H26 M22 19 H26' stroke='#5ecbe6' stroke-width='1.8' stroke-linecap='round'/></svg> 可靠度物理</a><span class="modtag">外推 · 加速模型</span><div class="steps"><a href="accel.html"><span class="n">0</span>課程地圖</a><a href="accel-1-intuition.html"><span class="n">1</span>直覺</a><a href="accel-2-factors.html"><span class="n">2</span>加速因子家族</a><a href="accel-3-fit.html" aria-current="page"><span class="n">3</span>從樣本到 FIT</a><a href="accel-4-multi.html"><span class="n">4</span>多機制合成</a><a href="accel-5-spec.html"><span class="n">5</span>規格</a><a href="accel-6-pitfalls.html"><span class="n">6</span>外推的陷阱</a><a href="accel-7-playground.html"><span class="n">7</span>可調模型</a></div><button class="tg" id="themeBtn" title="切換深色 / 淺色">◐</button><button class="tg" id="langBtn" title="Switch language / 切換語言">中 / EN</button></div><div class="prog"><i style="width:43%"></i></div></div>
+<div class="wrap">
+
+<div lang="zh-Hant">
+<p class="eyebrow">階段 3 / 7 · 從樣本到 FIT</p>
+<h1>231 顆、1000 小時、0 顆壞，失效率是多少？</h1>
+<p class="lede">0 顆壞不代表失效率是 0，只代表「樣本太少，看不到」。統計上能說的是：在某個<b>信心水準</b>下，失效率<b>不會超過</b>多少。
+這個上限用卡方分布算，單位通常用 <b>FIT</b>（每 10⁹ 元件小時的失效數）。</p>
+
+<div class="eq"><span class="lbl">失效率上限（固定失效率假設）</span>
+λ<sub>上限</sub> = χ²(CL, 2r + 2) / ( 2 · N · t · AF ) &nbsp;&nbsp; FIT = λ<sub>上限</sub> × 10⁹
+<span class="say">N = 樣本數、t = 應力時數、AF = 加速因子、r = 失效顆數、CL = 信心水準。N·t·AF 就是<b>等效使用元件小時</b>。
+ADI 與 Renesas 公開的可靠度計算說明都用這個形式；Renesas 寫 60% 信心水準是業界發表失效率的慣例，ADI 同時列 60% 與 90%。</span></div>
+
+<h2>卡方值速查</h2>
+<table class="tbl-sm"><thead><tr><th>失效顆數 r</th><th class="n">自由度 2r+2</th><th class="n">χ²（60%）</th><th class="n">χ²（90%）</th></tr></thead><tbody>
+<tr><td>0</td><td class="n">2</td><td class="n">1.83</td><td class="n">4.61</td></tr>
+<tr><td>1</td><td class="n">4</td><td class="n">4.04</td><td class="n">7.78</td></tr>
+<tr><td>2</td><td class="n">6</td><td class="n">6.21</td><td class="n">10.64</td></tr>
+</tbody></table>
+<p class="note">本站用自己寫的卡方反函數算出這些值，已與標準卡方表核對到小數第二位。</p>
+
+<h2>手算：JESD47I 的 HTOL 樣本</h2>
+<p>JESD47I 的 HTOL 列寫 3 批共 77 顆 × 3 = <b>231 顆</b>、1000 小時、0 顆失效。用階段 1 的 AF = 77.7（0.7 eV，125 → 55 °C）：</p>
+<ul>
+<li>等效元件小時 = 231 × 1000 × 77.7 ≈ <b>1.79 × 10⁷</b> 小時（平均每顆約 8.9 年）。</li>
+<li>60% 信心：1.83 / (2 × 1.79×10⁷) × 10⁹ ≈ <b>51 FIT</b>。</li>
+<li>90% 信心：4.61 / (2 × 1.79×10⁷) × 10⁹ ≈ <b>128 FIT</b>。</li>
+<li>如果壞了 1 顆：60% 約 <b>113 FIT</b>、90% 約 <b>217 FIT</b>。</li>
+</ul>
+<p>所以「HTOL 0 顆壞」能說出口的是：在這組 E<sub>a</sub> 假設下，有 60% 信心失效率不高於約 51 FIT。<b>這是模型輸出，不是量測值</b>，
+而且對 E<sub>a</sub> 很敏感（階段 6）。</p>
+
+</div>
+<div lang="en">
+<p class="eyebrow">Stage 3 / 7 · From samples to FIT</p>
+<h1>231 units, 1000 hours, 0 failures — what's the failure rate?</h1>
+<p class="lede">Zero failures doesn't mean a failure rate of zero; it only means "too few samples to see any". What statistics can say is that at a given <b>confidence level</b>, the failure rate is <b>no higher than</b> some bound.
+That bound comes from the chi-square distribution, usually expressed in <b>FIT</b> (failures per 10⁹ device-hours).</p>
+
+<div class="eq"><span class="lbl">Failure-rate upper bound (constant-rate assumption)</span>
+λ<sub>upper</sub> = χ²(CL, 2r + 2) / ( 2 · N · t · AF ) &nbsp;&nbsp; FIT = λ<sub>upper</sub> × 10⁹
+<span class="say">N = sample size, t = stress hours, AF = acceleration factor, r = number of failures, CL = confidence level. N·t·AF is the <b>equivalent use device-hours</b>.
+ADI's and Renesas's public reliability-calculation notes both use this form; Renesas says 60% confidence is the industry convention for published failure rates, and ADI lists both 60% and 90%.</span></div>
+
+<h2>Chi-square quick reference</h2>
+<table class="tbl-sm"><thead><tr><th>Failures r</th><th class="n">DoF 2r+2</th><th class="n">χ² (60%)</th><th class="n">χ² (90%)</th></tr></thead><tbody>
+<tr><td>0</td><td class="n">2</td><td class="n">1.83</td><td class="n">4.61</td></tr>
+<tr><td>1</td><td class="n">4</td><td class="n">4.04</td><td class="n">7.78</td></tr>
+<tr><td>2</td><td class="n">6</td><td class="n">6.21</td><td class="n">10.64</td></tr>
+</tbody></table>
+<p class="note">This site computes these values with its own inverse chi-square function; they match standard chi-square tables to two decimals.</p>
+
+<h2>Worked example: the JESD47I HTOL sample</h2>
+<p>JESD47I's HTOL row specifies 3 lots of 77 units, <b>231 units</b> in total, for 1000 hours with 0 failures. Using the stage 1 AF of 77.7 (0.7 eV, 125 → 55 °C):</p>
+<ul>
+<li>Equivalent device-hours = 231 × 1000 × 77.7 ≈ <b>1.79 × 10⁷</b> hours (about 8.9 years per unit).</li>
+<li>60% confidence: 1.83 / (2 × 1.79×10⁷) × 10⁹ ≈ <b>51 FIT</b>.</li>
+<li>90% confidence: 4.61 / (2 × 1.79×10⁷) × 10⁹ ≈ <b>128 FIT</b>.</li>
+<li>With 1 failure: about <b>113 FIT</b> at 60% and <b>217 FIT</b> at 90%.</li>
+</ul>
+<p>So what "0 failures in HTOL" lets you say is: under this E<sub>a</sub> assumption, you're 60% confident the failure rate is no higher than about 51 FIT. <b>This is a model output, not a measurement</b>,
+and it is very sensitive to E<sub>a</sub> (stage 6).</p>
+
+</div>
+<div lang="zh-Hant"><h2>互動：FIT 上限計算器</h2></div><div lang="en"><h2>Interactive: FIT upper-bound calculator</h2></div>
+<div class="card">
+<div class="ctrls">
+<div class="ctrl"><label for="N3"><span lang="zh-Hant">樣本數 N（顆）</span><span lang="en">Sample size N (units)</span></label>
+  <div class="row"><input type="range" id="N3" min="22" max="2000" step="1" value="231"><span class="val" id="v_N3">231</span></div></div>
+<div class="ctrl"><label for="t3"><span lang="zh-Hant">應力時數 t（小時）</span><span lang="en">Stress time t (hours)</span></label>
+  <div class="row"><input type="range" id="t3" min="48" max="3000" step="1" value="1000"><span class="val" id="v_t3">1000</span></div></div>
+<div class="ctrl"><label for="AF3"><span lang="zh-Hant">加速因子 AF</span><span lang="en">Acceleration factor AF</span></label>
+  <div class="row"><input type="range" id="AF3" min="1" max="500" step="0.1" value="77.7"><span class="val" id="v_AF3">77.7</span></div></div>
+<div class="ctrl"><label for="r3"><span lang="zh-Hant">失效顆數 r</span><span lang="en">Failures r</span></label>
+  <div class="row"><input type="range" id="r3" min="0" max="10" step="1" value="0"><span class="val" id="v_r3">0</span></div></div>
+<div class="ctrl"><label for="cl3"><span lang="zh-Hant">信心水準</span><span lang="en">Confidence level</span></label>
+<div class="row"><select id="cl3" style="font:inherit;font-size:14.5px;padding:5px 8px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--ink);width:100%"><option value="0.6">60%</option><option value="0.9">90%</option><option value="0.95">95%</option></select></div></div>
+</div>
+<div class="tiles" style="margin-top:14px">
+<div class="tile"><div class="k"><span lang="zh-Hant">等效使用元件小時</span><span lang="en">Equivalent use device-hours</span></div><div class="v" id="o3H">—</div></div>
+<div class="tile"><div class="k"><span lang="zh-Hant">χ²(CL, 2r+2)</span><span lang="en">χ²(CL, 2r+2)</span></div><div class="v" id="o3C">—</div></div>
+<div class="tile hl"><div class="k"><span lang="zh-Hant">FIT 上限（模型輸出）</span><span lang="en">FIT upper bound (model output)</span></div><div class="v" id="o3F">—</div></div>
+<div class="tile"><div class="k"><span lang="zh-Hant">對應 MTTF 下限（年）</span><span lang="en">Corresponding MTTF lower bound (years)</span></div><div class="v" id="o3M">—</div></div>
+</div>
+<p class="note" lang="zh-Hant" style="margin-top:10px">MTTF 下限 = 1 / λ<sub>上限</sub>，只在失效率固定的假設下有意義，不是元件的壽命。</p>
+<p class="note" lang="en" style="margin-top:10px">MTTF lower bound = 1 / λ<sub>upper</sub>; it only means something under the constant-failure-rate assumption and is not the device's lifetime.</p>
+</div>
+<div lang="zh-Hant">
+
+<div class="key"><div class="t">兩個常被忽略的點</div>
+<p style="margin:0">一、<b>信心水準要跟數字一起講</b>。同一份資料，60% 與 90% 可以差 2.5 倍；JESD47I 對 ELFR 用 60%，對引用通用資料（generic data）用 90%。
+二、這條公式假設<b>失效率固定</b>（指數分布），也就是 JESD85A 的適用範圍。耗損型機制（TDDB、EM、NBTI、HCI）的失效率會隨時間上升，
+用這條公式外推它們的壽命分布是用錯工具 —— 階段 4 和 6 會展開。</p></div>
+
+<div class="quiz"><h3>檢查你懂了嗎</h3>
+<details><summary>樣本加倍，FIT 上限會變一半嗎？</summary>
+<div class="a">在 0 顆失效的情況下會：χ² 不變，分母的 N·t 加倍，上限剛好減半。但如果加倍後多壞了 1 顆，χ² 從 1.83 變 4.04（60%），上限反而只下降一點。
+所以「多測一點」能壓低多少上限，取決於多測的那些會不會壞。</div></details>
+<details><summary>ADI 為什麼提醒小樣本的 FIT 會「人為偏高」？</summary>
+<div class="a">因為 0 顆失效時上限完全由 χ²/(2·N·t·AF) 決定，N 小就讓上限很大，跟元件實際有多可靠無關。
+這個數字描述的是<b>你的資料能證明到多好</b>，不是元件本身有多好。</div></details>
+</div>
+
+<div class="pager"><a class="prev" href="accel-2-factors.html"><div class="d">← 上一課 · 階段 2</div><div class="t">加速因子家族</div></a><a class="next" href="accel-4-multi.html"><div class="d">下一課 · 階段 4 →</div><div class="t">多機制合成</div></a></div>
+<div class="foot"><b>模型範圍</b>：本模組的加速因子與 FIT 公式取自 NIST/SEMATECH e-Handbook、JEDEC JESD47I 與半導體廠公開的可靠度計算說明；E<sub>a</sub>、電壓係數、濕度與溫度循環指數都是<b>你輸入的參數或文獻示意值，不是任何製程的實測資料</b>。卡方失效率上限假設失效率固定（JESD85A 的適用範圍），不能直接拿來外推耗損型失效（TDDB、EM、NBTI、HCI）的壽命分布。標「待查證」的數字沒有找到可公開核對的原文，請勿引用。<br><b>隱私</b>：純靜態頁面，全部運算在你的瀏覽器本機執行 —— 無後端、無 cookie、無追蹤。教育用途，使用者自負驗證責任。</div>
+</div>
+<div lang="en">
+
+<div class="key"><div class="t">Two points that often get dropped</div>
+<p style="margin:0">First, <b>always quote the confidence level with the number</b>. The same data can differ by 2.5× between 60% and 90%; JESD47I uses 60% for ELFR and 90% when citing generic data.
+Second, this formula assumes a <b>constant failure rate</b> (exponential distribution) — the scope of JESD85A. Wear-out mechanisms (TDDB, EM, NBTI, HCI) have failure rates that rise with time,
+and using this formula to extrapolate their lifetime distributions is the wrong tool — stages 4 and 6 cover this.</p></div>
+
+<div class="quiz"><h3>Check your understanding</h3>
+<details><summary>If you double the sample size, does the FIT bound halve?</summary>
+<div class="a">With zero failures, yes: χ² stays the same and N·t in the denominator doubles, so the bound halves exactly. But if the doubled sample produces one more failure, χ² goes from 1.83 to 4.04 (60%) and the bound drops only a little.
+How much testing more lowers the bound depends on whether the extra units fail.</div></details>
+<details><summary>Why does ADI warn that small samples give "artificially high" FIT?</summary>
+<div class="a">Because with zero failures the bound is set entirely by χ²/(2·N·t·AF); a small N makes the bound large regardless of how reliable the part really is.
+The number describes <b>how good your data can prove the part to be</b>, not how good the part is.</div></details>
+</div>
+
+<div class="pager"><a class="prev" href="accel-2-factors.html"><div class="d">← Previous · Stage 2</div><div class="t">The acceleration-factor family</div></a><a class="next" href="accel-4-multi.html"><div class="d">Next · Stage 4 →</div><div class="t">Combining mechanisms</div></a></div>
+<div class="foot"><b>Model scope</b>: this module's acceleration-factor and FIT formulas come from the NIST/SEMATECH e-Handbook, JEDEC JESD47I, and publicly posted reliability-calculation notes from chip vendors; E<sub>a</sub>, the voltage coefficient, and the humidity and thermal-cycling exponents are <b>parameters you enter or illustrative literature values — not measured data from any process</b>. The chi-square failure-rate bound assumes a constant failure rate (the scope of JESD85A) and cannot be used directly to extrapolate lifetime distributions of wear-out mechanisms (TDDB, EM, NBTI, HCI). Numbers marked "to be verified" could not be checked against a publicly available original — don't cite them.<br><b>Privacy</b>: a purely static page — everything runs locally in your browser. No backend, no cookies, no tracking. For education only; verify independently before relying on it.</div>
+</div>
+
+</div>
+<script src="nav_core.js"></script>
+<script src="i18n_core.js"></script>
+<script src="accel_core.js"></script>
+<script>
+(function(){
+var ids=['N3','t3','AF3','r3'], el={};
+ids.forEach(function(i){el[i]=document.getElementById(i);});
+var cl=document.getElementById('cl3');
+function sci(x){ return x>=1e5? x.toExponential(2) : x.toFixed(0); }
+function upd(){
+  var N=+el.N3.value,t=+el.t3.value,AF=+el.AF3.value,r=+el.r3.value,c=+cl.value;
+  document.getElementById('v_N3').textContent=N;
+  document.getElementById('v_t3').textContent=t;
+  document.getElementById('v_AF3').textContent=AF.toFixed(1);
+  document.getElementById('v_r3').textContent=r;
+  var H=N*t*AF, chi=ACCEL.chi2inv(c,2*r+2), fit=ACCEL.fitUpper(r,H,c);
+  document.getElementById('o3H').textContent=sci(H);
+  document.getElementById('o3C').textContent=chi.toFixed(2);
+  document.getElementById('o3F').textContent=fit>=100? fit.toFixed(0) : fit.toFixed(1);
+  var mttfY=1e9/fit/8760;
+  document.getElementById('o3M').textContent=mttfY>=1000? mttfY.toExponential(2) : mttfY.toFixed(0);
+}
+ids.forEach(function(i){el[i].addEventListener('input',upd);});
+cl.addEventListener('change',upd);
+window.__rebuild=upd; upd();
+})();
+</script>
+<script src="numin_core.js"></script>
+</body>
+</html>

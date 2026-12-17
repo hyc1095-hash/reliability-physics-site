@@ -40,6 +40,14 @@ index.html              首頁（機制選單 + HCI vs TDDB 對照表）
 │  ├─ em-3-blech        階段 3：Blech 長度（短導線免疫效應）
 │  └─ em-4-spec         階段 4：統計外推與防治（wide-narrow rule、redundant via）
 ├─ coupling.html        自我發熱與機制耦合（把 HCI/NBTI/TDDB/EM 的溫度活化能放回同一張表）
+├─ accel.html           加速模型與壽命外推課程地圖
+│  ├─ accel-1-intuition    階段 1：直覺（HTOL 1000 小時 ≈ 9 年的由來）
+│  ├─ accel-2-factors      階段 2：加速因子家族（Arrhenius、電壓、Peck、Coffin-Manson）
+│  ├─ accel-3-fit          階段 3：從樣本到 FIT（卡方上限）
+│  ├─ accel-4-multi        階段 4：多機制合成（失效率相加、浴缸曲線）
+│  ├─ accel-5-spec         階段 5：規格與查證狀態（JESD47、JESD22-A108、JESD85、JESD91、JEP122）
+│  ├─ accel-6-pitfalls     階段 6：外推的陷阱
+│  └─ accel-7-playground   階段 7：可調模型（整條鏈＋樣本數反推）
 └─ tools.html           HCI 負載電阻與 AC 交叉點工具（獨立單檔）
 ```
 
@@ -84,6 +92,9 @@ python3 build_hub.py       # 首頁
 修改時需直接編輯對應 HTML。互動模型（R-D 時間律、Black 方程式、Blech 長度、自我發熱耦合）為簡化教學模型，
 未接入 `core_model.js` 的 HCI 物理核心，也未做元件級校準；EM 材料活化能表已逐項查證來源，
 其餘互動工具的參數請視為文獻常見量級，不是實測值。
+
+`accel*.html`（8 頁）同樣是手動維護的頁面，共用計算放在 `accel_core.js`（Arrhenius、電壓、Peck、Coffin-Manson 加速因子、卡方反函數、FIT 上限、樣本數反推）。
+`accel-5-spec.html` 的「來源與查證狀態」表列出每個數字的出處；標「待查證」的項目沒有找到可公開核對的原文。
 
 ### TDDB 階段 3（陷阱尺寸）與階段重新編號
 

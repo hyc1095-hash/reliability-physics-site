@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Arrhenius、電壓冪次律／指數模型、Peck 濕度模型、Coffin-Manson 溫度循環模型，附手算例題與參數來源。">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="階段 2 · 加速因子家族">
+<meta property="og:description" content="四種應力、四個模型，每個參數各自從哪裡來。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a78d6'/%3E%3Ccircle cx='11' cy='19' r='3' fill='%23fff'/%3E%3Cpath d='M15 17 L26 8' stroke='%23eb6834' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M4 25 L28 25' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>階段 2 · 加速因子家族 · 半導體可靠度物理</title>
+<link rel="stylesheet" href="core.css">
+</head>
+<body>
+<div class="nav"><div class="in"><a class="brand" href="index.html"><svg width='22' height='22' viewBox='0 0 32 32' aria-hidden='true'><rect width='32' height='32' rx='7' fill='#13293f'/><rect x='10' y='10' width='12' height='12' rx='1.5' fill='none' stroke='#5ecbe6' stroke-width='1.8'/><circle cx='16' cy='16' r='1.6' fill='#eb6834'/><path d='M13 10 V6 M19 10 V6 M13 22 V26 M19 22 V26 M10 13 H6 M10 19 H6 M22 13 H26 M22 19 H26' stroke='#5ecbe6' stroke-width='1.8' stroke-linecap='round'/></svg> 可靠度物理</a><span class="modtag">外推 · 加速模型</span><div class="steps"><a href="accel.html"><span class="n">0</span>課程地圖</a><a href="accel-1-intuition.html"><span class="n">1</span>直覺</a><a href="accel-2-factors.html" aria-current="page"><span class="n">2</span>加速因子家族</a><a href="accel-3-fit.html"><span class="n">3</span>從樣本到 FIT</a><a href="accel-4-multi.html"><span class="n">4</span>多機制合成</a><a href="accel-5-spec.html"><span class="n">5</span>規格</a><a href="accel-6-pitfalls.html"><span class="n">6</span>外推的陷阱</a><a href="accel-7-playground.html"><span class="n">7</span>可調模型</a></div><button class="tg" id="themeBtn" title="切換深色 / 淺色">◐</button><button class="tg" id="langBtn" title="Switch language / 切換語言">中 / EN</button></div><div class="prog"><i style="width:29%"></i></div></div>
+<div class="wrap">
+
+<div lang="zh-Hant">
+<p class="eyebrow">階段 2 / 7 · 加速因子家族</p>
+<h1>四種應力，四個模型，參數各自從哪裡來</h1>
+<p class="lede">溫度、電壓、濕度、溫度循環各有一個常用的加速模型。形式都不難，<b>難的是參數</b>：
+E<sub>a</sub>、電壓係數、濕度指數、循環指數都跟失效機制綁在一起，換一個機制就要換一組。
+這一頁每個模型附一個手算例題，並標明哪些數字有公開來源、哪些沒有。</p>
+
+<div class="eq"><span class="lbl">溫度：Arrhenius</span>
+AF<sub>T</sub> = exp[ (E<sub>a</sub> / k) · ( 1/T<sub>use</sub> − 1/T<sub>stress</sub> ) ]
+<span class="say">k = 8.617×10⁻⁵ eV/K，溫度用絕對溫度。NIST e-Handbook 寫 E<sub>a</sub>（它記作 ΔH）「通常介於 0.3 或 0.4 到 1.5，甚至更高」。
+<b>手算</b>：25 → 125 °C，E<sub>a</sub> = 0.5 eV 時 AF ≈ 133；E<sub>a</sub> = 1.0 eV 時 AF ≈ 17,600
+（NIST 寫 133 與 17,597；本站算出 132.7 與 17,607，差異來自溫度換算與 k 的取位）。</span></div>
+
+<div class="eq"><span class="lbl">電壓：冪次律或指數模型</span>
+AF<sub>V</sub> = ( V<sub>stress</sub> / V<sub>use</sub> )<sup>n</sup> &nbsp;或&nbsp; AF<sub>V</sub> = exp[ γ · ( V<sub>stress</sub> − V<sub>use</sub> ) ]
+<span class="say">NIST 8.1.5.3 列了這兩種形式（壽命 ∝ V<sup>−β</sup> 與 ∝ e<sup>−BV</sup>），沒有給典型參數。JESD47I 在 HTOL 註腳寫「電壓加速模型請參考 JEP122」。
+n、γ 隨機制差很多（TDDB 光是模型形式就有分歧，見 <a href="tddb-4-model.html">TDDB 階段 4</a>），本站<b>不提供通用預設值</b> <span class="badge warn">待查證</span>。
+<b>算術示意</b>（γ 為假設值，不是文獻值）：γ = 2 /V、V<sub>stress</sub> 比 V<sub>use</sub> 高 0.3 V → AF<sub>V</sub> = e<sup>0.6</sup> ≈ 1.82。</span></div>
+
+<div class="eq"><span class="lbl">濕度：Peck</span>
+AF<sub>RH</sub> = ( RH<sub>stress</sub> / RH<sub>use</sub> )<sup>n</sup> · exp[ (E<sub>a</sub> / k) · ( 1/T<sub>use</sub> − 1/T<sub>stress</sub> ) ]
+<span class="say">Peck 在 IRPS 1986〈Comprehensive Model for Humidity Testing Correlation〉回歸得到 <b>n = 2.66</b>（論文寫成壽命 ∝ RH<sup>−2.66</sup>）、<b>E<sub>a</sub> = 0.79 eV</b>。
+<b>手算</b>：85 °C／85% RH 對 30 °C／60% RH → 濕度項 (85/60)<sup>2.66</sup> ≈ 2.53，溫度項 ≈ 104，<b>AF ≈ 263</b>（模型輸出）。</span></div>
+
+<div class="eq"><span class="lbl">溫度循環：Coffin-Manson</span>
+AF<sub>TC</sub> = ( ΔT<sub>stress</sub> / ΔT<sub>use</sub> )<sup>β</sup>
+<span class="say">NIST 8.1.5.3 的完整形式是 N<sub>f</sub> = A · f<sup>−α</sup> · ΔT<sup>−β</sup> · G(T<sub>max</sub>)，並寫典型值「α 約 −1/3、β 約 2、G 裡的 ΔH 約 1.25」。
+不同材料（焊料、金屬、脆性材料）各自的 β 範圍，本站還沒找到可核對的公開原文 <span class="badge warn">待查證</span>。
+<b>手算</b>（β = 2）：−40～125 °C 循環（ΔT = 165）對現場 ΔT = 50 → (165/50)² ≈ <b>10.9</b>。</span></div>
+
+<div class="key"><div class="t">四個模型的共同點</div>
+<p style="margin:0">形式都是「應力比的冪次」或「應力差的指數」，所以<b>參數一錯，誤差是乘上去的</b>，不是加上去的。
+還有一個隱含假設：多種應力同時加時，總 AF 直接相乘（AF<sub>T</sub> × AF<sub>V</sub>），等於假設兩種應力彼此獨立。
+NIST 的溫度／電壓模型正是這種乘積形式；但如果某個機制的電壓係數本身隨溫度變（NIST 的 Eyring 一般式就允許這種交互項），直接相乘就會有偏差。</p></div>
+
+</div>
+<div lang="en">
+<p class="eyebrow">Stage 2 / 7 · The acceleration-factor family</p>
+<h1>Four stresses, four models, and where each parameter comes from</h1>
+<p class="lede">Temperature, voltage, humidity, and thermal cycling each have a commonly used acceleration model. The forms are easy; <b>the parameters are the hard part</b>:
+E<sub>a</sub>, the voltage coefficient, the humidity exponent, and the cycling exponent are all tied to a failure mechanism, and a different mechanism needs a different set.
+Each model below comes with a worked example, and each number is marked by whether it has a public source.</p>
+
+<div class="eq"><span class="lbl">Temperature: Arrhenius</span>
+AF<sub>T</sub> = exp[ (E<sub>a</sub> / k) · ( 1/T<sub>use</sub> − 1/T<sub>stress</sub> ) ]
+<span class="say">k = 8.617×10⁻⁵ eV/K, temperatures in kelvin. The NIST e-Handbook says E<sub>a</sub> (which it writes as ΔH) "typically ranges from 0.3 or 0.4 up to 1.5, or even higher".
+<b>Worked example</b>: 25 → 125 °C gives AF ≈ 133 at E<sub>a</sub> = 0.5 eV and AF ≈ 17,600 at E<sub>a</sub> = 1.0 eV
+(NIST gives 133 and 17,597; this site computes 132.7 and 17,607 — the difference comes from temperature conversion and rounding of k).</span></div>
+
+<div class="eq"><span class="lbl">Voltage: power law or exponential</span>
+AF<sub>V</sub> = ( V<sub>stress</sub> / V<sub>use</sub> )<sup>n</sup> &nbsp;or&nbsp; AF<sub>V</sub> = exp[ γ · ( V<sub>stress</sub> − V<sub>use</sub> ) ]
+<span class="say">NIST 8.1.5.3 lists both forms (life ∝ V<sup>−β</sup> and ∝ e<sup>−BV</sup>) without typical parameters. JESD47I's HTOL footnote says to "refer to JEP122 for voltage acceleration models".
+n and γ vary widely by mechanism (for TDDB even the model form is disputed — see <a href="tddb-4-model.html">TDDB stage 4</a>), so this site <b>gives no generic default</b> <span class="badge warn">To be verified</span>.
+<b>Arithmetic illustration</b> (γ is an assumed value, not a literature value): γ = 2 /V with V<sub>stress</sub> 0.3 V above V<sub>use</sub> → AF<sub>V</sub> = e<sup>0.6</sup> ≈ 1.82.</span></div>
+
+<div class="eq"><span class="lbl">Humidity: Peck</span>
+AF<sub>RH</sub> = ( RH<sub>stress</sub> / RH<sub>use</sub> )<sup>n</sup> · exp[ (E<sub>a</sub> / k) · ( 1/T<sub>use</sub> − 1/T<sub>stress</sub> ) ]
+<span class="say">Peck's IRPS 1986 paper "Comprehensive Model for Humidity Testing Correlation" fitted <b>n = 2.66</b> (written as life ∝ RH<sup>−2.66</sup>) and <b>E<sub>a</sub> = 0.79 eV</b>.
+<b>Worked example</b>: 85 °C / 85% RH against 30 °C / 60% RH → humidity term (85/60)<sup>2.66</sup> ≈ 2.53, temperature term ≈ 104, <b>AF ≈ 263</b> (model output).</span></div>
+
+<div class="eq"><span class="lbl">Thermal cycling: Coffin-Manson</span>
+AF<sub>TC</sub> = ( ΔT<sub>stress</sub> / ΔT<sub>use</sub> )<sup>β</sup>
+<span class="say">NIST 8.1.5.3 gives the full form N<sub>f</sub> = A · f<sup>−α</sup> · ΔT<sup>−β</sup> · G(T<sub>max</sub>), with typical values "α around −1/3, β around 2, and ΔH in G around 1.25".
+Material-specific β ranges (solder, metals, brittle materials) haven't been checked against a public original yet <span class="badge warn">To be verified</span>.
+<b>Worked example</b> (β = 2): −40 to 125 °C cycling (ΔT = 165) against a field ΔT of 50 → (165/50)² ≈ <b>10.9</b>.</span></div>
+
+<div class="key"><div class="t">What all four models share</div>
+<p style="margin:0">Each is either "a power of a stress ratio" or "an exponential of a stress difference", so <b>a wrong parameter multiplies the error</b> rather than adding to it.
+There's also a hidden assumption: when several stresses are applied together, the total AF is the plain product (AF<sub>T</sub> × AF<sub>V</sub>), which assumes the stresses act independently.
+NIST's temperature/voltage models have exactly this product form; but if a mechanism's voltage coefficient itself changes with temperature (the general Eyring form allows such an interaction term), the plain product will be off.</p></div>
+
+</div>
+<div lang="zh-Hant"><h2>互動：溫度 × 電壓的合成加速因子</h2></div><div lang="en"><h2>Interactive: combined temperature × voltage acceleration</h2></div>
+<div class="card">
+<div class="ctrls">
+<div class="ctrl"><label for="Ea2"><span lang="zh-Hant">活化能 E<sub>a</sub>（eV）</span><span lang="en">Activation energy E<sub>a</sub> (eV)</span></label>
+  <div class="row"><input type="range" id="Ea2" min="0.3" max="1.5" step="0.01" value="0.7"><span class="val" id="v_Ea2">0.70</span></div></div>
+<div class="ctrl"><label for="Ts2"><span lang="zh-Hant">應力溫度（°C）</span><span lang="en">Stress temperature (°C)</span></label>
+  <div class="row"><input type="range" id="Ts2" min="85" max="175" step="1" value="125"><span class="val" id="v_Ts2">125</span></div></div>
+<div class="ctrl"><label for="Tu2"><span lang="zh-Hant">使用溫度（°C）</span><span lang="en">Use temperature (°C)</span></label>
+  <div class="row"><input type="range" id="Tu2" min="25" max="105" step="1" value="55"><span class="val" id="v_Tu2">55</span></div></div>
+<div class="ctrl"><label for="Vu2"><span lang="zh-Hant">使用電壓 V<sub>use</sub>（V）</span><span lang="en">Use voltage V<sub>use</sub> (V)</span></label>
+  <div class="row"><input type="range" id="Vu2" min="0.5" max="5" step="0.01" value="1.0"><span class="val" id="v_Vu2">1.00</span></div></div>
+<div class="ctrl"><label for="Vs2"><span lang="zh-Hant">應力電壓 V<sub>stress</sub>（V）</span><span lang="en">Stress voltage V<sub>stress</sub> (V)</span></label>
+  <div class="row"><input type="range" id="Vs2" min="0.5" max="6" step="0.01" value="1.0"><span class="val" id="v_Vs2">1.00</span></div></div>
+<div class="ctrl"><label for="g2"><span lang="zh-Hant">電壓係數（γ 單位 /V；n 無單位）</span><span lang="en">Voltage coefficient (γ in /V; n unitless)</span></label>
+  <div class="row"><input type="range" id="g2" min="0" max="40" step="0.1" value="0"><span class="val" id="v_g2">0.0</span></div></div>
+<div class="ctrl"><label for="m2"><span lang="zh-Hant">電壓模型</span><span lang="en">Voltage model</span></label>
+<div class="row"><select id="m2" style="font:inherit;font-size:14.5px;padding:5px 8px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--ink);width:100%"><option value="exp">exp[γ·(Vs − Vu)]</option><option value="pow">(Vs / Vu)^n</option></select></div></div>
+</div>
+<div class="tiles" style="margin-top:14px">
+<div class="tile"><div class="k"><span lang="zh-Hant">AF<sub>T</sub>（溫度）</span><span lang="en">AF<sub>T</sub> (temperature)</span></div><div class="v" id="o2T">—</div></div>
+<div class="tile"><div class="k"><span lang="zh-Hant">AF<sub>V</sub>（電壓）</span><span lang="en">AF<sub>V</sub> (voltage)</span></div><div class="v" id="o2V">—</div></div>
+<div class="tile hl"><div class="k"><span lang="zh-Hant">總 AF = AF<sub>T</sub> × AF<sub>V</sub>（模型輸出）</span><span lang="en">Total AF = AF<sub>T</sub> × AF<sub>V</sub> (model output)</span></div><div class="v" id="o2A">—</div></div>
+</div>
+<p class="note" lang="zh-Hant" style="margin-top:10px">電壓係數預設 0（不算電壓加速），因為本站沒有可核對的通用值；請填入你自己機制的值。
+總 AF 直接相乘，假設溫度與電壓兩種應力互相獨立。</p>
+<p class="note" lang="en" style="margin-top:10px">The voltage coefficient defaults to 0 (no voltage acceleration) because this site has no checkable generic value; enter your own mechanism's value.
+The total AF is a plain product, assuming the temperature and voltage stresses act independently.</p>
+</div>
+<div lang="zh-Hant">
+
+<div class="quiz"><h3>檢查你懂了嗎</h3>
+<details><summary>為什麼 Peck 模型的溫度項跟 Arrhenius 一模一樣，卻要用 0.79 eV 而不是 HTOL 常用的 0.7 eV？</summary>
+<div class="a">因為 E<sub>a</sub> 屬於<b>失效機制</b>，不屬於模型。Peck 的 0.79 eV 是他回歸濕度測試資料得到的值；
+HTOL 註腳裡的 0.7 eV 是 JESD47I 拿來示範換算的「表觀活化能」。兩個數字描述的是不同的失效，混用就等於把一個機制的加速因子套到另一個機制上。</div></details>
+<details><summary>電壓加速為什麼本站不給預設值？</summary>
+<div class="a">因為找不到一個「通用」且可公開核對的數字。電壓加速強烈依賴機制與模型形式（冪次律 vs 指數、TDDB 的 E 與 1/E 之爭），
+同一組資料用不同形式外推可以差好幾個數量級。這類參數應該來自你自己製程的實測或 JEP122 等文件，而不是教材裡的一個預設值。</div></details>
+<details><summary>Coffin-Manson 的 AF 跟溫度高低有關嗎？</summary>
+<div class="a">最簡形式只看溫差 ΔT，不看絕對溫度。但 NIST 的完整形式多了循環頻率項 f<sup>−α</sup> 和最高溫度項 G(T<sub>max</sub>)，
+也就是說，同樣 ΔT = 100 °C，從 −40 到 60 °C 跟從 25 到 125 °C 不一定等價。只用 ΔT 項是簡化。</div></details>
+</div>
+
+<div class="pager"><a class="prev" href="accel-1-intuition.html"><div class="d">← 上一課 · 階段 1</div><div class="t">直覺</div></a><a class="next" href="accel-3-fit.html"><div class="d">下一課 · 階段 3 →</div><div class="t">從樣本到 FIT</div></a></div>
+<div class="foot"><b>模型範圍</b>：本模組的加速因子與 FIT 公式取自 NIST/SEMATECH e-Handbook、JEDEC JESD47I 與半導體廠公開的可靠度計算說明；E<sub>a</sub>、電壓係數、濕度與溫度循環指數都是<b>你輸入的參數或文獻示意值，不是任何製程的實測資料</b>。卡方失效率上限假設失效率固定（JESD85A 的適用範圍），不能直接拿來外推耗損型失效（TDDB、EM、NBTI、HCI）的壽命分布。標「待查證」的數字沒有找到可公開核對的原文，請勿引用。<br><b>隱私</b>：純靜態頁面，全部運算在你的瀏覽器本機執行 —— 無後端、無 cookie、無追蹤。教育用途，使用者自負驗證責任。</div>
+</div>
+<div lang="en">
+
+<div class="quiz"><h3>Check your understanding</h3>
+<details><summary>Peck's temperature term is identical to Arrhenius — so why 0.79 eV instead of the 0.7 eV common in HTOL?</summary>
+<div class="a">Because E<sub>a</sub> belongs to the <b>failure mechanism</b>, not to the model. Peck's 0.79 eV came from his regression on humidity-test data;
+the 0.7 eV in the HTOL footnote is the "apparent activation energy" JESD47I uses to illustrate the conversion. They describe different failures, and mixing them applies one mechanism's acceleration to another.</div></details>
+<details><summary>Why doesn't this site give a default for voltage acceleration?</summary>
+<div class="a">Because there's no "generic", publicly checkable number. Voltage acceleration depends heavily on the mechanism and the model form (power law vs. exponential, TDDB's E vs. 1/E debate),
+and the same data extrapolated with different forms can differ by orders of magnitude. These parameters should come from your own process data or documents like JEP122, not from a default in a course.</div></details>
+<details><summary>Does Coffin-Manson's AF depend on the absolute temperature?</summary>
+<div class="a">The simplest form only looks at ΔT. But NIST's full form adds a cycling-frequency term f<sup>−α</sup> and a maximum-temperature term G(T<sub>max</sub>),
+so the same ΔT = 100 °C from −40 to 60 °C isn't necessarily equivalent to 25 to 125 °C. Using only the ΔT term is a simplification.</div></details>
+</div>
+
+<div class="pager"><a class="prev" href="accel-1-intuition.html"><div class="d">← Previous · Stage 1</div><div class="t">Intuition</div></a><a class="next" href="accel-3-fit.html"><div class="d">Next · Stage 3 →</div><div class="t">From samples to FIT</div></a></div>
+<div class="foot"><b>Model scope</b>: this module's acceleration-factor and FIT formulas come from the NIST/SEMATECH e-Handbook, JEDEC JESD47I, and publicly posted reliability-calculation notes from chip vendors; E<sub>a</sub>, the voltage coefficient, and the humidity and thermal-cycling exponents are <b>parameters you enter or illustrative literature values — not measured data from any process</b>. The chi-square failure-rate bound assumes a constant failure rate (the scope of JESD85A) and cannot be used directly to extrapolate lifetime distributions of wear-out mechanisms (TDDB, EM, NBTI, HCI). Numbers marked "to be verified" could not be checked against a publicly available original — don't cite them.<br><b>Privacy</b>: a purely static page — everything runs locally in your browser. No backend, no cookies, no tracking. For education only; verify independently before relying on it.</div>
+</div>
+
+</div>
+<script src="nav_core.js"></script>
+<script src="i18n_core.js"></script>
+<script src="accel_core.js"></script>
+<script>
+(function(){
+var ids=['Ea2','Ts2','Tu2','Vu2','Vs2','g2'], el={};
+ids.forEach(function(i){el[i]=document.getElementById(i);});
+var m=document.getElementById('m2');
+function fmt(x){ return x>=1e5||x<1e-2? x.toExponential(2) : x>=100? x.toFixed(0) : x>=10? x.toFixed(1) : x.toFixed(2); }
+function upd(){
+  var Ea=+el.Ea2.value,Ts=+el.Ts2.value,Tu=+el.Tu2.value,Vu=+el.Vu2.value,Vs=+el.Vs2.value,g=+el.g2.value;
+  document.getElementById('v_Ea2').textContent=Ea.toFixed(2);
+  document.getElementById('v_Ts2').textContent=Ts.toFixed(0);
+  document.getElementById('v_Tu2').textContent=Tu.toFixed(0);
+  document.getElementById('v_Vu2').textContent=Vu.toFixed(2);
+  document.getElementById('v_Vs2').textContent=Vs.toFixed(2);
+  document.getElementById('v_g2').textContent=g.toFixed(1);
+  var aT=ACCEL.afArrhenius(Ea,Tu,Ts);
+  var aV= m.value==='exp'? ACCEL.afVoltExp(g,Vu,Vs) : ACCEL.afVoltPow(g,Vu,Vs);
+  document.getElementById('o2T').textContent=fmt(aT);
+  document.getElementById('o2V').textContent=fmt(aV);
+  document.getElementById('o2A').textContent=fmt(aT*aV);
+}
+ids.forEach(function(i){el[i].addEventListener('input',upd);});
+m.addEventListener('change',upd);
+window.__rebuild=upd; upd();
+})();
+</script>
+<script src="numin_core.js"></script>
+</body>
+</html>

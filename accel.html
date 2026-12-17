@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="加速模型與壽命外推循序教學：Arrhenius、電壓、Peck、Coffin-Manson 加速因子，卡方 FIT 上限，多機制合成，JEDEC JESD47／JESD22-A108／JESD85／JESD91，外推陷阱與可調模型。">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="課程地圖 · 加速模型與壽命外推">
+<meta property="og:description" content="從加速因子到 FIT 上限，七個階段把 HTOL 的數字讀懂。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a78d6'/%3E%3Ccircle cx='11' cy='19' r='3' fill='%23fff'/%3E%3Cpath d='M15 17 L26 8' stroke='%23eb6834' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M4 25 L28 25' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>課程地圖 · 加速模型與壽命外推 · 半導體可靠度物理</title>
+<link rel="stylesheet" href="core.css">
+</head>
+<body>
+<div class="nav"><div class="in"><a class="brand" href="index.html"><svg width='22' height='22' viewBox='0 0 32 32' aria-hidden='true'><rect width='32' height='32' rx='7' fill='#13293f'/><rect x='10' y='10' width='12' height='12' rx='1.5' fill='none' stroke='#5ecbe6' stroke-width='1.8'/><circle cx='16' cy='16' r='1.6' fill='#eb6834'/><path d='M13 10 V6 M19 10 V6 M13 22 V26 M19 22 V26 M10 13 H6 M10 19 H6 M22 13 H26 M22 19 H26' stroke='#5ecbe6' stroke-width='1.8' stroke-linecap='round'/></svg> 可靠度物理</a><span class="modtag">外推 · 加速模型</span><div class="steps"><a href="accel.html" aria-current="page"><span class="n">0</span>課程地圖</a><a href="accel-1-intuition.html"><span class="n">1</span>直覺</a><a href="accel-2-factors.html"><span class="n">2</span>加速因子家族</a><a href="accel-3-fit.html"><span class="n">3</span>從樣本到 FIT</a><a href="accel-4-multi.html"><span class="n">4</span>多機制合成</a><a href="accel-5-spec.html"><span class="n">5</span>規格</a><a href="accel-6-pitfalls.html"><span class="n">6</span>外推的陷阱</a><a href="accel-7-playground.html"><span class="n">7</span>可調模型</a></div><button class="tg" id="themeBtn" title="切換深色 / 淺色">◐</button><button class="tg" id="langBtn" title="Switch language / 切換語言">中 / EN</button></div><div class="prog"><i style="width:0%"></i></div></div>
+<div class="wrap">
+
+<div lang="zh-Hant">
+<p class="eyebrow">互動教材 · 跨機制總整理</p>
+<h1>加速模型與壽命外推<br>把一千小時的實驗變成十年的承諾</h1>
+<p class="lede">HCI、TDDB、NBTI、EM 四個模組各自都用了「加速條件」和「外推」，但一直沒有一頁把它們串起來。
+這個模組補上這一塊：<b>加速因子怎麼算、樣本怎麼變成失效率、為什麼一個 E<sub>a</sub> 不夠用，以及 JEDEC 規格裡到底寫了什麼</b>。
+它也是最接近產品驗證（HTOL、FIT 報告）日常工作的一個模組。<b>每一頁都短，一次只講一件事。</b></p>
+
+<div class="card">
+<h3 style="margin-top:0">一句話版本</h3>
+<p style="margin-bottom:0">在高溫、高壓下跑一千小時，用加速模型把它換算成使用條件下的「等效時數」，
+再用卡方分布從「幾顆、跑多久、壞幾顆」推出失效率的<b>上限</b> —— 整條鏈裡最容易出錯的不是數學，
+而是<b>加速前後是不是同一個失效機制</b>，以及 E<sub>a</sub> 有沒有選對。</p>
+<div style="max-width:900px;margin:8px auto 4px">
+<svg viewBox="0 0 900 130" role="img" aria-label="加速模型與壽命外推的因果鏈：加速應力、加速因子、等效使用時數、卡方上限、FIT 上限">
+<defs><marker id="arA-zh" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--axis)"/></marker></defs>
+<g font-family="inherit">
+<rect x="6" y="38" width="160" height="62" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="1.3"/><text x="86.0" y="66" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">加速應力</text><text x="86.0" y="86" text-anchor="middle" font-size="11.5" fill="var(--ink2)">高溫／高壓／濕度</text><circle cx="23" cy="38" r="11" fill="var(--muted)"/><text x="23" y="42" text-anchor="middle" font-size="11" font-weight="750" fill="#fff">1</text>
+<line x1="168" y1="69" x2="185" y2="69" stroke="var(--axis)" stroke-width="2" stroke-linecap="round" marker-end="url(#arA-zh)"/>
+<rect x="189" y="38" width="160" height="62" rx="12" fill="color-mix(in srgb,var(--h) 13%,var(--surface))" stroke="var(--h)" stroke-width="1.6"/><text x="269.0" y="66" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">加速因子 AF</text><text x="269.0" y="86" text-anchor="middle" font-size="11.5" fill="var(--h)">每種應力一個模型</text><circle cx="206" cy="38" r="11" fill="var(--h)"/><text x="206" y="42" text-anchor="middle" font-size="11" font-weight="750" fill="#fff">2</text>
+<line x1="351" y1="69" x2="368" y2="69" stroke="var(--axis)" stroke-width="2" stroke-linecap="round" marker-end="url(#arA-zh)"/>
+<rect x="372" y="38" width="160" height="62" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="1.3"/><text x="452.0" y="66" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">等效使用時數</text><text x="452.0" y="86" text-anchor="middle" font-size="11.5" fill="var(--ink2)">元件數 × 時數 × AF</text><circle cx="389" cy="38" r="11" fill="var(--muted)"/><text x="389" y="42" text-anchor="middle" font-size="11" font-weight="750" fill="#fff">3</text>
+<line x1="534" y1="69" x2="551" y2="69" stroke="var(--axis)" stroke-width="2" stroke-linecap="round" marker-end="url(#arA-zh)"/>
+<rect x="555" y="38" width="160" height="62" rx="12" fill="color-mix(in srgb,var(--h) 13%,var(--surface))" stroke="var(--h)" stroke-width="1.6"/><text x="635.0" y="66" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">卡方上限</text><text x="635.0" y="86" text-anchor="middle" font-size="11.5" fill="var(--h)">0 失效也能算</text><circle cx="572" cy="38" r="11" fill="var(--h)"/><text x="572" y="42" text-anchor="middle" font-size="11" font-weight="750" fill="#fff">4</text>
+<line x1="717" y1="69" x2="734" y2="69" stroke="var(--axis)" stroke-width="2" stroke-linecap="round" marker-end="url(#arA-zh)"/>
+<rect x="738" y="38" width="160" height="62" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="1.3"/><text x="818.0" y="66" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">FIT 上限</text><text x="818.0" y="86" text-anchor="middle" font-size="11.5" fill="var(--ink2)">每 10⁹ 元件小時</text><circle cx="755" cy="38" r="11" fill="var(--muted)"/><text x="755" y="42" text-anchor="middle" font-size="11" font-weight="750" fill="#fff">5</text>
+</g>
+</svg>
+</div>
+</div>
+
+<div class="map">
+<a class="mapcard" href="accel-1-intuition.html">
+  <div class="no">1</div>
+  <div><div class="t">直覺：十年壽命不能真的等十年</div>
+  <div class="d">把時間軸壓縮的唯一前提：加速前後必須是<b>同一個失效機制</b>。</div>
+  <div class="g">學完你會知道：<b>「1000 小時 HTOL 約等於 9 年」這句話是怎麼來的</b></div>
+  <div class="meta">約 5 分鐘 · 1 個互動</div></div>
+</a>
+<a class="mapcard" href="accel-2-factors.html">
+  <div class="no">2</div>
+  <div><div class="t">加速因子家族</div>
+  <div class="d">溫度用 Arrhenius，電壓用冪次律或指數模型，濕度用 Peck，溫度循環用 Coffin-Manson，每個都附手算例題。</div>
+  <div class="g">學完你會知道：<b>四個模型各自的參數從哪裡來、哪些數字有公開來源</b></div>
+  <div class="meta">約 10 分鐘 · 手算例題 + 互動計算</div></div>
+</a>
+<a class="mapcard" href="accel-3-fit.html">
+  <div class="no">3</div>
+  <div><div class="t">從樣本到 FIT</div>
+  <div class="d">用卡方分布算失效率上限：0 失效也能算，以及信心水準 60% 和 90% 差在哪。</div>
+  <div class="g">學完你會知道：<b>為什麼 231 顆過了 HTOL 只能說「低於約 51 FIT」而不是「0 FIT」</b></div>
+  <div class="meta">約 8 分鐘 · 1 個互動</div></div>
+</a>
+<a class="mapcard" href="accel-4-multi.html">
+  <div class="no">4</div>
+  <div><div class="t">多機制合成</div>
+  <div class="d">一次 HTOL 同時加速好幾個機制，每個機制的 E<sub>a</sub> 不同，HCI 甚至是負的。加上浴缸曲線三段各用什麼方法。</div>
+  <div class="g">學完你會知道：<b>只用單一 E<sub>a</sub> 的風險，以及失效率加總法</b></div>
+  <div class="meta">約 7 分鐘 · 1 個互動</div></div>
+</a>
+<a class="mapcard" href="accel-5-spec.html">
+  <div class="no">5</div>
+  <div><div class="t">規格：JESD47、JESD22-A108、JESD85、JESD91</div>
+  <div class="d">每份文件管什麼、HTOL 條件寫在哪裡、哪些數字已核對原文、哪些還是待查證。</div>
+  <div class="g">學完你會知道：<b>「3 批 × 77 顆、1000 小時、0 失效」出自哪一版 JESD47</b></div>
+  <div class="meta">約 8 分鐘</div></div>
+</a>
+<a class="mapcard" href="accel-6-pitfalls.html">
+  <div class="no">6</div>
+  <div><div class="t">外推的陷阱</div>
+  <div class="d">機制轉換、加速過頭、E<sub>a</sub> 選錯造成的倍數誤差、樣本太少、拿 FIT 去算耗損型失效。</div>
+  <div class="g">學完你會知道：<b>E<sub>a</sub> 差 0.2 eV，結論可以差 3 倍以上</b></div>
+  <div class="meta">約 7 分鐘 · 對照表</div></div>
+</a>
+<a class="mapcard" href="accel-7-playground.html">
+  <div class="no">7</div>
+  <div><div class="t">可調模型：整條外推鏈</div>
+  <div class="d">輸入 E<sub>a</sub>、溫度、電壓、樣本數、時數、失效數和信心水準，算出 AF、等效時數、FIT 上限，以及要證明目標 FIT 需要多少顆。</div>
+  <div class="g">學完你會知道：<b>每一個參數對最後 FIT 的敏感度</b></div>
+  <div class="meta">放手玩</div></div>
+</a>
+</div>
+
+<h2>先備知識</h2>
+<table>
+<thead><tr><th class="nw">需要知道</th><th>大概到什麼程度</th><th class="nw">本站哪裡有</th></tr></thead>
+<tbody>
+<tr><td class="nw">Arrhenius 與活化能</td><td>反應速率 ∝ exp(−E<sub>a</sub>/kT)，E<sub>a</sub> 越大，溫度越敏感</td><td class="nw"><a href="em-2-model.html">EM 階段 2</a></td></tr>
+<tr><td class="nw">Weibull／對數常態分布</td><td>耗損型失效的壽命是一個分布，不是一個數字</td><td class="nw"><a href="tddb-4-model.html">TDDB 階段 4</a>、<a href="em-4-spec.html">EM 階段 4</a></td></tr>
+<tr><td class="nw">各機制 E<sub>a</sub> 的正負號</td><td>HCI 是負的，TDDB、NBTI、EM 是正的</td><td class="nw"><a href="coupling.html">耦合頁</a></td></tr>
+</tbody></table>
+
+<div class="pager"><a class="next" href="accel-1-intuition.html"><div class="d">下一課 · 階段 1 →</div><div class="t">直覺</div></a></div>
+<div class="foot"><b>模型範圍</b>：本模組的加速因子與 FIT 公式取自 NIST/SEMATECH e-Handbook、JEDEC JESD47I 與半導體廠公開的可靠度計算說明；E<sub>a</sub>、電壓係數、濕度與溫度循環指數都是<b>你輸入的參數或文獻示意值，不是任何製程的實測資料</b>。卡方失效率上限假設失效率固定（JESD85A 的適用範圍），不能直接拿來外推耗損型失效（TDDB、EM、NBTI、HCI）的壽命分布。標「待查證」的數字沒有找到可公開核對的原文，請勿引用。<br><b>隱私</b>：純靜態頁面，全部運算在你的瀏覽器本機執行 —— 無後端、無 cookie、無追蹤。教育用途，使用者自負驗證責任。</div>
+</div>
+
+<!-- ============ ENGLISH ============ -->
+<div lang="en">
+<p class="eyebrow">Interactive coursework · cross-mechanism synthesis</p>
+<h1>Acceleration models &amp; lifetime extrapolation<br>turning a thousand-hour test into a ten-year promise</h1>
+<p class="lede">The HCI, TDDB, NBTI, and EM modules each use "accelerated conditions" and "extrapolation", but no page has tied them together yet.
+This module fills that gap: <b>how acceleration factors are calculated, how samples become a failure rate, why one E<sub>a</sub> isn't enough, and what the JEDEC specs actually say</b>.
+It's also the module closest to day-to-day product qualification work (HTOL, FIT reports). <b>Every page is short and covers one idea.</b></p>
+
+<div class="card">
+<h3 style="margin-top:0">The 30-second version</h3>
+<p style="margin-bottom:0">Run a thousand hours at high temperature and voltage, use an acceleration model to convert that into "equivalent hours" at use conditions,
+then use the chi-square distribution to turn "how many units, how long, how many failed" into an <b>upper bound</b> on the failure rate — the easiest place to go wrong in this chain isn't the math,
+it's <b>whether the failure mechanism is the same before and after acceleration</b>, and whether E<sub>a</sub> was chosen correctly.</p>
+<div style="max-width:900px;margin:8px auto 4px">
+<svg viewBox="0 0 900 130" role="img" aria-label="Causal chain: accelerated stress, acceleration factor, equivalent use hours, chi-square bound, FIT upper bound">
+<defs><marker id="arA-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--axis)"/></marker></defs>
+<g font-family="inherit">
+<rect x="6" y="38" width="160" height="62" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="1.3"/><text x="86.0" y="66" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Accelerated stress</text><text x="86.0" y="86" text-anchor="middle" font-size="11.5" fill="var(--ink2)">heat / voltage / humidity</text><circle cx="23" cy="38" r="11" fill="var(--muted)"/><text x="23" y="42" text-anchor="middle" font-size="11" font-weight="750" fill="#fff">1</text>
+<line x1="168" y1="69" x2="185" y2="69" stroke="var(--axis)" stroke-width="2" stroke-linecap="round" marker-end="url(#arA-en)"/>
+<rect x="189" y="38" width="160" height="62" rx="12" fill="color-mix(in srgb,var(--h) 13%,var(--surface))" stroke="var(--h)" stroke-width="1.6"/><text x="269.0" y="66" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Acceleration factor AF</text><text x="269.0" y="86" text-anchor="middle" font-size="11.5" fill="var(--h)">one model per stress</text><circle cx="206" cy="38" r="11" fill="var(--h)"/><text x="206" y="42" text-anchor="middle" font-size="11" font-weight="750" fill="#fff">2</text>
+<line x1="351" y1="69" x2="368" y2="69" stroke="var(--axis)" stroke-width="2" stroke-linecap="round" marker-end="url(#arA-en)"/>
+<rect x="372" y="38" width="160" height="62" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="1.3"/><text x="452.0" y="66" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Equivalent use hours</text><text x="452.0" y="86" text-anchor="middle" font-size="11.5" fill="var(--ink2)">units × hours × AF</text><circle cx="389" cy="38" r="11" fill="var(--muted)"/><text x="389" y="42" text-anchor="middle" font-size="11" font-weight="750" fill="#fff">3</text>
+<line x1="534" y1="69" x2="551" y2="69" stroke="var(--axis)" stroke-width="2" stroke-linecap="round" marker-end="url(#arA-en)"/>
+<rect x="555" y="38" width="160" height="62" rx="12" fill="color-mix(in srgb,var(--h) 13%,var(--surface))" stroke="var(--h)" stroke-width="1.6"/><text x="635.0" y="66" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Chi-square bound</text><text x="635.0" y="86" text-anchor="middle" font-size="11.5" fill="var(--h)">works with 0 failures</text><circle cx="572" cy="38" r="11" fill="var(--h)"/><text x="572" y="42" text-anchor="middle" font-size="11" font-weight="750" fill="#fff">4</text>
+<line x1="717" y1="69" x2="734" y2="69" stroke="var(--axis)" stroke-width="2" stroke-linecap="round" marker-end="url(#arA-en)"/>
+<rect x="738" y="38" width="160" height="62" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="1.3"/><text x="818.0" y="66" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">FIT upper bound</text><text x="818.0" y="86" text-anchor="middle" font-size="11.5" fill="var(--ink2)">per 10⁹ device-hours</text><circle cx="755" cy="38" r="11" fill="var(--muted)"/><text x="755" y="42" text-anchor="middle" font-size="11" font-weight="750" fill="#fff">5</text>
+</g>
+</svg>
+</div>
+</div>
+
+<div class="map">
+<a class="mapcard" href="accel-1-intuition.html">
+  <div class="no">1</div>
+  <div><div class="t">Intuition: you can't actually wait ten years</div>
+  <div class="d">The one condition for compressing the time axis: before and after acceleration it has to be <b>the same failure mechanism</b>.</div>
+  <div class="g">You'll walk away knowing: <b>where "1000 hours of HTOL ≈ 9 years" comes from</b></div>
+  <div class="meta">~5 min · 1 interactive</div></div>
+</a>
+<a class="mapcard" href="accel-2-factors.html">
+  <div class="no">2</div>
+  <div><div class="t">The acceleration-factor family</div>
+  <div class="d">Arrhenius for temperature, power-law or exponential for voltage, Peck for humidity, Coffin-Manson for thermal cycling — each with a worked example.</div>
+  <div class="g">You'll walk away knowing: <b>where each model's parameters come from, and which numbers have a public source</b></div>
+  <div class="meta">~10 min · worked examples + interactive calculator</div></div>
+</a>
+<a class="mapcard" href="accel-3-fit.html">
+  <div class="no">3</div>
+  <div><div class="t">From samples to FIT</div>
+  <div class="d">Using the chi-square distribution for a failure-rate upper bound: it works even with zero failures, and what 60% vs. 90% confidence actually means.</div>
+  <div class="g">You'll walk away knowing: <b>why 231 units passing HTOL only lets you say "below about 51 FIT", not "0 FIT"</b></div>
+  <div class="meta">~8 min · 1 interactive</div></div>
+</a>
+<a class="mapcard" href="accel-4-multi.html">
+  <div class="no">4</div>
+  <div><div class="t">Combining mechanisms</div>
+  <div class="d">One HTOL run accelerates several mechanisms at once, each with its own E<sub>a</sub> — HCI's is even negative. Plus which method fits each segment of the bathtub curve.</div>
+  <div class="g">You'll walk away knowing: <b>the risk of a single E<sub>a</sub>, and the sum-of-failure-rates method</b></div>
+  <div class="meta">~7 min · 1 interactive</div></div>
+</a>
+<a class="mapcard" href="accel-5-spec.html">
+  <div class="no">5</div>
+  <div><div class="t">Specs: JESD47, JESD22-A108, JESD85, JESD91</div>
+  <div class="d">What each document governs, where the HTOL conditions are written, which numbers were checked against the original and which are still unverified.</div>
+  <div class="g">You'll walk away knowing: <b>which revision of JESD47 "3 lots × 77 units, 1000 hours, 0 fails" comes from</b></div>
+  <div class="meta">~8 min</div></div>
+</a>
+<a class="mapcard" href="accel-6-pitfalls.html">
+  <div class="no">6</div>
+  <div><div class="t">Extrapolation pitfalls</div>
+  <div class="d">Mechanism change, over-acceleration, the multiplicative error from a wrong E<sub>a</sub>, too few samples, and using FIT for wear-out failure.</div>
+  <div class="g">You'll walk away knowing: <b>a 0.2 eV error in E<sub>a</sub> can move the answer by more than 3×</b></div>
+  <div class="meta">~7 min · comparison table</div></div>
+</a>
+<a class="mapcard" href="accel-7-playground.html">
+  <div class="no">7</div>
+  <div><div class="t">Playground: the whole extrapolation chain</div>
+  <div class="d">Enter E<sub>a</sub>, temperatures, voltages, sample size, hours, failures, and confidence level to get AF, equivalent hours, the FIT bound, and how many units you'd need to demonstrate a target FIT.</div>
+  <div class="g">You'll walk away knowing: <b>how sensitive the final FIT is to each parameter</b></div>
+  <div class="meta">play freely</div></div>
+</a>
+</div>
+
+<h2>What you need going in</h2>
+<table>
+<thead><tr><th class="nw">What to know</th><th>How well</th><th class="nw">Where on this site</th></tr></thead>
+<tbody>
+<tr><td class="nw">Arrhenius and activation energy</td><td>Reaction rate ∝ exp(−E<sub>a</sub>/kT); the larger E<sub>a</sub>, the more temperature-sensitive</td><td class="nw"><a href="em-2-model.html">EM stage 2</a></td></tr>
+<tr><td class="nw">Weibull / lognormal distributions</td><td>A wear-out lifetime is a distribution, not a single number</td><td class="nw"><a href="tddb-4-model.html">TDDB stage 4</a>, <a href="em-4-spec.html">EM stage 4</a></td></tr>
+<tr><td class="nw">The sign of each mechanism's E<sub>a</sub></td><td>HCI's is negative; TDDB, NBTI, and EM are positive</td><td class="nw"><a href="coupling.html">Coupling page</a></td></tr>
+</tbody></table>
+
+<div class="pager"><a class="next" href="accel-1-intuition.html"><div class="d">Next · Stage 1 →</div><div class="t">Intuition</div></a></div>
+<div class="foot"><b>Model scope</b>: this module's acceleration-factor and FIT formulas come from the NIST/SEMATECH e-Handbook, JEDEC JESD47I, and publicly posted reliability-calculation notes from chip vendors; E<sub>a</sub>, the voltage coefficient, and the humidity and thermal-cycling exponents are <b>parameters you enter or illustrative literature values — not measured data from any process</b>. The chi-square failure-rate bound assumes a constant failure rate (the scope of JESD85A) and cannot be used directly to extrapolate lifetime distributions of wear-out mechanisms (TDDB, EM, NBTI, HCI). Numbers marked "to be verified" could not be checked against a publicly available original — don't cite them.<br><b>Privacy</b>: a purely static page — everything runs locally in your browser. No backend, no cookies, no tracking. For education only; verify independently before relying on it.</div>
+</div>
+
+</div>
+<script src="nav_core.js"></script>
+<script src="i18n_core.js"></script>
+<script src="numin_core.js"></script>
+</body>
+</html>

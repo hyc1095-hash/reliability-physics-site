@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="多個失效機制的失效率如何相加、浴缸曲線上 FIT 公式的適用範圍，以及單一表觀活化能的低估效應。">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="階段 4 · 多機制合成">
+<meta property="og:description" content="一顆晶片不只一種壞法：各機制各自換算再相加。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a78d6'/%3E%3Ccircle cx='11' cy='19' r='3' fill='%23fff'/%3E%3Cpath d='M15 17 L26 8' stroke='%23eb6834' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M4 25 L28 25' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>階段 4 · 多機制合成 · 半導體可靠度物理</title>
+<link rel="stylesheet" href="core.css">
+</head>
+<body>
+<div class="nav"><div class="in"><a class="brand" href="index.html"><svg width='22' height='22' viewBox='0 0 32 32' aria-hidden='true'><rect width='32' height='32' rx='7' fill='#13293f'/><rect x='10' y='10' width='12' height='12' rx='1.5' fill='none' stroke='#5ecbe6' stroke-width='1.8'/><circle cx='16' cy='16' r='1.6' fill='#eb6834'/><path d='M13 10 V6 M19 10 V6 M13 22 V26 M19 22 V26 M10 13 H6 M10 19 H6 M22 13 H26 M22 19 H26' stroke='#5ecbe6' stroke-width='1.8' stroke-linecap='round'/></svg> 可靠度物理</a><span class="modtag">外推 · 加速模型</span><div class="steps"><a href="accel.html"><span class="n">0</span>課程地圖</a><a href="accel-1-intuition.html"><span class="n">1</span>直覺</a><a href="accel-2-factors.html"><span class="n">2</span>加速因子家族</a><a href="accel-3-fit.html"><span class="n">3</span>從樣本到 FIT</a><a href="accel-4-multi.html" aria-current="page"><span class="n">4</span>多機制合成</a><a href="accel-5-spec.html"><span class="n">5</span>規格</a><a href="accel-6-pitfalls.html"><span class="n">6</span>外推的陷阱</a><a href="accel-7-playground.html"><span class="n">7</span>可調模型</a></div><button class="tg" id="themeBtn" title="切換深色 / 淺色">◐</button><button class="tg" id="langBtn" title="Switch language / 切換語言">中 / EN</button></div><div class="prog"><i style="width:57%"></i></div></div>
+<div class="wrap">
+
+<div lang="zh-Hant">
+<p class="eyebrow">階段 4 / 7 · 多機制合成</p>
+<h1>一顆晶片不只一種壞法，一個 AF 不夠用</h1>
+<p class="lede">HTOL 同時在加速很多機制，但每個機制的 E<sub>a</sub> 不一樣，所以同一次測試對它們的 AF 也不一樣，有些甚至小於 1。
+<a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr14.htm">NIST e-Handbook 8.1.4</a> 寫得很直接：每個失效模式有自己的加速因子，分析時應該依失效模式分開。階段 3 用一個 AF 換算全部樣本，等於假設所有失效都屬於同一個機制。這一頁看「不只一個機制」時會怎樣。</p>
+
+<div class="eq"><span class="lbl">失效率相加（固定失效率、各機制獨立）</span>
+λ<sub>use</sub> = Σ<sub>i</sub> λ<sub>stress,i</sub> / AF<sub>i</sub>
+<span class="say">每個機制在應力下的失效率，各自用自己的 AF 換回使用條件，再加總。Renesas 的失效率計算說明就是把各機制的失效率相加。
+相加成立的前提：每個機制的失效率都固定、彼此獨立、任何一個發生就算失效（串聯）。</span></div>
+
+<h2>浴缸曲線：FIT 公式只管中間那段</h2>
+<svg viewBox="0 0 900 260" role="img" aria-label="浴缸曲線示意：早期失效、隨機失效、耗損失效三段" style="width:100%;height:auto;margin:6px 0 4px">
+<line x1="70" y1="215" x2="860" y2="215" stroke="var(--axis)" stroke-width="1.5"/>
+<line x1="70" y1="215" x2="70" y2="25" stroke="var(--axis)" stroke-width="1.5"/>
+<path d="M75 45 C 120 150, 170 185, 260 190 L 640 190 C 730 188, 790 150, 845 50" fill="none" stroke="var(--e)" stroke-width="3"/>
+<line x1="260" y1="30" x2="260" y2="215" stroke="var(--grid)" stroke-dasharray="5 5"/>
+<line x1="640" y1="30" x2="640" y2="215" stroke="var(--grid)" stroke-dasharray="5 5"/>
+<text x="165" y="40" text-anchor="middle" font-size="15" fill="var(--ink)" font-weight="600">早期失效</text>
+<text x="165" y="60" text-anchor="middle" font-size="13" fill="var(--muted)">失效率下降 · ELFR（JESD74）</text>
+<text x="450" y="160" text-anchor="middle" font-size="15" fill="var(--ink)" font-weight="600">隨機失效</text>
+<text x="450" y="180" text-anchor="middle" font-size="13" fill="var(--muted)">失效率約固定 · FIT 公式適用（JESD85A）</text>
+<text x="745" y="40" text-anchor="middle" font-size="15" fill="var(--ink)" font-weight="600">耗損失效</text>
+<text x="745" y="60" text-anchor="middle" font-size="13" fill="var(--muted)">失效率上升 · 用壽命分布</text>
+<text x="465" y="245" text-anchor="middle" font-size="13" fill="var(--muted)">時間（示意，不按比例）</text>
+<text x="30" y="120" text-anchor="middle" font-size="13" fill="var(--muted)" transform="rotate(-90 30 120)">失效率</text>
+</svg>
+<p>JESD47I 把早期失效（ELFR）另外列一項，引用 JESD74、試驗 48 到 168 小時；JESD85A 的 FIT 算法限定在失效率固定的區段。
+耗損段（TDDB、EM、NBTI、HCI）失效率隨時間上升，要用 Weibull 或對數常態等壽命分布描述，本站各機制模組的「統計」階段就是在處理這一段。</p>
+
+<h2>一次 HTOL 對不同機制的 AF</h2>
+<p>同樣 125 → 55 °C，只換 E<sub>a</sub>：0.3 eV → AF ≈ 6.5、0.7 eV → 77.7、1.0 eV → 約 500。
+如果某個機制的 E<sub>a</sub> 是負的，AF 會<b>小於 1</b>，也就是應力條件反而比使用條件溫和。
+<a href="hci-5-spec.html">HCI 模組</a>說明過 HCI 在低溫更嚴重；對這類機制，高溫 HTOL 幾乎沒有測到它（下面的計算器可以把 E<sub>a</sub> 調成負值試試）。</p>
+
+</div>
+<div lang="en">
+<p class="eyebrow">Stage 4 / 7 · Combining mechanisms</p>
+<h1>A chip fails in more than one way, and one AF isn't enough</h1>
+<p class="lede">HTOL accelerates many mechanisms at once, but each has its own E<sub>a</sub>, so the same test gives each a different AF — some below 1.
+<a href="https://www.itl.nist.gov/div898/handbook/apr/section1/apr14.htm">NIST e-Handbook 8.1.4</a> puts it plainly: each failure mode has its own acceleration factor, and failure data should be separated by failure mode when analyzed. Stage 3 converted every sample with a single AF, which assumes all failures belong to one mechanism. This page looks at what happens when there's more than one.</p>
+
+<div class="eq"><span class="lbl">Adding failure rates (constant rates, independent mechanisms)</span>
+λ<sub>use</sub> = Σ<sub>i</sub> λ<sub>stress,i</sub> / AF<sub>i</sub>
+<span class="say">Each mechanism's failure rate under stress is converted back to use conditions with its own AF, then summed. Renesas's failure-rate calculation notes sum the failure rates of the individual mechanisms.
+Summing holds when each mechanism has a constant rate, the mechanisms are independent, and any one of them counts as a failure (series system).</span></div>
+
+<h2>The bathtub curve: the FIT formula only covers the middle</h2>
+<svg viewBox="0 0 900 260" role="img" aria-label="Bathtub curve sketch: early failures, random failures, wear-out" style="width:100%;height:auto;margin:6px 0 4px">
+<line x1="70" y1="215" x2="860" y2="215" stroke="var(--axis)" stroke-width="1.5"/>
+<line x1="70" y1="215" x2="70" y2="25" stroke="var(--axis)" stroke-width="1.5"/>
+<path d="M75 45 C 120 150, 170 185, 260 190 L 640 190 C 730 188, 790 150, 845 50" fill="none" stroke="var(--e)" stroke-width="3"/>
+<line x1="260" y1="30" x2="260" y2="215" stroke="var(--grid)" stroke-dasharray="5 5"/>
+<line x1="640" y1="30" x2="640" y2="215" stroke="var(--grid)" stroke-dasharray="5 5"/>
+<text x="165" y="40" text-anchor="middle" font-size="15" fill="var(--ink)" font-weight="600">Early failures</text>
+<text x="165" y="60" text-anchor="middle" font-size="13" fill="var(--muted)">falling rate · ELFR (JESD74)</text>
+<text x="450" y="160" text-anchor="middle" font-size="15" fill="var(--ink)" font-weight="600">Random failures</text>
+<text x="450" y="180" text-anchor="middle" font-size="13" fill="var(--muted)">roughly constant rate · FIT formula applies (JESD85A)</text>
+<text x="745" y="40" text-anchor="middle" font-size="15" fill="var(--ink)" font-weight="600">Wear-out</text>
+<text x="745" y="60" text-anchor="middle" font-size="13" fill="var(--muted)">rising rate · use a lifetime distribution</text>
+<text x="465" y="245" text-anchor="middle" font-size="13" fill="var(--muted)">Time (schematic, not to scale)</text>
+<text x="30" y="120" text-anchor="middle" font-size="13" fill="var(--muted)" transform="rotate(-90 30 120)">Failure rate</text>
+</svg>
+<p>JESD47I lists early-life failures (ELFR) as a separate item, referencing JESD74 with a 48 to 168 hour test; JESD85A's FIT method is limited to the constant-rate region.
+In the wear-out region (TDDB, EM, NBTI, HCI) the failure rate rises with time and needs a lifetime distribution such as Weibull or lognormal — that's what the "statistics" stage of each mechanism module on this site covers.</p>
+
+<h2>One HTOL, different AF per mechanism</h2>
+<p>Same 125 → 55 °C, only E<sub>a</sub> changes: 0.3 eV → AF ≈ 6.5, 0.7 eV → 77.7, 1.0 eV → about 500.
+If a mechanism's E<sub>a</sub> is negative, AF is <b>below 1</b>: the stress condition is actually milder than use.
+The <a href="hci-5-spec.html">HCI module</a> explains that HCI gets worse at low temperature; for that kind of mechanism a hot HTOL barely tests it (try a negative E<sub>a</sub> in the calculator below).</p>
+
+</div>
+<div lang="zh-Hant"><h2>互動：兩個機制混在一起時，單一 E<sub>a</sub> 低估多少</h2><p>假設應力下觀察到的失效率由機制 A、B 組成，比例由你設定。計算器各自換算再相加，並跟「全部用 E<sub>a</sub>(A) 換算」比較。</p></div><div lang="en"><h2>Interactive: how much a single E<sub>a</sub> underestimates when two mechanisms mix</h2><p>Suppose the failure rate observed under stress is made up of mechanisms A and B in a split you choose. The calculator converts each separately, adds them, and compares against "convert everything with E<sub>a</sub>(A)".</p></div>
+<div class="card">
+<div class="ctrls">
+<div class="ctrl"><label for="Ts4"><span lang="zh-Hant">應力溫度（°C）</span><span lang="en">Stress temperature (°C)</span></label>
+  <div class="row"><input type="range" id="Ts4" min="85" max="175" step="1" value="125"><span class="val" id="v_Ts4">125</span></div></div>
+<div class="ctrl"><label for="Tu4"><span lang="zh-Hant">使用溫度（°C）</span><span lang="en">Use temperature (°C)</span></label>
+  <div class="row"><input type="range" id="Tu4" min="25" max="105" step="1" value="55"><span class="val" id="v_Tu4">55</span></div></div>
+<div class="ctrl"><label for="EaA4"><span lang="zh-Hant">機制 A 的 E<sub>a</sub>（eV）</span><span lang="en">Mechanism A E<sub>a</sub> (eV)</span></label>
+  <div class="row"><input type="range" id="EaA4" min="-0.3" max="1.5" step="0.01" value="0.7"><span class="val" id="v_EaA4">0.70</span></div></div>
+<div class="ctrl"><label for="EaB4"><span lang="zh-Hant">機制 B 的 E<sub>a</sub>（eV）</span><span lang="en">Mechanism B E<sub>a</sub> (eV)</span></label>
+  <div class="row"><input type="range" id="EaB4" min="-0.3" max="1.5" step="0.01" value="0.3"><span class="val" id="v_EaB4">0.30</span></div></div>
+<div class="ctrl"><label for="fB4"><span lang="zh-Hant">應力下失效中 B 的比例（%）</span><span lang="en">Share of stress failures from B (%)</span></label>
+  <div class="row"><input type="range" id="fB4" min="0" max="100" step="1" value="20"><span class="val" id="v_fB4">20</span></div></div>
+</div>
+<div class="tiles" style="margin-top:14px">
+<div class="tile"><div class="k"><span lang="zh-Hant">AF（機制 A）</span><span lang="en">AF (mechanism A)</span></div><div class="v" id="o4A">—</div></div>
+<div class="tile"><div class="k"><span lang="zh-Hant">AF（機制 B）</span><span lang="en">AF (mechanism B)</span></div><div class="v" id="o4B">—</div></div>
+<div class="tile hl"><div class="k"><span lang="zh-Hant">合成後的有效 AF</span><span lang="en">Effective combined AF</span></div><div class="v" id="o4E">—</div></div>
+<div class="tile"><div class="k"><span lang="zh-Hant">單一 E<sub>a</sub>(A) 低估使用失效率的倍數</span><span lang="en">Factor by which single E<sub>a</sub>(A) underestimates the use rate</span></div><div class="v" id="o4R">—</div></div>
+<div class="tile"><div class="k"><span lang="zh-Hant">使用條件下 B 的比例</span><span lang="en">Share from B at use conditions</span></div><div class="v" id="o4U">—</div></div>
+</div>
+<p class="note" lang="zh-Hant" style="margin-top:10px">有效 AF = 應力下總失效率 ÷ 使用下總失效率。數字是模型輸出，E<sub>a</sub> 與比例都是你輸入的假設。</p>
+<p class="note" lang="en" style="margin-top:10px">Effective AF = total rate at stress ÷ total rate at use. The numbers are model outputs; E<sub>a</sub> and the split are your own assumptions.</p>
+</div>
+<div lang="zh-Hant">
+
+<div class="key"><div class="t">「表觀活化能」從哪裡來</div>
+<p style="margin:0">把兩個機制混在一起看，總失效率隨溫度的變化可以擬合出一個 E<sub>a</sub>，但那是混合的結果：
+應力溫度下 E<sub>a</sub> 高的機制佔比大，使用溫度下 E<sub>a</sub> 低的機制佔比大。
+用應力下擬合到的單一 E<sub>a</sub> 外推，會把 E<sub>a</sub> 低的那個機制的使用失效率低估。
+JESD47I 註腳寫的 0.7 eV 也稱為「表觀」活化能，就是這個意思。</p></div>
+
+<div class="quiz"><h3>檢查你懂了嗎</h3>
+<details><summary>HTOL 失效分析找到兩種失效，各 1 顆。用單一 0.7 eV 換算有什麼風險？</summary>
+<div class="a">如果其中一種的真實 E<sub>a</sub> 比 0.7 低，它的真實 AF 比 77.7 小，在使用條件下的失效率就被低估了。
+比較好的做法是依失效分析把失效分給各機制，各自用自己的 E<sub>a</sub> 換算再相加。</div></details>
+<details><summary>為什麼 FIT 公式不能拿來估 EM 的十年失效比例？</summary>
+<div class="a">EM 是耗損型失效，失效率隨時間上升（通常用對數常態分布描述）。卡方 FIT 公式假設失效率固定，
+把早期一段時間的數據平均成一個常數，會嚴重低估晚期的失效。EM 要用 <a href="em-4-spec.html">EM 模組階段 4</a> 的分布方法。</div></details>
+</div>
+
+<div class="pager"><a class="prev" href="accel-3-fit.html"><div class="d">← 上一課 · 階段 3</div><div class="t">從樣本到 FIT</div></a><a class="next" href="accel-5-spec.html"><div class="d">下一課 · 階段 5 →</div><div class="t">規格</div></a></div>
+<div class="foot"><b>模型範圍</b>：本模組的加速因子與 FIT 公式取自 NIST/SEMATECH e-Handbook、JEDEC JESD47I 與半導體廠公開的可靠度計算說明；E<sub>a</sub>、電壓係數、濕度與溫度循環指數都是<b>你輸入的參數或文獻示意值，不是任何製程的實測資料</b>。卡方失效率上限假設失效率固定（JESD85A 的適用範圍），不能直接拿來外推耗損型失效（TDDB、EM、NBTI、HCI）的壽命分布。標「待查證」的數字沒有找到可公開核對的原文，請勿引用。<br><b>隱私</b>：純靜態頁面，全部運算在你的瀏覽器本機執行 —— 無後端、無 cookie、無追蹤。教育用途，使用者自負驗證責任。</div>
+</div>
+<div lang="en">
+
+<div class="key"><div class="t">Where an "apparent activation energy" comes from</div>
+<p style="margin:0">Look at two mechanisms together and you can fit a single E<sub>a</sub> to how the total failure rate changes with temperature — but it's a blend:
+at the stress temperature the high-E<sub>a</sub> mechanism dominates, at the use temperature the low-E<sub>a</sub> one does.
+Extrapolating with the single E<sub>a</sub> fitted at stress underestimates the use-condition rate of the low-E<sub>a</sub> mechanism.
+That's what "apparent" means in the 0.7 eV of the JESD47I footnote.</p></div>
+
+<div class="quiz"><h3>Check your understanding</h3>
+<details><summary>HTOL failure analysis finds two failure types, one unit each. What's the risk of converting both with a single 0.7 eV?</summary>
+<div class="a">If one of them really has an E<sub>a</sub> below 0.7, its true AF is smaller than 77.7, and its use-condition failure rate is underestimated.
+A better approach is to assign the failures to mechanisms based on failure analysis, convert each with its own E<sub>a</sub>, and add them up.</div></details>
+<details><summary>Why can't the FIT formula estimate the 10-year EM failure fraction?</summary>
+<div class="a">EM is a wear-out mechanism whose failure rate rises with time (usually described by a lognormal distribution). The chi-square FIT formula assumes a constant rate,
+averaging early data into a constant and badly underestimating late failures. EM needs the distribution approach in <a href="em-4-spec.html">EM module stage 4</a>.</div></details>
+</div>
+
+<div class="pager"><a class="prev" href="accel-3-fit.html"><div class="d">← Previous · Stage 3</div><div class="t">From samples to FIT</div></a><a class="next" href="accel-5-spec.html"><div class="d">Next · Stage 5 →</div><div class="t">The specs</div></a></div>
+<div class="foot"><b>Model scope</b>: this module's acceleration-factor and FIT formulas come from the NIST/SEMATECH e-Handbook, JEDEC JESD47I, and publicly posted reliability-calculation notes from chip vendors; E<sub>a</sub>, the voltage coefficient, and the humidity and thermal-cycling exponents are <b>parameters you enter or illustrative literature values — not measured data from any process</b>. The chi-square failure-rate bound assumes a constant failure rate (the scope of JESD85A) and cannot be used directly to extrapolate lifetime distributions of wear-out mechanisms (TDDB, EM, NBTI, HCI). Numbers marked "to be verified" could not be checked against a publicly available original — don't cite them.<br><b>Privacy</b>: a purely static page — everything runs locally in your browser. No backend, no cookies, no tracking. For education only; verify independently before relying on it.</div>
+</div>
+
+</div>
+<script src="nav_core.js"></script>
+<script src="i18n_core.js"></script>
+<script src="accel_core.js"></script>
+<script>
+(function(){
+var ids=['Ts4','Tu4','EaA4','EaB4','fB4'], el={};
+ids.forEach(function(i){el[i]=document.getElementById(i);});
+function fmt(x){ return x>=1e4||x<1e-2? x.toExponential(2) : x>=100? x.toFixed(0) : x>=10? x.toFixed(1) : x.toFixed(2); }
+function upd(){
+  var Ts=+el.Ts4.value,Tu=+el.Tu4.value,a=+el.EaA4.value,b=+el.EaB4.value,f=(+el.fB4.value)/100;
+  document.getElementById('v_Ts4').textContent=Ts.toFixed(0);
+  document.getElementById('v_Tu4').textContent=Tu.toFixed(0);
+  document.getElementById('v_EaA4').textContent=a.toFixed(2);
+  document.getElementById('v_EaB4').textContent=b.toFixed(2);
+  document.getElementById('v_fB4').textContent=(f*100).toFixed(0);
+  var AFa=ACCEL.afArrhenius(a,Tu,Ts), AFb=ACCEL.afArrhenius(b,Tu,Ts);
+  var useA=(1-f)/AFa, useB=f/AFb, use=useA+useB;
+  var eff=1/use, single=1/AFa;
+  document.getElementById('o4A').textContent=fmt(AFa);
+  document.getElementById('o4B').textContent=fmt(AFb);
+  document.getElementById('o4E').textContent=fmt(eff);
+  document.getElementById('o4R').textContent=fmt(use/single)+'×';
+  document.getElementById('o4U').textContent=(100*useB/use).toFixed(0)+'%';
+}
+ids.forEach(function(i){el[i].addEventListener('input',upd);});
+window.__rebuild=upd; upd();
+})();
+</script>
+<script src="numin_core.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="為什麼要加速測試、加速因子是什麼、JESD47I 的「1000 小時約等於 9 年」怎麼算，以及加速的唯一前提：失效機制不能改變。">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="階段 1 · 直覺：十年壽命不能真的等十年">
+<meta property="og:description" content="把時間軸壓縮的唯一前提：加速前後是同一個失效機制。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a78d6'/%3E%3Ccircle cx='11' cy='19' r='3' fill='%23fff'/%3E%3Cpath d='M15 17 L26 8' stroke='%23eb6834' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M4 25 L28 25' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>階段 1 · 直覺：十年壽命不能真的等十年 · 半導體可靠度物理</title>
+<link rel="stylesheet" href="core.css">
+</head>
+<body>
+<div class="nav"><div class="in"><a class="brand" href="index.html"><svg width='22' height='22' viewBox='0 0 32 32' aria-hidden='true'><rect width='32' height='32' rx='7' fill='#13293f'/><rect x='10' y='10' width='12' height='12' rx='1.5' fill='none' stroke='#5ecbe6' stroke-width='1.8'/><circle cx='16' cy='16' r='1.6' fill='#eb6834'/><path d='M13 10 V6 M19 10 V6 M13 22 V26 M19 22 V26 M10 13 H6 M10 19 H6 M22 13 H26 M22 19 H26' stroke='#5ecbe6' stroke-width='1.8' stroke-linecap='round'/></svg> 可靠度物理</a><span class="modtag">外推 · 加速模型</span><div class="steps"><a href="accel.html"><span class="n">0</span>課程地圖</a><a href="accel-1-intuition.html" aria-current="page"><span class="n">1</span>直覺</a><a href="accel-2-factors.html"><span class="n">2</span>加速因子家族</a><a href="accel-3-fit.html"><span class="n">3</span>從樣本到 FIT</a><a href="accel-4-multi.html"><span class="n">4</span>多機制合成</a><a href="accel-5-spec.html"><span class="n">5</span>規格</a><a href="accel-6-pitfalls.html"><span class="n">6</span>外推的陷阱</a><a href="accel-7-playground.html"><span class="n">7</span>可調模型</a></div><button class="tg" id="themeBtn" title="切換深色 / 淺色">◐</button><button class="tg" id="langBtn" title="Switch language / 切換語言">中 / EN</button></div><div class="prog"><i style="width:14%"></i></div></div>
+<div class="wrap">
+
+<div lang="zh-Hant">
+<p class="eyebrow">階段 1 / 7 · 直覺</p>
+<h1>十年壽命不能真的等十年</h1>
+<p class="lede">一顆車用晶片要撐十幾年，但產品開發只有幾個月。唯一的辦法是<b>把時間軸壓縮</b>：
+讓元件在比使用條件更兇的溫度、電壓下運作，讓同樣的損傷更快累積，再把測試時數「換算回」使用條件。
+換算的倍數就叫<b>加速因子（AF）</b>。</p>
+
+<div class="tldr"><h3>先講結論</h3><ul>
+<li>加速因子 = 使用條件下的失效時間 ÷ 應力條件下的失效時間。AF = 78 代表應力下 1 小時「相當於」使用下 78 小時。</li>
+<li>這個換算只在一個前提下成立：<b>加速前後是同一個失效機制</b>，只是跑得比較快。溫度太高讓新的機制冒出來，換算就失效了。</li>
+<li>AF 是指數函數，對 E<sub>a</sub> 和溫度都非常敏感 —— 後面幾頁的陷阱幾乎都從這裡來。</li>
+</ul></div>
+
+<h2>「1000 小時約等於 9 年」是怎麼算的</h2>
+<p>JEDEC JESD47I 在 HTOL 那一列的註腳裡給了一個例子：假設表觀活化能 0.7 eV、應力溫度 125 °C、使用溫度 55 °C，
+Arrhenius 加速因子是 <b>78.6</b>，所以 1000 小時應力「相當於」約 9 年使用。
+自己用 k = 8.617×10⁻⁵ eV/K、絕對溫度加 273.15 算，會得到 <b>77.7</b>；ADI 的可靠度計算說明在同樣條件下寫 <b>77</b>。
+三個數字的差別來自溫度換算和常數取位，<b>量級一致</b>。</p>
+
+</div>
+<div lang="en">
+<p class="eyebrow">Stage 1 / 7 · Intuition</p>
+<h1>You can't actually wait ten years for a ten-year lifetime</h1>
+<p class="lede">An automotive chip has to last well over a decade, but product development takes months. The only way is to <b>compress the time axis</b>:
+run the device at temperatures and voltages harsher than use conditions so the same damage builds up faster, then "convert" the test hours back to use conditions.
+That conversion multiplier is the <b>acceleration factor (AF)</b>.</p>
+
+<div class="tldr"><h3>The bottom line first</h3><ul>
+<li>Acceleration factor = time to failure at use conditions ÷ time to failure at stress conditions. AF = 78 means 1 hour at stress "equals" 78 hours at use.</li>
+<li>The conversion only holds on one condition: <b>the same failure mechanism before and after acceleration</b>, just running faster. If the temperature is high enough to bring out a new mechanism, the conversion breaks.</li>
+<li>AF is exponential and extremely sensitive to both E<sub>a</sub> and temperature — almost every pitfall in the later pages comes from here.</li>
+</ul></div>
+
+<h2>Where "1000 hours ≈ 9 years" comes from</h2>
+<p>JEDEC JESD47I gives an example in a footnote to its HTOL row: with an apparent activation energy of 0.7 eV, a 125 °C stress temperature and a 55 °C use temperature,
+the Arrhenius acceleration factor is <b>78.6</b>, so 1000 hours of stress is "equivalent to" about 9 years of use.
+Working it out yourself with k = 8.617×10⁻⁵ eV/K and 273.15 added for absolute temperature gives <b>77.7</b>; ADI's reliability-calculation notes give <b>77</b> for the same conditions.
+The differences come from temperature conversion and rounding of constants — <b>the scale agrees</b>.</p>
+
+</div>
+<div class="card">
+<h3 style="margin-top:0"><span lang="zh-Hant">互動：時間軸壓縮器</span><span lang="en">Interactive: time-axis compressor</span></h3>
+<div class="ctrls">
+<div class="ctrl"><label for="Ts1"><span lang="zh-Hant">應力溫度 T<sub>stress</sub>（°C）</span><span lang="en">Stress temperature T<sub>stress</sub> (°C)</span></label>
+  <div class="row"><input type="range" id="Ts1" min="85" max="175" step="1" value="125"><span class="val" id="v_Ts1">125</span></div></div>
+<div class="ctrl"><label for="Tu1"><span lang="zh-Hant">使用溫度 T<sub>use</sub>（°C）</span><span lang="en">Use temperature T<sub>use</sub> (°C)</span></label>
+  <div class="row"><input type="range" id="Tu1" min="25" max="105" step="1" value="55"><span class="val" id="v_Tu1">55</span></div></div>
+<div class="ctrl"><label for="Ea1"><span lang="zh-Hant">活化能 E<sub>a</sub>（eV）</span><span lang="en">Activation energy E<sub>a</sub> (eV)</span></label>
+  <div class="row"><input type="range" id="Ea1" min="0.3" max="1.2" step="0.01" value="0.7"><span class="val" id="v_Ea1">0.70</span></div></div>
+<div class="ctrl"><label for="H1"><span lang="zh-Hant">應力時數（小時）</span><span lang="en">Stress duration (hours)</span></label>
+  <div class="row"><input type="range" id="H1" min="168" max="3000" step="1" value="1000"><span class="val" id="v_H1">1000</span></div></div>
+</div>
+<div class="tiles" style="margin-top:14px">
+<div class="tile hl"><div class="k"><span lang="zh-Hant">加速因子 AF（模型輸出）</span><span lang="en">Acceleration factor AF (model output)</span></div><div class="v" id="o1AF">—</div></div>
+<div class="tile"><div class="k"><span lang="zh-Hant">等效使用時間（年）</span><span lang="en">Equivalent use time (years)</span></div><div class="v" id="o1Y">—</div></div>
+<div class="tile"><div class="k"><span lang="zh-Hant">等效使用時數（小時）</span><span lang="en">Equivalent use hours</span></div><div class="v" id="o1H">—</div></div>
+</div>
+<p class="note" lang="zh-Hant" style="margin-top:10px">AF = exp[(E<sub>a</sub>/k)(1/T<sub>use</sub> − 1/T<sub>stress</sub>)]，溫度用絕對溫度。一年以 8760 小時計。
+預設值是 JESD47I 註腳的例子。</p>
+<p class="note" lang="en" style="margin-top:10px">AF = exp[(E<sub>a</sub>/k)(1/T<sub>use</sub> − 1/T<sub>stress</sub>)], with temperatures in kelvin. One year = 8760 hours.
+The defaults are the JESD47I footnote example.</p>
+</div>
+<div lang="zh-Hant">
+
+<div class="key"><div class="t">直覺要抓住的一件事</div>
+<p style="margin:0">拉高應力溫度 20 °C，AF 不是多一點，而是<b>翻倍以上</b>（試試把應力溫度從 125 拉到 150 °C）。
+這也是為什麼大家想「再加一點溫度就好」—— 但溫度越高，越可能跑出使用條件下根本不會發生的機制。
+<b>加速的上限不是設備能加多熱，而是機制在哪個溫度開始改變。</b></p></div>
+
+<div class="quiz"><h3>檢查你懂了嗎</h3>
+<details><summary>既然 AF 隨溫度指數上升，為什麼不直接在 250 °C 跑一天就好？</summary>
+<div class="a">因為換算的前提是「同一個機制、只是比較快」。溫度太高時，封裝材料、焊點、金屬層會出現使用條件下不會出現的失效，
+或者原本主導的機制被別的機制蓋過。這時算出來的 AF 對應的是<b>另一個機制</b>，換算回使用條件沒有意義。
+階段 6 會再細談「加速過頭」。</div></details>
+<details><summary>同一份 125 °C 的 HTOL，對 HCI 也是在加速嗎？</summary>
+<div class="a">不是。HCI 的 E<sub>a</sub> 是負的（低溫更嚴重），125 °C 對它反而是減速。
+所以 HTOL 過了不代表 HCI 沒問題 —— <a href="hci-5-spec.html">HCI 階段 5</a> 有完整說明。
+這也是階段 4「多機制合成」的起點：一次測試，對不同機制的 AF 可以差非常多，甚至小於 1。</div></details>
+</div>
+
+<div class="pager"><a class="prev" href="accel.html"><div class="d">← 上一課 · 課程地圖</div><div class="t">課程地圖</div></a><a class="next" href="accel-2-factors.html"><div class="d">下一課 · 階段 2 →</div><div class="t">加速因子家族</div></a></div>
+<div class="foot"><b>模型範圍</b>：本模組的加速因子與 FIT 公式取自 NIST/SEMATECH e-Handbook、JEDEC JESD47I 與半導體廠公開的可靠度計算說明；E<sub>a</sub>、電壓係數、濕度與溫度循環指數都是<b>你輸入的參數或文獻示意值，不是任何製程的實測資料</b>。卡方失效率上限假設失效率固定（JESD85A 的適用範圍），不能直接拿來外推耗損型失效（TDDB、EM、NBTI、HCI）的壽命分布。標「待查證」的數字沒有找到可公開核對的原文，請勿引用。<br><b>隱私</b>：純靜態頁面，全部運算在你的瀏覽器本機執行 —— 無後端、無 cookie、無追蹤。教育用途，使用者自負驗證責任。</div>
+</div>
+<div lang="en">
+
+<div class="key"><div class="t">The one thing to take away</div>
+<p style="margin:0">Raising the stress temperature by 20 °C doesn't add a little to AF — it <b>more than doubles it</b> (try moving the stress temperature from 125 to 150 °C).
+That's why it's tempting to "just add a bit more heat" — but the hotter it gets, the more likely you are to trigger mechanisms that would never occur at use conditions.
+<b>The ceiling on acceleration isn't how hot the oven goes; it's the temperature at which the mechanism starts to change.</b></p></div>
+
+<div class="quiz"><h3>Check your understanding</h3>
+<details><summary>If AF rises exponentially with temperature, why not just run at 250 °C for a day?</summary>
+<div class="a">Because the conversion assumes "the same mechanism, just faster". At very high temperatures the package materials, solder joints, and metal layers can fail in ways that never happen at use conditions,
+or a different mechanism can overtake the one that normally dominates. The AF you compute then belongs to <b>a different mechanism</b>, and converting back to use conditions means nothing.
+Stage 6 covers "over-acceleration" in more detail.</div></details>
+<details><summary>Is the same 125 °C HTOL also accelerating HCI?</summary>
+<div class="a">No. HCI's E<sub>a</sub> is negative (it's worse when cold), so 125 °C actually slows it down.
+Passing HTOL says nothing about HCI — see <a href="hci-5-spec.html">HCI stage 5</a>.
+This is also where stage 4, "Combining mechanisms", starts: one test can give very different AFs to different mechanisms, even below 1.</div></details>
+</div>
+
+<div class="pager"><a class="prev" href="accel.html"><div class="d">← Previous · Course map</div><div class="t">Course map</div></a><a class="next" href="accel-2-factors.html"><div class="d">Next · Stage 2 →</div><div class="t">The acceleration-factor family</div></a></div>
+<div class="foot"><b>Model scope</b>: this module's acceleration-factor and FIT formulas come from the NIST/SEMATECH e-Handbook, JEDEC JESD47I, and publicly posted reliability-calculation notes from chip vendors; E<sub>a</sub>, the voltage coefficient, and the humidity and thermal-cycling exponents are <b>parameters you enter or illustrative literature values — not measured data from any process</b>. The chi-square failure-rate bound assumes a constant failure rate (the scope of JESD85A) and cannot be used directly to extrapolate lifetime distributions of wear-out mechanisms (TDDB, EM, NBTI, HCI). Numbers marked "to be verified" could not be checked against a publicly available original — don't cite them.<br><b>Privacy</b>: a purely static page — everything runs locally in your browser. No backend, no cookies, no tracking. For education only; verify independently before relying on it.</div>
+</div>
+
+</div>
+<script src="nav_core.js"></script>
+<script src="i18n_core.js"></script>
+<script src="accel_core.js"></script>
+<script>
+(function(){
+var ids=['Ts1','Tu1','Ea1','H1'], el={};
+ids.forEach(function(i){el[i]=document.getElementById(i);});
+function fmt(x){ return x>=1e5? x.toExponential(2) : x>=100? x.toFixed(0) : x>=10? x.toFixed(1) : x.toFixed(2); }
+function upd(){
+  var Ts=+el.Ts1.value, Tu=+el.Tu1.value, Ea=+el.Ea1.value, H=+el.H1.value;
+  document.getElementById('v_Ts1').textContent=Ts.toFixed(0);
+  document.getElementById('v_Tu1').textContent=Tu.toFixed(0);
+  document.getElementById('v_Ea1').textContent=Ea.toFixed(2);
+  document.getElementById('v_H1').textContent=H.toFixed(0);
+  var af=ACCEL.afArrhenius(Ea,Tu,Ts);
+  document.getElementById('o1AF').textContent=fmt(af);
+  document.getElementById('o1H').textContent=fmt(af*H);
+  document.getElementById('o1Y').textContent=fmt(af*H/8760);
+}
+ids.forEach(function(i){el[i].addEventListener('input',upd);});
+window.__rebuild=upd; upd();
+})();
+</script>
+<script src="numin_core.js"></script>
+</body>
+</html>
